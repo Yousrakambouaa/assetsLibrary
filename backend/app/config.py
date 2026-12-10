@@ -1,13 +1,42 @@
 
 from pathlib import Path
+from typing import Literal
 
+from pydantic import PositiveInt, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
+
+from app.core.paths import REPOSITORY_ROOT, repository_path
 
 
 class Settings(BaseSettings):
     APP_NAME: str = "ARCA Library"
     APP_ENV: str = "development"
+    LOG_LEVEL: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    CORS_ORIGINS: list[str] = ["http://localhost:5173"]
+    STORAGE_PROVIDER: str = "local"
+    STORAGE_ROOT: Path = REPOSITORY_ROOT / "storage"
+    SEVEN_ZIP_PATH: Path | None = None
+    IMPORT_MAX_UPLOAD_BYTES: PositiveInt = 512 * 1024 * 1024
+    IMPORT_MAX_EXTRACTED_BYTES: PositiveInt = 2 * 1024 * 1024 * 1024
+    IMPORT_MAX_FILES: PositiveInt = 10_000
+    IMPORT_TIMEOUT_SECONDS: PositiveInt = 300
+    UNITY_IMPORT_ALLOWED_ROOTS: list[Path] = []
+
+    @field_validator("UNITY_IMPORT_ALLOWED_ROOTS")
+    @classmethod
+    def resolve_unity_import_roots(cls, values: list[Path]) -> list[Path]:
+        return [repository_path(value) for value in values]
+
+    @field_validator("SEVEN_ZIP_PATH")
+    @classmethod
+    def resolve_seven_zip_path(cls, value: Path | None) -> Path | None:
+        return repository_path(value) if value is not None else None
+
+    @field_validator("STORAGE_ROOT")
+    @classmethod
+    def resolve_storage_root(cls, value: Path) -> Path:
+        return repository_path(value)
 
     DB_HOST: str = "localhost"
     DB_PORT: int = 5432
