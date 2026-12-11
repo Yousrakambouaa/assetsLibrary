@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.vitest/
+.qa/
+package-lock.json
+.env*
+!.env.example

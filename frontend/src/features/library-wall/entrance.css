@@ -1,0 +1,645 @@
+@layer components {
+  .exhibition {
+    --world-ratio: 1600 / 1100;
+    --floor-y: 64.5454%;
+    color: var(--ink);
+    isolation: isolate;
+  }
+  .exhibition-viewport {
+    overflow: clip;
+  }
+  .exhibition-camera {
+    position: relative; /* Task 06's single camera transform belongs here. */
+  }
+  .exhibition-world {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--world-ratio);
+    container-type: inline-size;
+    --scene-unit: calc(100cqw / var(--world-width, 1600));
+  }
+  .exhibition-wall {
+    position: absolute;
+    inset: 0 0 calc(100% - var(--floor-y));
+    border-bottom: 8px solid var(--ink);
+    background: var(--surface);
+    background-image:
+      var(--paper-texture),
+      linear-gradient(
+        100deg,
+        transparent 70%,
+        color-mix(in srgb, var(--color-lavender) 30%, transparent)
+      );
+    background-size:
+      4px 4px,
+      auto;
+  }
+  .wall-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at 47% 10%,
+      color-mix(in srgb, var(--color-gallery-white) 65%, transparent),
+      transparent 60%
+    );
+  }
+  .wall-seam {
+    position: absolute;
+    inset: 0 auto 0 26%;
+    width: 1px;
+    background: var(--rule);
+    opacity: 0.3;
+  }
+  .exhibition-floor {
+    position: absolute;
+    inset: var(--floor-y) 0 0;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-lavender) 60%, var(--surface));
+    border-top: 8px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    perspective: 700px;
+  }
+  .floor-grid {
+    position: absolute;
+    inset: -120% -30% -90%;
+    transform: rotateX(58deg);
+    transform-origin: center 44%;
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: calc(128 * var(--scene-unit)) calc(128 * var(--scene-unit));
+    opacity: 0.45;
+  }
+  .floor-light {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(color-mix(in srgb, var(--ink) 12%, transparent), transparent 45%);
+  }
+  .wall-object {
+    position: absolute;
+    left: var(--object-x);
+    top: var(--object-y);
+    width: var(--object-width);
+    z-index: var(--object-depth);
+  }
+  .object-arrival,
+  .object-parallax {
+    height: 100%;
+  }
+  .object-art {
+    transform: rotate(var(--object-tilt));
+    transform-origin: center;
+    transition: filter var(--duration-fast);
+  }
+  .entrance-edition {
+    position: absolute;
+    top: 3%;
+    left: 4%;
+    right: 4%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.75rem, calc(19.2 * var(--scene-unit)), 1.125rem);
+  }
+  .entrance-edition > span:last-child {
+    margin-left: auto;
+  }
+  .edition-star {
+    width: 1.5em;
+    height: 1.5em;
+    color: var(--color-hot-pink);
+    -webkit-text-stroke: 1px var(--ink);
+  }
+  .entrance-identity {
+    text-align: center;
+  }
+  .entrance-open {
+    font-family: var(--font-pixel);
+    font-size: clamp(0.7rem, calc(17.6 * var(--scene-unit)), 1rem);
+    letter-spacing: 0.08em;
+  }
+  .entrance-identity h1 {
+    font-family: var(--font-artistic);
+    font-size: calc(232 * var(--scene-unit));
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    color: var(--ink);
+    text-shadow: calc(5.6 * var(--scene-unit)) calc(8 * var(--scene-unit)) 0 var(--color-hot-pink);
+    margin: calc(16 * var(--scene-unit)) 0 calc(8 * var(--scene-unit));
+  }
+  .entrance-letter {
+    display: inline-block;
+    transform: rotate(-9deg) translateY(-0.025em);
+  }
+  .entrance-bang {
+    display: inline-block;
+    color: var(--ink);
+    transform: rotate(10deg);
+  }
+  .entrance-tagline {
+    font-family: var(--font-artistic);
+    font-size: calc(70.4 * var(--scene-unit));
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    transform: rotate(-3deg);
+  }
+  .entrance-tagline > span {
+    display: inline-block;
+    color: var(--ink);
+    background: var(--color-sunshine);
+    padding: 0 0.18em 0.06em;
+    box-shadow: calc(1.92 * var(--scene-unit)) calc(2.88 * var(--scene-unit)) 0 var(--ink);
+  }
+  .entrance-scribble {
+    position: absolute;
+    right: -3%;
+    bottom: -16%;
+    display: flex;
+    align-items: center;
+    gap: calc(6.4 * var(--scene-unit));
+    transform: rotate(8deg);
+  }
+  .entrance-scribble .arca-annotation {
+    font-size: calc(24 * var(--scene-unit));
+    line-height: 1.2;
+  }
+  .entrance-scribble .arca-doodle {
+    width: calc(64 * var(--scene-unit));
+    height: calc(64 * var(--scene-unit));
+    transform: rotate(60deg);
+    color: var(--ink-accent);
+  }
+  .entrance-print .arca-poster__print {
+    padding: 0;
+    min-height: 0;
+  }
+  .entrance-print .arca-poster__frame {
+    padding: calc(9.6 * var(--scene-unit));
+    box-shadow: calc(12.8 * var(--scene-unit)) calc(16 * var(--scene-unit)) 0
+      color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  .entrance-print svg {
+    width: 100%;
+    display: block;
+  }
+  .entrance-print figcaption {
+    font-size: calc(11.2 * var(--scene-unit));
+    margin-top: calc(11.2 * var(--scene-unit));
+  }
+  .hanging-pin {
+    position: absolute;
+    top: calc(-19.2 * var(--scene-unit));
+    left: 48%;
+    width: calc(11.2 * var(--scene-unit));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-cherry-red);
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--rule);
+  }
+  .entrance-replay-sticker .arca-sticker {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1;
+    padding: calc(16 * var(--scene-unit));
+    font-family: var(--font-pixel);
+    font-size: calc(22.4 * var(--scene-unit));
+    font-weight: 700;
+  }
+  .entrance-flower svg {
+    width: 100%;
+    filter: drop-shadow(3px 4px 0 var(--ink));
+  }
+  .entrance-cabinet figure,
+  .entrance-collectible figure {
+    margin: 0;
+    position: relative;
+  }
+  .entrance-cabinet figure::before,
+  .entrance-collectible figure::before {
+    content: '';
+    position: absolute;
+    width: 95%;
+    height: 8%;
+    bottom: 3%;
+    left: 3%;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 24%, transparent);
+    transform: skewX(-22deg);
+  }
+  .entrance-arcade,
+  .entrance-patch {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+  }
+  .entrance-cabinet figcaption {
+    text-align: center;
+    font-family: var(--font-pixel);
+    font-size: calc(12 * var(--scene-unit));
+    margin-top: calc(4 * var(--scene-unit));
+  }
+  .entrance-collectible figcaption {
+    font-family: var(--font-interface);
+    font-size: calc(12.8 * var(--scene-unit));
+    text-align: center;
+    line-height: 1.3;
+  }
+  .entrance-collectible figcaption span {
+    font-family: var(--font-pixel);
+    display: block;
+    font-size: calc(16 * var(--scene-unit));
+  }
+  .entrance-shelf .arca-book {
+    width: 47%;
+    min-height: calc(224 * var(--scene-unit));
+    padding-left: calc(9.6 * var(--scene-unit));
+    box-shadow: calc(8 * var(--scene-unit)) calc(4.8 * var(--scene-unit)) 0 var(--rule);
+  }
+  .entrance-shelf .arca-bookshelf__objects {
+    padding-inline: calc(11.2 * var(--scene-unit));
+    gap: calc(12.8 * var(--scene-unit));
+  }
+  .entrance-shelf .arca-book__cover {
+    padding: calc(16 * var(--scene-unit));
+    gap: calc(12.8 * var(--scene-unit));
+  }
+  .entrance-shelf .arca-book__title {
+    font-size: calc(24.8 * var(--scene-unit));
+  }
+  .entrance-shelf .arca-book__edition,
+  .entrance-shelf .arca-book__footer {
+    font-size: calc(10.4 * var(--scene-unit));
+  }
+  .entrance-shelf .arca-book .arca-doodle {
+    width: calc(48 * var(--scene-unit));
+    height: calc(48 * var(--scene-unit));
+  }
+  .entrance-shelf .arca-bookshelf figcaption,
+  .entrance-record figcaption {
+    font-size: calc(10.4 * var(--scene-unit));
+    margin-top: calc(12.8 * var(--scene-unit));
+  }
+  .entrance-record .arca-vinyl__label strong {
+    font-size: calc(20.8 * var(--scene-unit));
+  }
+  .entrance-record .arca-vinyl__label span {
+    font-size: calc(8 * var(--scene-unit));
+  }
+  .entrance-tiny-star {
+    color: var(--color-hot-pink);
+    filter: drop-shadow(2px 2px 0 var(--ink));
+    pointer-events: none;
+  }
+  .entrance-start {
+    text-align: center;
+    z-index: 50;
+  }
+  .entrance-invitation {
+    font-size: max(0.875rem, calc(18.4 * var(--scene-unit)));
+    line-height: 1.5;
+    margin-bottom: calc(16 * var(--scene-unit));
+  }
+  .entrance-start-control {
+    min-height: 3.75rem;
+    width: 82%;
+    justify-content: center;
+    font-family: var(--font-pixel);
+    font-size: clamp(1.25rem, calc(32 * var(--scene-unit)), 2rem);
+    color: var(--ink);
+    background: var(--color-lime-pop);
+    border-width: 3px;
+    box-shadow: 5px 6px 0 var(--ink);
+    padding: 0.6em 0.7em;
+    gap: 0.6em;
+  }
+  .start-pixel {
+    font-size: 0.65em;
+  }
+  .entrance-tally {
+    font-family: var(--font-mono);
+    font-size: max(0.75rem, calc(13.6 * var(--scene-unit)));
+    margin-top: calc(24 * var(--scene-unit));
+    min-height: 3.5em;
+    line-height: 1.5;
+  }
+  .entrance-tally strong {
+    font-weight: 700;
+  }
+  .entrance-tally > span {
+    display: block;
+    font-family: var(--font-interface);
+  }
+  .entrance-direct-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 44px;
+    font-size: max(0.75rem, calc(13.6 * var(--scene-unit)));
+    text-underline-offset: 0.3em;
+    text-decoration: underline;
+  }
+  .entrance-threshold {
+    z-index: 60;
+  }
+  .entrance-threshold section {
+    scroll-margin-top: 8rem;
+    padding: calc(12.8 * var(--scene-unit)) calc(16 * var(--scene-unit));
+    border-top: 3px solid var(--ink);
+  }
+  .threshold-edition {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    font-family: var(--font-pixel);
+    font-size: max(0.65rem, calc(12.8 * var(--scene-unit)));
+  }
+  .entrance-threshold h2 {
+    font-family: var(--font-display);
+    font-size: calc(27.2 * var(--scene-unit));
+    font-weight: 800;
+    margin-block: 0.4em;
+    line-height: 1.1;
+  }
+  .entrance-threshold section > p:not(.threshold-edition) {
+    font-size: max(0.75rem, calc(14.4 * var(--scene-unit)));
+  }
+  .entrance-threshold a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 44px;
+    font-size: max(0.75rem, calc(14.4 * var(--scene-unit)));
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .entrance-floor-label {
+    position: absolute;
+    bottom: 2%;
+    left: 4%;
+    right: 4%;
+    font-family: var(--font-pixel);
+    font-size: calc(16 * var(--scene-unit));
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .entrance-identity h1 {
+    color: var(--color-turquoise);
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+  }
+  .entrance-bang {
+    color: var(--color-hot-pink);
+    -webkit-text-stroke: 2px var(--ink);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .entrance-print:hover .object-art {
+    filter: drop-shadow(4px 6px 0 var(--color-lavender));
+  }
+  .entrance-collectible:hover .entrance-patch {
+    transform: rotate(-4deg);
+    transition: transform var(--duration-normal) var(--ease-playful);
+  }
+  .entrance-cabinet:hover .entrance-arcade {
+    transform: translateY(-3px);
+    transition: transform var(--duration-normal);
+  }
+}
+
+/* The same scene has one readable, linear alternative. No hidden second artwork tree. */
+.exhibition:not([data-mode='horizontal']) {
+  .exhibition-zone {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    padding: 1.5rem var(--spacing-gutter) 3rem;
+  }
+  .exhibition-wall {
+    inset: 0;
+    border-bottom: none;
+  }
+  .exhibition-floor {
+    inset: auto 0 0;
+    height: 48%;
+    pointer-events: none;
+  }
+  .wall-seam {
+    display: none;
+  }
+  .wall-object {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    z-index: 1;
+    min-width: 0;
+    align-self: center;
+  }
+  .object-art {
+    transform: none;
+  }
+  .entrance-edition {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    z-index: 1;
+    font-size: 0.75rem;
+    gap: 0.5rem;
+  }
+  .entrance-edition > span:last-child {
+    display: none;
+  }
+  .entrance-identity {
+    grid-column: 1 / -1;
+  }
+  .entrance-open {
+    font-size: 0.75rem;
+  }
+  .entrance-identity h1 {
+    font-size: clamp(5rem, calc(352 * var(--scene-unit)), 12rem);
+    margin-block: 0.25em 0.1em;
+  }
+  .entrance-tagline {
+    font-size: clamp(2rem, calc(120 * var(--scene-unit)), 4rem);
+  }
+  .entrance-scribble {
+    position: relative;
+    inset: auto;
+    justify-content: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+    transform: none;
+  }
+  .entrance-scribble .arca-annotation {
+    font-size: 1.125rem;
+  }
+  .entrance-scribble .arca-doodle {
+    width: 3rem;
+    height: 3rem;
+  }
+  .entrance-print {
+    max-width: 18rem;
+    justify-self: center;
+    transform: rotate(-4deg);
+  }
+  .entrance-print .arca-poster__frame {
+    padding: 0.4rem;
+  }
+  .entrance-print figcaption {
+    font-size: 0.7rem;
+    margin-top: 0.75rem;
+  }
+  .entrance-replay-sticker {
+    max-width: 8rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .entrance-replay-sticker .arca-sticker {
+    padding: 0.75rem;
+    font-size: 1.2rem;
+  }
+  .entrance-flower {
+    position: absolute;
+    width: 3.5rem;
+    right: 5%;
+    top: 8rem;
+    left: auto;
+  }
+  .entrance-cabinet {
+    max-width: 16rem;
+    justify-self: center;
+  }
+  .entrance-cabinet figcaption {
+    font-size: 0.65rem;
+  }
+  .entrance-collectible {
+    max-width: 14rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .entrance-collectible figcaption {
+    font-size: 0.75rem;
+  }
+  .entrance-collectible figcaption span {
+    font-size: 1rem;
+  }
+  .entrance-shelf {
+    grid-column: 1 / -1;
+    width: min(100%, 24rem);
+    justify-self: center;
+  }
+  .entrance-shelf .arca-book {
+    min-height: 12rem;
+    padding-left: 0.5rem;
+  }
+  .entrance-shelf .arca-book__cover {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  .entrance-shelf .arca-book__title {
+    font-size: 1.2rem;
+  }
+  .entrance-shelf .arca-book__edition,
+  .entrance-shelf .arca-book__footer {
+    font-size: 0.65rem;
+  }
+  .entrance-shelf .arca-book .arca-doodle {
+    width: 2rem;
+    height: 2rem;
+  }
+  .entrance-shelf .arca-bookshelf figcaption,
+  .entrance-record figcaption {
+    font-size: 0.7rem;
+    margin-top: 0.75rem;
+  }
+  .entrance-record {
+    position: absolute;
+    bottom: 36%;
+    right: 6%;
+    left: auto;
+    width: 20%;
+    max-width: 7rem;
+    pointer-events: none;
+  }
+  .entrance-record .arca-vinyl__label strong {
+    font-size: 0.6rem;
+  }
+  .entrance-record .arca-vinyl__label span,
+  .entrance-record figcaption {
+    display: none;
+  }
+  .entrance-tiny-star {
+    display: none;
+  }
+  .entrance-start {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .entrance-invitation {
+    font-size: 1rem;
+    max-width: 30ch;
+    margin: 0 auto 1rem;
+  }
+  .entrance-start-control {
+    width: auto;
+    min-width: min(100%, 15rem);
+    font-size: 1.5rem;
+  }
+  .entrance-tally {
+    font-size: 0.8rem;
+    margin-top: 1.5rem;
+  }
+  .entrance-direct-link {
+    font-size: 0.875rem;
+  }
+  .entrance-threshold {
+    grid-column: 1 / -1;
+  }
+  .entrance-threshold section {
+    padding: 1rem;
+    border: var(--border-bold);
+    background: var(--color-lavender);
+  }
+  .threshold-edition {
+    font-size: 0.8rem;
+  }
+  .entrance-threshold h2 {
+    font-size: 1.75rem;
+  }
+  .entrance-threshold section > p:not(.threshold-edition),
+  .entrance-threshold a {
+    font-size: 0.875rem;
+  }
+  .entrance-floor-label {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .exhibition-wall,
+  .exhibition-floor {
+    background: Canvas;
+  }
+  .wall-light,
+  .floor-grid,
+  .floor-light {
+    display: none;
+  }
+  .entrance-identity h1,
+  .entrance-bang {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+  .entrance-tagline > span {
+    box-shadow: none;
+  }
+}

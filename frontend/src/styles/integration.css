@@ -1,0 +1,114 @@
+@layer components {
+  .page-foundation__body > *,
+  .integration-sections > *,
+  .integration-section,
+  .integration-status {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .page-foundation__body h2,
+  .integration-status h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .secondary-specimen {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  .resource-list {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+  }
+  .resource-list > li {
+    border-top: 1px solid var(--rule);
+    padding-block: var(--space-6);
+    overflow-wrap: anywhere;
+  }
+  .resource-list > li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .resource-list a,
+  .reference-list a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .resource-list__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-lead);
+  }
+  .resource-path {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    margin-top: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+  .resource-facts {
+    font-size: var(--text-label);
+    color: var(--ink-muted);
+    margin-top: var(--space-2);
+  }
+  .result-pagination {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .result-pagination p {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+  }
+  .integration-sections {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .integration-section,
+  .integration-sections > section,
+  .integration-status {
+    width: 100%;
+    border-top: 2px solid var(--accent);
+    padding-top: var(--space-6);
+  }
+  .integration-section > *,
+  .integration-sections > section > *,
+  .integration-status > * {
+    margin-bottom: var(--space-3);
+  }
+  .reference-list {
+    list-style: disc;
+    padding-left: var(--space-6);
+    overflow-wrap: anywhere;
+  }
+  .api-json {
+    width: 100%;
+    max-height: 26rem;
+    overflow: auto;
+    padding: var(--space-4);
+    background: var(--surface-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  details > summary {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    padding-block: var(--space-3);
+  }
+  .api-validation-errors {
+    color: var(--ink);
+    padding-left: var(--space-6);
+    overflow-wrap: anywhere;
+  }
+}

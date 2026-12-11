@@ -5,10 +5,15 @@ __pycache__/
 
 # Secrets
 .env
+.env.*
+!.env.example
 
 # Frontend
 node_modules/
 dist/
+coverage/
+.vitest/
+*.tsbuildinfo
 
 # Asset storage
 /storage/

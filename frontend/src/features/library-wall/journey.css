@@ -1,0 +1,472 @@
+@layer components {
+  .exhibition {
+    position: relative;
+  }
+  .exhibition-world {
+    display: block;
+    aspect-ratio: auto;
+    width: 100%;
+    height: auto;
+  }
+  .exhibition-zone {
+    position: relative;
+    min-width: 0;
+    outline-offset: -4px;
+    scroll-margin-top: 7rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .exhibition-zone {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    padding: 1.5rem var(--spacing-gutter) 3rem;
+  }
+  .exhibition[data-mode='horizontal'] .exhibition-viewport {
+    width: 100%;
+    overflow: clip;
+  }
+  .exhibition[data-mode='horizontal'] .exhibition-camera {
+    width: max-content;
+    will-change: transform;
+    padding-top: 12px;
+  }
+  .exhibition[data-mode='horizontal'] .exhibition-zone {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    left: var(--zone-x);
+    width: var(--zone-width);
+  }
+  .exhibition[data-mode='horizontal'] .wall-object {
+    position: absolute;
+    left: var(--object-x);
+    top: var(--object-y);
+    width: var(--object-width);
+  }
+  .entrance-edition {
+    left: calc(64 * var(--scene-unit));
+    right: auto;
+  }
+  .entrance-identity {
+    padding-top: calc(36 * var(--scene-unit));
+  }
+  .entrance-identity h1 {
+    font-size: calc(218 * var(--scene-unit));
+  }
+  .entrance-scribble {
+    bottom: -18%;
+  }
+  .entrance-scribble .arca-annotation {
+    font-size: calc(22 * var(--scene-unit));
+  }
+  .entrance-record {
+    z-index: 25;
+  }
+  .entrance-record .arca-vinyl__disc {
+    transform-origin: center;
+  }
+  .entrance-start-control {
+    white-space: nowrap;
+    width: 100%;
+    gap: 0.45em;
+    font-size: clamp(1.125rem, calc(30 * var(--scene-unit)), 1.75rem);
+  }
+  .entrance-shelf .arca-book__title {
+    font-size: calc(20.8 * var(--scene-unit));
+  }
+  .entrance-shelf .arca-bookshelf__objects .arca-book:nth-child(even) {
+    min-height: calc(210 * var(--scene-unit));
+  }
+  .study-books .arca-bookshelf__objects .arca-book:nth-child(even) {
+    min-height: calc(230 * var(--scene-unit));
+  }
+  .exhibition[data-mode='horizontal'] .entrance-start-control {
+    min-height: 48px;
+  }
+  .exhibition[data-mode='horizontal'] .entrance-tally {
+    margin-top: calc(20 * var(--scene-unit));
+  }
+  .exhibition[data-mode='horizontal'] .entrance-tiny-star {
+    pointer-events: none;
+  }
+  .journey-guidance {
+    position: relative;
+    padding: 0.5rem var(--spacing-gutter);
+    background: var(--surface);
+    border-bottom: var(--border-fine);
+  }
+  .journey-direction {
+    display: none;
+  }
+  .journey-meter {
+    display: none;
+  }
+  .journey-stops {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+  }
+  .journey-stops a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: var(--ink);
+    font-family: var(--font-interface);
+    font-size: 0.75rem;
+    text-underline-offset: 0.25em;
+  }
+  .journey-stops a:hover {
+    text-decoration: underline;
+  }
+  .journey-stops a > span {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+  }
+  .exhibition[data-mode='horizontal'] .journey-guidance {
+    position: fixed;
+    z-index: 20;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(42rem, 94vw);
+    border: var(--border-bold);
+    border-radius: var(--radius-soft);
+    padding: 0.25rem 1rem;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .exhibition[data-mode='horizontal'] .journey-direction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+  }
+  .exhibition[data-mode='horizontal'] .journey-meter {
+    display: block;
+    position: absolute;
+    height: 3px;
+    left: 0;
+    right: 0;
+    top: -1px;
+    overflow: hidden;
+  }
+  .journey-meter > span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .zone-heading,
+  .collection-portal,
+  .workshop-portal {
+    z-index: 50;
+  }
+  .zone-edition {
+    font-family: var(--font-pixel);
+    font-size: max(0.75rem, calc(19 * var(--scene-unit)));
+    margin-bottom: 1em;
+  }
+  .zone-heading h2 {
+    font-family: var(--font-artistic);
+    font-weight: 400;
+    font-size: calc(70 * var(--scene-unit));
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.4em;
+  }
+  .zone-heading p:not(.zone-edition),
+  .painted-portal > p:not(.zone-edition) {
+    font-size: max(0.875rem, calc(24 * var(--scene-unit)));
+    line-height: 1.5;
+  }
+  .zone-heading a {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 44px;
+    font-size: max(0.875rem, calc(22 * var(--scene-unit)));
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    margin-top: 0.5em;
+  }
+  .study-books .arca-book {
+    width: 30%;
+    min-height: calc(245 * var(--scene-unit));
+  }
+  .study-books .arca-book__cover {
+    padding: calc(16 * var(--scene-unit));
+  }
+  .study-books .arca-book__title {
+    font-size: calc(22 * var(--scene-unit));
+  }
+  .study-books .arca-book__edition,
+  .study-books .arca-book__footer {
+    font-size: calc(12 * var(--scene-unit));
+  }
+  .study-books .arca-book .arca-doodle {
+    width: calc(44 * var(--scene-unit));
+    height: calc(44 * var(--scene-unit));
+  }
+  .study-books .arca-bookshelf__objects {
+    padding: 0;
+    gap: calc(12 * var(--scene-unit));
+  }
+  .study-poster .arca-poster__print {
+    min-height: calc(460 * var(--scene-unit));
+    padding: calc(28 * var(--scene-unit));
+  }
+  .study-poster .arca-poster__frame {
+    padding: calc(12 * var(--scene-unit));
+  }
+  .study-print-edition {
+    font-family: var(--font-pixel);
+    font-size: calc(16 * var(--scene-unit));
+  }
+  .study-poster .arca-doodle {
+    display: block;
+    color: var(--color-hot-pink);
+    width: 60%;
+    margin: calc(28 * var(--scene-unit)) auto;
+  }
+  .study-poster strong {
+    display: block;
+    font-family: var(--font-artistic);
+    font-size: calc(62 * var(--scene-unit));
+    font-weight: 400;
+    line-height: 1;
+  }
+  .study-poster .arca-poster__print > span {
+    display: block;
+    margin-top: 1em;
+    font-family: var(--font-pixel);
+    font-size: calc(17 * var(--scene-unit));
+  }
+  .study-material .arca-material__sample {
+    padding: calc(20 * var(--scene-unit));
+  }
+  .study-sculpture .arca-pedestal__object {
+    height: calc(230 * var(--scene-unit));
+  }
+  .study-sculpture .arca-sculpture {
+    width: calc(230 * var(--scene-unit));
+    height: calc(230 * var(--scene-unit));
+  }
+  .study-sculpture .arca-pedestal__plinth {
+    height: calc(130 * var(--scene-unit));
+    padding: calc(20 * var(--scene-unit));
+  }
+  .study-sculpture .arca-pedestal__plinth span {
+    font-size: calc(12 * var(--scene-unit));
+  }
+  .study-books figcaption,
+  .study-poster figcaption,
+  .study-material figcaption,
+  .study-sculpture figcaption {
+    font-size: max(0.65rem, calc(12 * var(--scene-unit)));
+    margin-top: 0.75rem;
+  }
+  .painted-portal {
+    position: relative;
+    padding: calc(48 * var(--scene-unit));
+    border: 5px solid var(--ink);
+    background: var(--tone);
+    color: var(--on-tone);
+    box-shadow: calc(14 * var(--scene-unit)) calc(16 * var(--scene-unit)) 0 var(--ink);
+  }
+  .collection-portal .painted-portal {
+    transform: rotate(-2deg);
+  }
+  .painted-portal h2,
+  .painted-portal h3 {
+    font-family: var(--font-artistic);
+    font-size: calc(90 * var(--scene-unit));
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.4em;
+  }
+  .painted-portal h3 {
+    font-size: calc(56 * var(--scene-unit));
+  }
+  .painted-portal .arca-button {
+    margin-top: 1.5rem;
+    font-size: max(0.875rem, calc(21 * var(--scene-unit)));
+    min-height: 44px;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0.7em 1em;
+  }
+  .painted-portal > .arca-doodle {
+    position: absolute;
+    top: -2rem;
+    right: -2rem;
+    width: calc(125 * var(--scene-unit));
+    color: var(--color-hot-pink);
+    filter: drop-shadow(2px 2px 0 var(--ink));
+  }
+  .workshop-portal .painted-portal {
+    border-radius: 45% 45% 0 0;
+    padding-top: calc(100 * var(--scene-unit));
+    text-align: center;
+  }
+  .workshop-mark {
+    display: grid;
+    place-items: center;
+    width: calc(130 * var(--scene-unit));
+    height: calc(130 * var(--scene-unit));
+    margin: 0 auto calc(28 * var(--scene-unit));
+    border-radius: 50%;
+    border: var(--border-bold);
+    background: var(--color-lavender);
+  }
+  .workshop-mark svg {
+    width: 55%;
+    height: 55%;
+  }
+  .exhibition:not([data-mode='horizontal']) .entrance-identity {
+    padding-top: 0;
+  }
+  .exhibition:not([data-mode='horizontal']) .exhibition-world {
+    --scene-unit: calc(100cqw / 1600);
+  }
+  .exhibition:not([data-mode='horizontal']) .entrance-shelf .arca-book__title {
+    font-size: 1.2rem;
+  }
+  .exhibition:not([data-mode='horizontal'])
+    .entrance-shelf
+    .arca-bookshelf__objects
+    .arca-book:nth-child(even),
+  .exhibition:not([data-mode='horizontal'])
+    .study-books
+    .arca-bookshelf__objects
+    .arca-book:nth-child(even) {
+    min-height: 11rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .entrance-start-control {
+    width: auto;
+  }
+  .exhibition:not([data-mode='horizontal']) .entrance-identity h1 {
+    font-size: clamp(5rem, 22cqw, 12rem);
+  }
+  .exhibition:not([data-mode='horizontal']) .entrance-record {
+    pointer-events: auto;
+  }
+  .exhibition:not([data-mode='horizontal']) .zone-heading,
+  .exhibition:not([data-mode='horizontal']) .study-books,
+  .exhibition:not([data-mode='horizontal']) .collection-portal,
+  .exhibition:not([data-mode='horizontal']) .workshop-portal {
+    grid-column: 1 / -1;
+  }
+  .exhibition:not([data-mode='horizontal']) .zone-edition {
+    font-size: 0.875rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .zone-heading h2 {
+    font-size: clamp(2rem, 6vw, 4rem);
+  }
+  .exhibition:not([data-mode='horizontal']) .zone-heading p:not(.zone-edition),
+  .exhibition:not([data-mode='horizontal']) .painted-portal > p:not(.zone-edition) {
+    font-size: 1rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .zone-heading a {
+    font-size: 1rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-books .arca-book {
+    min-height: 11rem;
+    padding-left: 0.4rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-books .arca-book__cover {
+    padding: 0.5rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-books .arca-book__title {
+    font-size: 1.1rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-books .arca-book__edition,
+  .exhibition:not([data-mode='horizontal']) .study-books .arca-book__footer {
+    font-size: 0.6rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-books .arca-book .arca-doodle {
+    width: 2rem;
+    height: 2rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-books .arca-bookshelf__objects {
+    gap: 0.4rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-poster .arca-poster__print {
+    min-height: 0;
+    padding: 0.75rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-poster .arca-poster__frame {
+    padding: 0.4rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-print-edition,
+  .exhibition:not([data-mode='horizontal']) .study-poster .arca-poster__print > span {
+    font-size: 0.65rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-poster .arca-doodle {
+    margin: 1rem auto;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-poster strong {
+    font-size: clamp(1.2rem, 5vw, 3rem);
+  }
+  .exhibition:not([data-mode='horizontal']) .study-material .arca-material__sample {
+    padding: 0.75rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-sculpture {
+    grid-column: 1 / -1;
+    width: min(18rem, 100%);
+    justify-self: center;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-sculpture .arca-pedestal__object,
+  .exhibition:not([data-mode='horizontal']) .study-sculpture .arca-sculpture {
+    height: 10rem;
+    width: 100%;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-sculpture .arca-pedestal__plinth {
+    height: 5rem;
+    padding: 1rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .study-sculpture .arca-pedestal__plinth span {
+    font-size: 0.75rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .painted-portal {
+    padding: 1.5rem;
+    border-width: 3px;
+    box-shadow: 5px 6px 0 var(--ink);
+  }
+  .exhibition:not([data-mode='horizontal']) .painted-portal h2 {
+    font-size: clamp(2rem, 8vw, 4rem);
+  }
+  .exhibition:not([data-mode='horizontal']) .painted-portal h3 {
+    font-size: 2rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .painted-portal .arca-button {
+    font-size: 0.875rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .painted-portal > .arca-doodle {
+    width: 3rem;
+    top: -1rem;
+    right: -0.5rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .workshop-portal .painted-portal {
+    padding-top: 4rem;
+  }
+  .exhibition:not([data-mode='horizontal']) .workshop-mark {
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .painted-portal {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .journey-meter > span {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "family": "Bricolage Grotesque",
+    "subset": "latin-ext",
+    "file": "bricolage-grotesque-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGGInHEVA.woff2",
+    "bytes": 30720,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/OFL.txt"
+  },
+  {
+    "family": "Bricolage Grotesque",
+    "subset": "latin",
+    "file": "bricolage-grotesque-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+    "bytes": 77836,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/OFL.txt"
+  },
+  {
+    "family": "Space Grotesk",
+    "subset": "latin-ext",
+    "file": "space-grotesk-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2",
+    "bytes": 18940,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt"
+  },
+  {
+    "family": "Space Grotesk",
+    "subset": "latin",
+    "file": "space-grotesk-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+    "bytes": 22288,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt"
+  },
+  {
+    "family": "Permanent Marker",
+    "subset": "latin",
+    "file": "permanent-marker-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/permanentmarker/v16/Fh4uPib9Iyv2ucM6pGQMWimMp004La2Cfw.woff2",
+    "bytes": 29564,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/apache/permanentmarker/LICENSE.txt"
+  },
+  {
+    "family": "JetBrains Mono",
+    "subset": "latin-ext",
+    "file": "jetbrains-mono-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD1OwG_TA.woff2",
+    "bytes": 15196,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt"
+  },
+  {
+    "family": "JetBrains Mono",
+    "subset": "latin",
+    "file": "jetbrains-mono-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD7OwE.woff2",
+    "bytes": 40404,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt"
+  },
+  {
+    "family": "Bowlby One SC",
+    "subset": "latin-ext",
+    "file": "bowlby-one-sc-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/bowlbyonesc/v27/DtVlJxerQqQm37tzN3wMug9P_gH2ojhN.woff2",
+    "bytes": 10396,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/bowlbyonesc/OFL.txt"
+  },
+  {
+    "family": "Bowlby One SC",
+    "subset": "latin",
+    "file": "bowlby-one-sc-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/bowlbyonesc/v27/DtVlJxerQqQm37tzN3wMug9P_g_2og.woff2",
+    "bytes": 23708,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/bowlbyonesc/OFL.txt"
+  },
+  {
+    "family": "Pixelify Sans",
+    "subset": "latin-ext",
+    "file": "pixelify-sans-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/pixelifysans/v3/CHylV-3HFUT7aC4iv1TxGDR9JnMEi1lR.woff2",
+    "bytes": 8208,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/pixelifysans/OFL.txt"
+  },
+  {
+    "family": "Pixelify Sans",
+    "subset": "latin",
+    "file": "pixelify-sans-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/pixelifysans/v3/CHylV-3HFUT7aC4iv1TxGDR9Jn0Eiw.woff2",
+    "bytes": 12016,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/pixelifysans/OFL.txt"
+  }
+]

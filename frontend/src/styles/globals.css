@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+@import './components.css';
+@import './showcase.css';
+@import './application.css';
+@import './integration.css';
+@import './retro-pop.css';
+
+:root {
+  font-family: var(--font-interface);
+  color: var(--ink);
+  background-color: var(--surface);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+input,
+textarea,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--color-sunshine);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: var(--focus-width) solid var(--ink);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+img,
+svg {
+  max-width: 100%;
+}
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 50;
+  transform: translateY(-200%);
+  padding: var(--space-3) var(--space-4);
+  background: var(--ink);
+  color: var(--surface);
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-stamp);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .arca-button:active:not(:disabled),
+  .arca-icon-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .arca-button,
+  .arca-icon-button,
+  .arca-search__control,
+  .arca-category-label {
+    border: 2px solid ButtonText;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

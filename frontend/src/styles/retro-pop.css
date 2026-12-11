@@ -1,0 +1,213 @@
+/* Appearance only: existing composition, routes, scene ownership and hit targets stay intact. */
+@layer components {
+  :root {
+    background-image: var(--paper-texture);
+    background-size: 4px 4px;
+  }
+  .app-header {
+    border-bottom: var(--border-bold);
+    background-image: var(--paper-texture);
+    background-size: 4px 4px;
+  }
+  .app-search-trigger {
+    border-color: var(--ink);
+    background-color: var(--color-sunshine);
+  }
+  .collection-link {
+    background-color: var(--color-lavender);
+  }
+  .foundation-status {
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--color-lime-pop);
+    border: var(--border-bold);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .page-foundation h1 {
+    text-shadow: 3px 3px 0 var(--color-sunshine);
+  }
+  .foundation-links a {
+    padding-inline: var(--space-3);
+    border: var(--border-bold);
+    background: var(--color-sunshine);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .foundation-links a:nth-child(even) {
+    background: var(--color-lavender);
+  }
+  .studio-masthead {
+    border-bottom-width: 2px;
+  }
+  .studio-section,
+  .studio-footer {
+    border-top-width: 2px;
+  }
+  .studio-masthead .specimen-label,
+  .masthead-note,
+  .poster-edition,
+  .poster-bottom,
+  .arca-book__edition,
+  .arca-vinyl__label span {
+    font-family: var(--font-pixel);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .masthead-note {
+    background: var(--color-lime-pop);
+    border: var(--border-bold);
+    padding: var(--space-1) var(--space-3);
+  }
+  .poster-edition {
+    font-size: 0.875rem;
+  }
+  .poster-bottom {
+    font-size: 0.75rem;
+  }
+  .arca-book__edition {
+    font-size: 0.75rem;
+  }
+  .arca-vinyl__label span {
+    font-size: clamp(0.55rem, 0.9vw, 0.75rem);
+  }
+  .pixel-specimen {
+    font-family: var(--font-pixel);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    background: var(--color-sunshine);
+    border: var(--border-bold);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: var(--space-3);
+    margin-block: var(--space-4);
+  }
+  .edition-dot {
+    background: var(--color-cherry-red);
+    border: 1px solid var(--ink);
+  }
+  .studio-hero h1,
+  .studio-hero h1 > span,
+  .type-display > p > span {
+    color: var(--ink);
+  }
+  .studio-hero h1 {
+    text-shadow: 3px 3px 0 var(--color-sunshine);
+  }
+  .study-heading h2 {
+    text-decoration: underline;
+    text-decoration-color: var(--color-hot-pink);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.12em;
+  }
+  .study-heading .specimen-label > span {
+    display: inline-block;
+    background: var(--color-lavender);
+    border: var(--border-bold);
+    padding-inline: var(--space-2);
+    color: var(--ink);
+  }
+  .hero-poster .arca-poster__print {
+    background-image: radial-gradient(var(--print-dots) 0.6px, transparent 0.8px);
+    background-size: 6px 6px;
+  }
+  .arca-poster__frame {
+    box-shadow:
+      5px 5px 0 var(--color-lavender),
+      7px 7px 0 var(--ink);
+  }
+  .poster-flower {
+    color: var(--color-cherry-red);
+    filter: drop-shadow(2px 2px 0 var(--ink));
+  }
+  .hero-spark {
+    filter: drop-shadow(2px 2px 0 var(--ink));
+  }
+  .hero-footnote .arca-doodle,
+  .material-arrow {
+    color: var(--color-arcade-blue);
+  }
+  .hero-sticker {
+    filter: drop-shadow(2px 2px 0 var(--ink));
+  }
+  .sticker-study {
+    background-color: var(--color-lavender);
+    border: var(--border-bold);
+    box-shadow: var(--shadow-ink);
+  }
+  .arca-pedestal__plinth {
+    background: var(--color-sunshine);
+    box-shadow:
+      inset -1rem 0 0 var(--color-tangerine),
+      var(--shadow-paper);
+  }
+  .arca-material__sample,
+  .arca-book {
+    border: var(--border-bold);
+  }
+  .query-note {
+    background: var(--color-lavender);
+    border: var(--border-bold);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .resource-list > li {
+    border-color: var(--ink);
+  }
+  .resource-list__title > a {
+    text-decoration-color: var(--color-cherry-red);
+    text-decoration-thickness: 2px;
+  }
+  .result-pagination {
+    border-bottom: var(--border-bold);
+    padding-bottom: var(--space-4);
+  }
+}
+
+/* Dark letter outlines provide the contrast. Browsers without stroke keep dark ink. */
+@supports (-webkit-text-stroke: 1px black) {
+  .studio-hero h1 {
+    color: var(--color-turquoise);
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+  }
+  .studio-hero h1 > span {
+    color: var(--color-hot-pink);
+    -webkit-text-stroke: 2px var(--ink);
+  }
+  .type-display > p > span {
+    color: var(--color-lime-pop);
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  .app-header,
+  .hero-poster .arca-poster__print {
+    background-image: none;
+  }
+  .studio-hero h1,
+  .studio-hero h1 > span,
+  .type-display > p > span {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+  .page-foundation h1 {
+    text-shadow: none;
+  }
+}
+
+@media print {
+  :root,
+  .app-header,
+  .hero-poster .arca-poster__print {
+    background-image: none;
+  }
+  .studio-hero h1,
+  .studio-hero h1 > span,
+  .type-display > p > span {
+    color: var(--ink);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+}

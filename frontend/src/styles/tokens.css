@@ -1,0 +1,159 @@
+/* Primitives: the palette and scale live here. Tailwind 4 exposes these as utilities. */
+@theme static {
+  --color-gallery-white: #f2f0e9;
+  --color-soft-black: #202020;
+  --color-bubblegum: #ff70a6;
+  --color-hot-pink: #e52b91;
+  --color-sunshine: #ffd23f;
+  --color-turquoise: #13c4cf;
+  --color-lime-pop: #c4f04d;
+  --color-tangerine: #ff633c;
+  --color-lavender: #b69cff;
+  --color-studio-mist: #eae6f2;
+  --color-arcade-blue: #008dc4;
+  --color-comic-green: #42ad53;
+  --color-cherry-red: #ef4050;
+
+  --font-display: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+  --font-artistic: 'Bowlby One SC', 'Arial Black', sans-serif;
+  --font-interface: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-handwritten: 'Permanent Marker', 'Comic Sans MS', cursive;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+  --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
+
+  --text-caption: 0.75rem;
+  --text-label: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.125rem, 1.7vw, 1.375rem);
+  --text-heading: clamp(2rem, 4.5vw, 4.5rem);
+  --text-display: clamp(3.25rem, 8.4vw, 8.5rem);
+  --text-annotation: clamp(1.125rem, 2vw, 1.625rem);
+
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --spacing-section: clamp(4rem, 8vw, 8rem);
+  --radius-stamp: 0.25rem;
+  --radius-soft: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-ink: 4px 4px 0 var(--color-soft-black);
+  --shadow-paper: 8px 10px 0 color-mix(in srgb, var(--color-soft-black) 12%, transparent);
+  --shadow-raised: 7px 7px 0 var(--color-soft-black);
+
+  --breakpoint-xs: 23rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+  --ease-playful: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  /* Semantic aliases: color never carries a status or category by itself. */
+  --surface: var(--color-studio-mist);
+  --ink: var(--color-soft-black);
+  --ink-muted: color-mix(in srgb, var(--ink) 78%, var(--surface));
+  --accent: var(--color-turquoise);
+  /* Turquoise needs dark text. Its saturated fill is not readable body ink. */
+  --on-accent: var(--color-soft-black);
+  /* Hot Pink requires deeper black for normal-size lettering (5.09:1). */
+  --ink-deep: #000000;
+  --on-hot-pink: var(--ink-deep);
+  --on-arcade-blue: var(--ink-deep);
+  --on-cherry-red: var(--ink-deep);
+  --paper-grain: color-mix(in srgb, var(--ink) 5%, transparent);
+  --paper-texture: radial-gradient(var(--paper-grain) 0.5px, transparent 0.7px);
+  --print-dots: color-mix(in srgb, var(--ink) 10%, transparent);
+  --ink-accent: color-mix(in srgb, var(--color-turquoise) 30%, var(--color-soft-black));
+  --rule: color-mix(in srgb, var(--ink) 25%, transparent);
+  --surface-muted: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  --space-1: calc(var(--spacing) * 1);
+  --space-2: calc(var(--spacing) * 2);
+  --space-3: calc(var(--spacing) * 3);
+  --space-4: calc(var(--spacing) * 4);
+  --space-6: calc(var(--spacing) * 6);
+  --space-8: calc(var(--spacing) * 8);
+  --space-12: calc(var(--spacing) * 12);
+  --space-16: calc(var(--spacing) * 16);
+  --leading-display: 0.93;
+  --leading-heading: 1.04;
+  --leading-body: 1.6;
+  --tracking-display: -0.065em;
+  --tracking-label: 0.06em;
+  --border-fine: 1px solid var(--ink);
+  --border-bold: 2px solid var(--ink);
+  --focus-width: 3px;
+  --focus-offset: 4px;
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+  --duration-slow: 420ms;
+  --duration-loading: 1200ms;
+  --tilt-left: -4deg;
+  --tilt-right: 4deg;
+  --interaction-lift: -3px;
+  --page-width: 90rem;
+  --z-tooltip: 20;
+
+  /* Component tokens. Consumer overrides belong at the component boundary. */
+  --button-bg: var(--accent);
+  --button-ink: var(--on-accent);
+  --button-radius: var(--radius-pill);
+  --control-height: 3rem;
+  --input-bg: var(--surface);
+  --input-border: var(--ink);
+  --overlay-bg: var(--surface);
+  --overlay-backdrop: color-mix(in srgb, var(--ink) 48%, transparent);
+  --frame-width: 0.65rem;
+}
+
+/* Every tone defines its readable foreground; Turquoise pairs with Soft Black. */
+[data-tone='gallery-white'] {
+  --tone: var(--color-gallery-white);
+  --on-tone: var(--ink);
+}
+[data-tone='soft-black'] {
+  --tone: var(--color-soft-black);
+  --on-tone: var(--color-gallery-white);
+}
+[data-tone='bubblegum'] {
+  --tone: var(--color-bubblegum);
+  --on-tone: var(--ink);
+}
+[data-tone='sunshine'] {
+  --tone: var(--color-sunshine);
+  --on-tone: var(--ink);
+}
+[data-tone='hot-pink'] {
+  --tone: var(--color-hot-pink);
+  --on-tone: var(--on-hot-pink);
+}
+[data-tone='turquoise'] {
+  --tone: var(--color-turquoise);
+  --on-tone: var(--on-accent);
+}
+[data-tone='lime-pop'] {
+  --tone: var(--color-lime-pop);
+  --on-tone: var(--ink);
+}
+[data-tone='tangerine'] {
+  --tone: var(--color-tangerine);
+  --on-tone: var(--ink);
+}
+[data-tone='lavender'] {
+  --tone: var(--color-lavender);
+  --on-tone: var(--ink);
+}
+[data-tone='arcade-blue'] {
+  --tone: var(--color-arcade-blue);
+  --on-tone: var(--on-arcade-blue);
+}
+[data-tone='comic-green'] {
+  --tone: var(--color-comic-green);
+  --on-tone: var(--ink);
+}
+[data-tone='cherry-red'] {
+  --tone: var(--color-cherry-red);
+  --on-tone: var(--on-cherry-red);
+}

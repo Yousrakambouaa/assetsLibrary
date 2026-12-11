@@ -1,0 +1,621 @@
+@layer components {
+  .arca-wordmark {
+    display: inline-block;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.09em;
+    line-height: 0.9;
+    color: var(--ink);
+  }
+  .arca-wordmark--small {
+    font-size: 2.75rem;
+  }
+  .arca-wordmark--large {
+    font-size: clamp(5rem, 14vw, 12rem);
+  }
+  .arca-wordmark__bang {
+    display: inline-block;
+    transform: rotate(10deg);
+    color: var(--accent);
+    transform-origin: 50% 90%;
+  }
+  .arca-button,
+  .arca-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--control-height);
+    border: var(--border-bold);
+    font-family: var(--font-interface);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      transform var(--duration-fast) var(--ease-playful),
+      box-shadow var(--duration-fast) var(--ease-playful),
+      background-color var(--duration-fast);
+  }
+  .arca-button {
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--button-radius);
+    box-shadow: var(--shadow-ink);
+  }
+  .arca-button--primary {
+    background: var(--button-bg);
+    color: var(--button-ink);
+  }
+  .arca-button--secondary {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .arca-icon-button {
+    width: var(--control-height);
+    min-width: var(--control-height);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .arca-icon-button[aria-pressed='true'] {
+    background: var(--color-sunshine);
+  }
+  .arca-button:active:not(:disabled),
+  .arca-icon-button:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .arca-button:disabled,
+  .arca-icon-button:disabled {
+    cursor: not-allowed;
+    background: var(--surface-muted);
+    color: var(--ink-muted);
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .arca-button[aria-busy='true'] {
+    cursor: progress;
+  }
+  .arca-field-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+  .arca-search {
+    width: 100%;
+    max-width: 34rem;
+  }
+  .arca-search__control {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 3.5rem;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-bold);
+    border-radius: var(--radius-pill);
+    background: var(--input-bg);
+  }
+  .arca-search__control:focus-within {
+    box-shadow: var(--shadow-ink);
+  }
+  .arca-search__control[data-invalid='true'] {
+    border-style: dashed;
+  }
+  .arca-search input {
+    min-width: 0;
+    flex: 1;
+    width: 100%;
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--text-body);
+  }
+  .arca-search input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+  .arca-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .arca-search .arca-icon-button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    width: 2.75rem;
+    border: none;
+    background: var(--surface-muted);
+  }
+  .arca-field-hint {
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+    font-size: var(--text-label);
+    line-height: 1.5;
+  }
+  .arca-category-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: var(--space-1) var(--space-3);
+    background: var(--tone);
+    color: var(--on-tone);
+    border: var(--border-fine);
+    border-radius: var(--radius-stamp);
+    font-size: var(--text-label);
+    font-weight: 500;
+  }
+  .arca-tooltip {
+    display: inline-flex;
+    position: relative;
+    width: fit-content;
+  }
+  .arca-tooltip__bubble {
+    position: absolute;
+    z-index: var(--z-tooltip);
+    bottom: calc(100% + var(--space-2));
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(15rem, 75vw);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-stamp);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: var(--text-label);
+    text-align: center;
+    line-height: 1.45;
+  }
+  .arca-tooltip__bubble::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--space-3);
+    top: 100%;
+  }
+  .arca-sticker {
+    display: inline-grid;
+    place-content: center;
+    text-align: center;
+    background: var(--tone);
+    color: var(--on-tone);
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+    font-size: var(--text-lead);
+  }
+  .arca-sticker--burst {
+    width: 10rem;
+    min-height: 10rem;
+    padding: 2rem;
+    clip-path: polygon(
+      50% 0%,
+      58% 12%,
+      71% 5%,
+      75% 20%,
+      90% 17%,
+      89% 33%,
+      100% 40%,
+      89% 50%,
+      100% 60%,
+      88% 68%,
+      90% 83%,
+      75% 81%,
+      70% 96%,
+      58% 88%,
+      50% 100%,
+      41% 88%,
+      28% 96%,
+      25% 81%,
+      10% 83%,
+      12% 68%,
+      0% 60%,
+      12% 50%,
+      0% 40%,
+      12% 32%,
+      10% 17%,
+      25% 20%,
+      29% 5%,
+      42% 12%
+    );
+  }
+  .arca-sticker--round {
+    width: 8rem;
+    min-height: 8rem;
+    padding: var(--space-4);
+    border: var(--border-bold);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-ink);
+  }
+  .arca-sticker--tape {
+    padding: var(--space-3) var(--space-6);
+    clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 94%);
+  }
+  .arca-annotation {
+    display: inline-block;
+    font-family: var(--font-handwritten);
+    font-size: var(--text-annotation);
+    font-weight: 400;
+    color: var(--ink-accent);
+    transform: rotate(var(--tilt-left));
+    line-height: 1.4;
+  }
+  .arca-doodle {
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    color: inherit;
+    flex-shrink: 0;
+  }
+  .arca-loading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-label);
+  }
+  .arca-spinner {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-pill);
+    animation: arca-spin var(--duration-loading) linear infinite;
+  }
+  .arca-spinner--small {
+    width: 1rem;
+    height: 1rem;
+  }
+  .arca-feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    background: var(--surface);
+    border: var(--border-fine);
+    box-shadow: var(--shadow-paper);
+  }
+  .arca-feedback h3 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  .arca-feedback p {
+    color: var(--ink-muted);
+    font-size: var(--text-label);
+    line-height: var(--leading-body);
+    max-width: 32ch;
+  }
+  .arca-feedback--error {
+    border-top: 0.5rem solid var(--color-tangerine);
+  }
+  .arca-overlay {
+    inset: 0;
+    margin: auto;
+    padding: var(--space-8);
+    width: min(36rem, calc(100% - 2rem));
+    max-height: 85dvh;
+    overflow: auto;
+    border: var(--border-bold);
+    border-radius: var(--radius-soft);
+    color: var(--ink);
+    background: var(--overlay-bg);
+    box-shadow: var(--shadow-ink);
+  }
+  .arca-overlay[open] {
+    animation: arca-arrive var(--duration-normal) var(--ease-settle);
+  }
+  .arca-overlay::backdrop {
+    background: var(--overlay-backdrop);
+  }
+  .arca-overlay__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .arca-overlay h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    letter-spacing: -0.04em;
+  }
+  .arca-overlay__description {
+    margin-top: var(--space-4);
+    color: var(--ink-muted);
+    line-height: var(--leading-body);
+  }
+  .arca-overlay__body {
+    margin-top: var(--space-8);
+    display: grid;
+    gap: var(--space-6);
+  }
+  .arca-overlay--drawer {
+    inset: 0 0 0 auto;
+    margin: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: min(30rem, calc(100% - 1rem));
+    border-radius: 0;
+    box-shadow: none;
+    border-left-width: 4px;
+  }
+  .arca-overlay--drawer[open] {
+    animation-name: arca-drawer;
+  }
+
+  .arca-poster {
+    width: 100%;
+  }
+  .arca-poster__frame {
+    padding: var(--frame-width);
+    background: var(--ink);
+    box-shadow: var(--shadow-paper);
+  }
+  .arca-poster__print {
+    padding: var(--space-6);
+    background: var(--tone);
+    color: var(--on-tone);
+    min-height: 20rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .arca-poster figcaption,
+  .arca-bookshelf figcaption,
+  .arca-vinyl figcaption,
+  .arca-pedestal figcaption,
+  .arca-material figcaption {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    margin-top: var(--space-4);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .arca-book {
+    position: relative;
+    width: 9rem;
+    min-height: 15rem;
+    padding: 0 0 0 0.7rem;
+    background: var(--ink);
+    color: var(--on-tone);
+    border: var(--border-fine);
+    box-shadow: 6px 4px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+    transform: rotate(-4deg);
+    transition: transform var(--duration-normal) var(--ease-playful);
+  }
+  .arca-book::after {
+    content: '';
+    position: absolute;
+    height: 0.35rem;
+    inset: auto 0.2rem -0.35rem 0.6rem;
+    background: repeating-linear-gradient(
+      0deg,
+      var(--surface),
+      var(--surface) 1px,
+      var(--rule) 1px,
+      var(--rule) 2px
+    );
+    border: var(--border-fine);
+    transform: skewX(-35deg);
+  }
+  .arca-book__cover {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-height: inherit;
+    padding: var(--space-4);
+    background: var(--tone);
+  }
+  .arca-book__edition,
+  .arca-book__footer {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.4;
+  }
+  .arca-book__title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  .arca-book .arca-doodle {
+    width: 3rem;
+    height: 3rem;
+  }
+  .arca-book__footer {
+    margin-top: auto;
+  }
+  .arca-bookshelf {
+    width: 100%;
+  }
+  .arca-bookshelf__objects {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+  .arca-bookshelf__objects .arca-book:nth-child(even) {
+    transform: rotate(5deg);
+    min-height: 13rem;
+  }
+  .arca-bookshelf__shelf {
+    height: 0.7rem;
+    background: var(--ink);
+    box-shadow: 0 0.5rem 0 var(--rule);
+    margin-top: 0.4rem;
+  }
+  .arca-vinyl {
+    width: 100%;
+  }
+  .arca-vinyl__disc {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    background: repeating-radial-gradient(
+      circle at center,
+      var(--ink) 0 2px,
+      color-mix(in srgb, var(--ink) 80%, var(--surface)) 3px,
+      var(--ink) 4px
+    );
+    box-shadow: var(--shadow-paper);
+  }
+  .arca-vinyl__label {
+    width: 45%;
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--tone);
+    color: var(--on-tone);
+    text-align: center;
+  }
+  .arca-vinyl__label::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 3px);
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    background: var(--ink);
+    border-radius: var(--radius-pill);
+  }
+  .arca-vinyl__label span {
+    font-family: var(--font-mono);
+    font-size: clamp(0.35rem, 0.7vw, 0.55rem);
+  }
+  .arca-vinyl__label strong {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(0.75rem, 2vw, 1.5rem);
+    line-height: 0.95;
+  }
+  .arca-pedestal {
+    width: 100%;
+  }
+  .arca-pedestal__object {
+    height: 12rem;
+    display: grid;
+    place-items: end center;
+  }
+  .arca-sculpture {
+    height: 12rem;
+    width: 12rem;
+    max-width: 100%;
+    min-height: 0;
+    overflow: visible;
+  }
+  .arca-pedestal__plinth {
+    height: 6rem;
+    border: var(--border-bold);
+    background: var(--color-gallery-white);
+    box-shadow:
+      inset -1rem 0 0 var(--surface-muted),
+      var(--shadow-paper);
+    padding: var(--space-4);
+    display: flex;
+    align-items: flex-end;
+  }
+  .arca-pedestal__plinth span {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+  }
+  .arca-material {
+    width: 100%;
+  }
+  .arca-material__sample {
+    aspect-ratio: 1;
+    background-color: var(--tone);
+    color: var(--on-tone);
+    border: var(--border-fine);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-paper);
+    border-radius: 45% 45% 2% 2%;
+  }
+  .arca-material__sample--grid {
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 1rem 1rem;
+  }
+  .arca-material__sample--dots {
+    background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+    background-size: 0.6rem 0.6rem;
+  }
+  .arca-material__sample--stripes {
+    background-image: repeating-linear-gradient(45deg, transparent 0 8px, var(--rule) 8px 10px);
+  }
+  .arca-material__sample span {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    background: var(--tone);
+    padding: var(--space-1);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .arca-button:hover:not(:disabled) {
+    transform: translate(-1px, var(--interaction-lift));
+    box-shadow: var(--shadow-raised);
+  }
+  .arca-icon-button:hover:not(:disabled) {
+    transform: rotate(-6deg);
+    background: var(--color-lime-pop);
+  }
+  .arca-book:hover {
+    transform: translateY(-0.5rem) rotate(-2deg);
+  }
+  .arca-wordmark:hover .arca-wordmark__bang {
+    animation: arca-wiggle var(--duration-slow) var(--ease-playful);
+  }
+}
+
+@keyframes arca-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes arca-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes arca-drawer {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes arca-wiggle {
+  35% {
+    transform: rotate(-10deg);
+  }
+  70% {
+    transform: rotate(18deg);
+  }
+}
