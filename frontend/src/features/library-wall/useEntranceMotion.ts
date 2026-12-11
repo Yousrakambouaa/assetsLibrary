@@ -21,7 +21,8 @@ export function useEntranceMotion(root: RefObject<HTMLDivElement | null>) {
           ease: 'power2.out',
           clearProps: 'opacity,transform',
         });
-        const layers = [...element.querySelectorAll<HTMLElement>('[data-depth]')];
+        const entrance = element.querySelector<HTMLElement>('#entrance');
+        const layers = [...element.querySelectorAll<HTMLElement>('#entrance [data-depth]')];
         const setters = layers.map((layer) => ({
           layer,
           x: gsap.quickTo(layer, 'x', { duration: 0.65, ease: 'power2.out' }),
@@ -57,15 +58,15 @@ export function useEntranceMotion(root: RefObject<HTMLDivElement | null>) {
           ease: 'sine.inOut',
           delay: 1,
         });
-        element.addEventListener('pointerenter', enter);
-        element.addEventListener('pointermove', move);
-        element.addEventListener('pointerleave', leave);
+        entrance?.addEventListener('pointerenter', enter);
+        entrance?.addEventListener('pointermove', move);
+        entrance?.addEventListener('pointerleave', leave);
         window.addEventListener('scroll', leave, { passive: true });
         window.addEventListener('resize', leave);
         return () => {
-          element.removeEventListener('pointerenter', enter);
-          element.removeEventListener('pointermove', move);
-          element.removeEventListener('pointerleave', leave);
+          entrance?.removeEventListener('pointerenter', enter);
+          entrance?.removeEventListener('pointermove', move);
+          entrance?.removeEventListener('pointerleave', leave);
           window.removeEventListener('scroll', leave);
           window.removeEventListener('resize', leave);
         };

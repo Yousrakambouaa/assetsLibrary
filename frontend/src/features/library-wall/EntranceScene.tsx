@@ -4,14 +4,16 @@ import { Annotation, Book, Bookshelf, Doodle, FramedPoster, Sticker } from '@/co
 import { buttonClasses } from '@/components/ui/button-styles';
 import { ExhibitionEnvironment, WallObject } from './ExhibitionEnvironment';
 import { ArcadeCabinet } from './art/ArcadeCabinet';
-import { PatchMascot } from './art/PatchMascot';
+import { PatchGuide } from './PatchGuide';
 import { PixelFlower, ReusePrint } from './art/EntrancePrints';
 import { LibraryTally } from './LibraryTally';
 import { EXHIBITION } from './scene';
 import { ExhibitionZone } from './ExhibitionZone';
-import { WallStudies, CollectionWorkshopZone } from './WallStudies';
+import { CategoryExhibitions } from './CategoryExhibitions';
+import { CollectionWorkshopZone } from './CollectionWorkshopZone';
 import { JourneyLink } from './JourneyLink';
 import { HoverVinyl } from './HoverVinyl';
+import { EntranceCategoryLink } from './EntranceCategoryLink';
 
 export function EntranceScene() {
   return (
@@ -88,10 +90,17 @@ export function EntranceScene() {
           placement={{ x: 1250, y: 245, width: 283, depth: 1.5 }}
           className="entrance-cabinet"
         >
-          <figure>
-            <ArcadeCabinet />
-            <figcaption>ARCA REPLAY</figcaption>
-          </figure>
+          <Link
+            className="entrance-vault-action"
+            to="/vault"
+            aria-label="Open the Game Vault"
+            title="Open the Game Vault"
+          >
+            <figure>
+              <ArcadeCabinet />
+              <figcaption>ENTER THE GAME VAULT</figcaption>
+            </figure>
+          </Link>
         </WallObject>
         <WallObject
           id="patch"
@@ -99,9 +108,9 @@ export function EntranceScene() {
           className="entrance-collectible"
         >
           <figure>
-            <PatchMascot />
+            <PatchGuide />
             <figcaption>
-              <span>PATCH / THE IDEA KEEPER</span>
+              <span>PATCH / THE IDEA KEEPER · TAP FOR A TIP</span>
             </figcaption>
           </figure>
         </WallObject>
@@ -111,8 +120,20 @@ export function EntranceScene() {
           className="entrance-shelf"
         >
           <Bookshelf title="ARCA editions">
-            <Book title="Happy accidents" tone="lavender" number="01" />
-            <Book title="New worlds" tone="comic-green" number="02" />
+            <EntranceCategoryLink
+              slug="scripts"
+              action="Browse scripts"
+              className="entrance-book-action"
+            >
+              <Book title="Make it move" tone="lavender" number="01" />
+            </EntranceCategoryLink>
+            <EntranceCategoryLink
+              slug="documentation"
+              action="Browse documentation"
+              className="entrance-book-action"
+            >
+              <Book title="Field notes" tone="comic-green" number="02" />
+            </EntranceCategoryLink>
           </Bookshelf>
         </WallObject>
         <WallObject
@@ -120,7 +141,13 @@ export function EntranceScene() {
           placement={{ x: 351, y: 580, width: 180, depth: 1.4, tilt: 10 }}
           className="entrance-record"
         >
-          <HoverVinyl />
+          <EntranceCategoryLink
+            slug="audio"
+            action="Browse audio"
+            className="entrance-record-action"
+          >
+            <HoverVinyl />
+          </EntranceCategoryLink>
         </WallObject>
 
         <WallObject
@@ -151,7 +178,7 @@ export function EntranceScene() {
           </Link>
         </WallObject>
       </ExhibitionZone>
-      <WallStudies />
+      <CategoryExhibitions />
       <CollectionWorkshopZone />
     </ExhibitionEnvironment>
   );

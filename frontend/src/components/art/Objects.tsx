@@ -105,9 +105,11 @@ export function MaterialSample({
   tone = 'lime-pop',
   texture = 'grid',
   className,
+  children,
 }: ObjectProps & {
   tone?: ColorTone;
   texture?: 'grid' | 'dots' | 'stripes';
+  children?: ReactNode;
 }) {
   return (
     <figure className={classes('arca-material', className)}>
@@ -118,6 +120,7 @@ export function MaterialSample({
         aria-label={`${title}, ${texture} material sample`}
       >
         <span aria-hidden="true">A—01</span>
+        {children}
       </div>
       <figcaption>{title}</figcaption>
     </figure>

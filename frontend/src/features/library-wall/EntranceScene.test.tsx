@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EntranceScene } from './EntranceScene';
-import { category, jsonResponse, mockLibraryFetch, searchPage } from '@/test/api-fixtures';
+import { category, facets, jsonResponse, mockLibraryFetch, searchPage } from '@/test/api-fixtures';
 
 const scroll = vi.fn();
 const previousScroll = HTMLElement.prototype.scrollIntoView;
@@ -58,11 +58,13 @@ describe('creative entrance', () => {
   it('uses actual API totals instead of a fixed asset count', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (input) =>
-        String(input).includes('/categories')
-          ? jsonResponse([category, { ...category, id: 'another', slug: 'other' }])
-          : jsonResponse({ ...searchPage, total: 27 }),
-      ),
+      vi.fn(async (input) => {
+        const url = new URL(String(input));
+        if (url.pathname.endsWith('/categories'))
+          return jsonResponse([category, { ...category, id: 'another', slug: 'other' }]);
+        if (url.pathname.endsWith('/assets/facets')) return jsonResponse(facets);
+        return jsonResponse({ ...searchPage, total: 27 });
+      }),
     );
     openScene();
     await waitFor(() =>
@@ -74,14 +76,69 @@ describe('creative entrance', () => {
       '1',
     );
   });
+  it('makes only useful entrance objects navigable and gives Patch a dismissible guide', async () => {
+    const doc = {
+      ...category,
+      id: '10000000-0000-4000-8000-000000000002',
+      name: 'Documentation',
+      slug: 'documentation',
+    };
+    const audio = {
+      ...category,
+      id: '10000000-0000-4000-8000-000000000003',
+      name: 'Audio',
+      slug: 'audio',
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input) => {
+        const url = new URL(String(input));
+        if (url.pathname.endsWith('/categories')) return jsonResponse([category, doc, audio]);
+        if (url.pathname.endsWith('/assets/facets')) return jsonResponse(facets);
+        return jsonResponse(searchPage);
+      }),
+    );
+    openScene();
+    const gameVault = await screen.findByRole('link', { name: 'Open the Game Vault' });
+    expect(gameVault).toHaveAttribute('href', '/vault');
+    expect(await screen.findByRole('link', { name: 'Browse scripts: Scripts' })).toHaveAttribute(
+      'href',
+      `/assets?category_id=${category.id}&category_slug=scripts`,
+    );
+    expect(
+      screen.getByRole('link', { name: 'Browse documentation: Documentation' }),
+    ).toHaveAttribute('href', `/assets?category_id=${doc.id}&category_slug=documentation`);
+    expect(screen.getByRole('link', { name: 'Browse audio: Audio' })).toHaveAttribute(
+      'href',
+      `/assets?category_id=${audio.id}&category_slug=audio`,
+    );
+    expect(screen.getByRole('img', { name: /Original Second Life print/ }).closest('a')).toBeNull();
+    expect(screen.getByRole('img', { name: /ARCA Replay arcade cabinet/ }).closest('a')).toBe(
+      gameVault,
+    );
+
+    const guide = screen.getByRole('button', { name: 'Ask Patch how to explore ARCA' });
+    fireEvent.click(guide);
+    expect(
+      await screen.findByRole('complementary', { name: "Patch's guide to ARCA" }),
+    ).toHaveTextContent('Scroll to travel along the wall.');
+    fireEvent.click(screen.getByRole('button', { name: "Dismiss Patch's guide" }));
+    await waitFor(() => expect(guide).toHaveFocus());
+    expect(screen.queryByRole('complementary', { name: "Patch's guide to ARCA" })).toBeNull();
+  });
   it('distinguishes an empty real library from an unavailable service', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (input) =>
-        String(input).includes('/categories')
-          ? jsonResponse([])
-          : jsonResponse({ ...searchPage, items: [], total: 0 }),
-      ),
+      vi.fn(async (input) => {
+        const url = new URL(String(input));
+        if (url.pathname.endsWith('/categories')) return jsonResponse([]);
+        if (url.pathname.endsWith('/assets/facets'))
+          return jsonResponse({
+            ...facets,
+            categories: { ...facets.categories, items: [], total: 0 },
+          });
+        return jsonResponse({ ...searchPage, items: [], total: 0 });
+      }),
     );
     openScene();
     await waitFor(() =>
@@ -103,7 +160,7 @@ describe('creative entrance', () => {
     openScene();
     expect(screen.getByRole('status')).toHaveTextContent('Counting the good bits');
     fireEvent.click(screen.getByRole('link', { name: /Press Start/ }));
-    expect(screen.getByRole('region', { name: 'The Library Wall' })).toHaveFocus();
+    expect(screen.getByRole('region', { name: 'The Bookshelf' })).toHaveFocus();
   });
   it('handles unavailable totals without fabricated numbers or hiding navigation', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
@@ -128,15 +185,15 @@ describe('creative entrance', () => {
       media(reduced);
       openScene();
       const start = screen.getByRole('link', { name: /Press Start/ });
-      expect(start).toHaveAttribute('href', '#library-wall');
+      expect(start).toHaveAttribute('href', '#bookshelf');
       fireEvent.click(start);
       expect(scroll).toHaveBeenCalledWith({
         behavior: reduced ? 'auto' : 'smooth',
         block: 'nearest',
         inline: 'nearest',
       });
-      expect(screen.getByRole('region', { name: 'The Library Wall' })).toHaveFocus();
-      expect(screen.getByText(/Category exhibitions are taking shape/)).toBeVisible();
+      expect(screen.getByRole('region', { name: 'The Bookshelf' })).toHaveFocus();
+      expect(screen.getByRole('heading', { name: 'The Bookshelf' })).toBeVisible();
       await waitFor(() =>
         expect(screen.getByRole('status')).toHaveTextContent('A whole lot of possibility.'),
       );

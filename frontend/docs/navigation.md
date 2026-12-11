@@ -107,6 +107,6 @@ hosting must serve `index.html` for unknown frontend paths while serving actual
 static files normally. Keep backend `/api` routing separate. A client-side 404
 screen does not itself set the hosting server's HTTP response status.
 
-Additional category exhibitions, live asset previews and export remain future
-work. No new dependencies were introduced. Backend code, database and imported
-assets are unchanged.
+Additional artifact polish, live asset previews and export remain future work.
+No new dependencies were introduced. Backend code, database and imported assets
+are unchanged.

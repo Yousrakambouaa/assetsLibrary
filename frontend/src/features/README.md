@@ -1,14 +1,16 @@
 # Feature boundaries
 
-Each prepared directory owns one future capability. `asset-library/category-visuals.ts`
-currently mirrors the existing 15 backend slugs as display names and color tones;
-it does not seed categories or make API requests. Add components, hooks,
+Each feature owns one capability. `asset-library/category-visuals.ts` provides
+display tones for the existing backend slugs; it does not seed categories or make
+API requests. Add components, hooks,
 services, stores, types and colocated tests within a feature as they become useful;
 avoid creating empty sublayers for every feature in advance.
 
-- `library-wall`: shared wall/floor, original entrance artwork, logical zones,
-  ScrollTrigger camera, progress and route portals. Extend it with future
-  exhibitions in this same world.
+- `library-wall`: shared wall/floor, original entrance and eight category
+  exhibitions, live category directory, single ScrollTrigger camera, lime
+  progress, DOM route portals and shared demand-rendered 3D exhibit props.
+  Procedural models use one optional canvas with static mobile/reduced-motion
+  fallbacks; keep category data and accessible navigation in the DOM.
 - `asset-library`: Full Collection browsing.
 - `game-vault`: archived games and project provenance.
 - `asset-inspection`: metadata, GUIDs and fingerprints.
@@ -33,4 +35,4 @@ in `@/app/routes.tsx`, with the persistent shell in `@/layouts/AppLayout.tsx`.
 by the Collection page's API queries. Shared endpoint services live in
 `@/services/api`, wire types in `@/types/api`, and reusable query/import hooks in
 `@/hooks`. Features compose those hooks without duplicating fetch/cache logic.
-Further category exhibitions, 3D scenes and full feature workflows remain future work.
+Imported-asset 3D previews and complete feature workflows remain future work.

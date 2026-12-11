@@ -12,8 +12,8 @@ for the HTTP client, query hooks, backend contracts and live verification.
 
 ## Requirements and installation
 
-See [docs/entrance.md](docs/entrance.md) for original artwork, accessible layouts,
-the shared scene coordinates, horizontal camera behavior and Task 07 extension points.
+See [docs/entrance.md](docs/entrance.md) for the interactive category exhibits,
+live category navigation, accessibility and Task 08 extension points.
 
 Use Node **22.13+ in the 22.x line**, Node 24.x, or a newer supported even-numbered
 release, with **npm 10+**. This setup was verified with Node 22.13.1 and npm 10.9.2.
@@ -138,8 +138,8 @@ Do not add speculative business logic to fill these placeholders.
 | `reuse`            | Future asset reuse and integration planning             |
 
 `library-wall/` owns the shared exhibition environment, horizontal camera,
-entrance artwork, coordinate system, wall studies, and Collection/Workshop zones.
-Additional category exhibitions remain future work. `asset-library/category-visuals.ts` contains
+entrance artwork, eight category groupings and Collection/Workshop zones.
+`asset-library/category-visuals.ts` contains
 the display-only color/name mapping for the existing 15 backend slugs; it creates
 no categories and makes no requests. `search/GlobalSearch.tsx` owns the URL-only
 overlay. `asset-library/AssetResults.tsx` renders bounded real results and
@@ -188,9 +188,10 @@ in `src/styles/tokens.css`.
 
 Lucide provides accessible named controls with decorative SVG icons. Current
 hover/focus and entry animations use CSS tokens with reduced-motion overrides.
-Zustand, GSAP, Framer Motion and 3D libraries remain available for future features;
-React Router provides navigation. No new dependencies were needed for routing,
-API integration or the design-system refinements. Bowlby One SC is bundled with
+GSAP owns the horizontal camera and hover record motion; React Three Fiber and
+Drei power the optional procedural exhibition models. Zustand and Framer Motion
+remain available for future features; React Router provides navigation. No new
+dependencies were needed for this visual refinement. Bowlby One SC is bundled with
 its OFL license; Hot Pink adds an artistic accent while preserving Bubblegum.
 The Retro Arcade Pop refinement uses Studio Mist `#EAE6F2`, adds Arcade Blue,
 Comic Green and Cherry Red, and self-hosts Pixelify Sans for selective edition
@@ -222,7 +223,12 @@ should also be checked using the manual checklist in the design-system guide.
 ARCA's creative direction is a colorful spatial digital library, inspired by
 the exhibition experience at https://www.markys11.co.uk/. The reference could
 not be fetched during this work. No source code or proprietary assets were
-copied. The reusable posters, books, vinyl, pedestal, material samples, looping
-sculpture and doodles are original CSS/SVG studies. More category exhibitions,
-asset-specific preview objects, export and Unity integration remain future work.
-Existing backend capabilities and imported files are unchanged.
+copied. The exhibition includes original CSS/SVG studies and six procedural 3D
+props, rendered through one lazy, demand-driven canvas with responsive static
+fallbacks. The arcade, shelf books and entrance vinyl navigate to existing Vault
+and live category routes; Patch opens a small dismissible guide. The camera
+progress uses the Lime Pop token and browser Back restores the prior camera
+position. Real asset previews, audio playback, export and Unity integration
+remain future work. See [docs/entrance.md](docs/entrance.md) for the current
+scene map, rendering strategy and Task 08 extension boundaries. Existing backend
+capabilities and imported files are unchanged.

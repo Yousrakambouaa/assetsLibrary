@@ -1,49 +1,112 @@
-import { type CSSProperties, type ReactNode, useRef, useContext } from 'react';
+import {
+  lazy,
+  Suspense,
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useContext,
+} from 'react';
 import { EXHIBITION, type WallPlacement } from './scene';
 import { useEntranceMotion } from './useEntranceMotion';
 import { JourneyContext, ZoneCoordinates, type JourneyController } from './journey-context';
 import { useHorizontalJourney } from './useHorizontalJourney';
 import { JourneyProgress } from './JourneyProgress';
+import { useAssetFacets, useCategories } from '@/hooks/useLibraryQueries';
+import { ExhibitionCatalogContext } from './exhibition-catalog';
+import { Exhibition3DContext } from './exhibition-3d';
+
+const ExhibitionCanvas = lazy(() =>
+  import('./ExhibitionCanvas').then((module) => ({ default: module.ExhibitionCanvas })),
+);
 
 export function ExhibitionEnvironment({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const controller = useRef<JourneyController | null>(null);
+  const [webglEnabled, setWebglEnabled] = useState(false);
+  const [webglReady, setWebglReady] = useState(false);
+  const categories = useCategories();
+  const facets = useAssetFacets({ facet_limit: 100 });
+  const catalog = useMemo(
+    () => ({
+      categories: categories.data ?? [],
+      counts: new Map(facets.data?.categories?.items.map((item) => [item.slug, item.count]) ?? []),
+      categoriesLoading: categories.isPending,
+      categoriesError: categories.isError,
+      countsReady: facets.data?.categories?.items !== undefined,
+      countsLoading: facets.isPending,
+      countsError: facets.isError,
+    }),
+    [
+      categories.data,
+      categories.isPending,
+      categories.isError,
+      facets.data,
+      facets.isPending,
+      facets.isError,
+    ],
+  );
   useHorizontalJourney(root, controller);
   useEntranceMotion(root);
+  useEffect(() => {
+    const query =
+      '(min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+    if (!window.matchMedia) return;
+    const media = window.matchMedia(query);
+    const change = () => {
+      setWebglEnabled(media.matches);
+      if (!media.matches) setWebglReady(false);
+    };
+    change();
+    media.addEventListener('change', change);
+    return () => media.removeEventListener('change', change);
+  }, []);
   return (
     <JourneyContext.Provider value={controller}>
-      <div
-        ref={root}
-        className="exhibition"
-        data-exhibition="library"
-        style={
-          {
-            '--world-ratio': `${EXHIBITION.width} / ${EXHIBITION.height}`,
-            '--world-width': EXHIBITION.width,
-            '--floor-y': `${(EXHIBITION.floorY / EXHIBITION.height) * 100}%`,
-          } as CSSProperties
-        }
-      >
-        <JourneyProgress />
-        <div className="exhibition-viewport" data-camera-viewport>
-          <div className="exhibition-camera" data-camera-track>
-            <div
-              className="exhibition-world"
-              data-world-width={EXHIBITION.width}
-              data-entrance-end={EXHIBITION.entranceEndX}
-            >
-              <div className="exhibition-wall" aria-hidden="true">
-                <div className="wall-light" />
+      <ExhibitionCatalogContext.Provider value={catalog}>
+        <Exhibition3DContext.Provider value={{ enabled: webglEnabled, ready: webglReady }}>
+          <div
+            ref={root}
+            className="exhibition"
+            data-exhibition="library"
+            data-webgl-ready={webglReady ? 'true' : undefined}
+            style={
+              {
+                '--world-ratio': `${EXHIBITION.width} / ${EXHIBITION.height}`,
+                '--world-width': EXHIBITION.width,
+                '--floor-y': `${(EXHIBITION.floorY / EXHIBITION.height) * 100}%`,
+              } as CSSProperties
+            }
+          >
+            <JourneyProgress />
+            <div className="exhibition-viewport" data-camera-viewport>
+              {webglEnabled && (
+                <Suspense fallback={null}>
+                  <ExhibitionCanvas onReady={setWebglReady} />
+                </Suspense>
+              )}
+              <div className="exhibition-camera" data-camera-track>
+                <div
+                  className="exhibition-world"
+                  data-world-width={EXHIBITION.width}
+                  data-entrance-end={EXHIBITION.entranceEndX}
+                >
+                  <div className="exhibition-wall" aria-hidden="true">
+                    <div className="wall-light" />
+                  </div>
+                  <div className="exhibition-floor" aria-hidden="true">
+                    <div className="floor-grid" />
+                    <div className="floor-light" />
+                  </div>
+                  {children}
+                </div>
               </div>
-              <div className="exhibition-floor" aria-hidden="true">
-                <div className="floor-grid" />
-                <div className="floor-light" />
-              </div>
-              {children}
             </div>
           </div>
-        </div>
-      </div>
+        </Exhibition3DContext.Provider>
+      </ExhibitionCatalogContext.Provider>
     </JourneyContext.Provider>
   );
 }
