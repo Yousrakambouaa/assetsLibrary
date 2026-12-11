@@ -3,6 +3,8 @@
 import hashlib
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
+from collections.abc import Callable
+from contextlib import closing
 from typing import BinaryIO
 
 from app.storage.exceptions import StorageError, StorageReadError
@@ -52,9 +54,23 @@ class StorageProvider(ABC):
     def delete(self, key: str) -> None:
         """Delete a file; raise StorageFileNotFoundError if absent."""
 
-    def calculate_sha256(self, key: str, *, chunk_size: int = DEFAULT_CHUNK_SIZE) -> str:
+    @abstractmethod
+    def list_files(self, prefix: str) -> Iterator[str]:
+        """Recursively yield full relative file keys below a directory prefix.
+
+        Yield no keys for an absent prefix. Never follow links or include
+        directories. Implementations must confine results to prefix + '/'.
+        """
+
+    def calculate_sha256(
+        self, key: str, *, chunk_size: int = DEFAULT_CHUNK_SIZE,
+        progress: Callable[[int], None] | None = None,
+    ) -> str:
         """Hash file contents incrementally without loading the file into memory."""
         digest = hashlib.sha256()
-        for chunk in self.stream(key, chunk_size=chunk_size):
-            digest.update(chunk)
+        with closing(self.stream(key, chunk_size=chunk_size)) as chunks:
+            for chunk in chunks:
+                if progress is not None:
+                    progress(len(chunk))
+                digest.update(chunk)
         return digest.hexdigest()

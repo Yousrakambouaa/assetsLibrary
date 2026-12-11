@@ -22,7 +22,7 @@ from app.database import engine as postgres_engine, get_db
 from app.main import create_app
 from app.models import Package
 from app.services.importer.exceptions import (
-    ArchiveImportError, ImportInfrastructureError, ImportLimitError, UnsupportedArchiveError,
+    ArchiveImportError, ImportInfrastructureError, ImportLimitError, ImportTimeoutError, UnsupportedArchiveError,
 )
 from app.services.importer.orchestrator import import_archive
 from app.services.importer.unitypackage import _inflate
@@ -96,7 +96,7 @@ class UnityPackageTests(ImportFixture):
         package = self.native(original)
         self.assertEqual(package.source_type, "unitypackage")
         self.assertEqual(package.import_status, "completed")
-        self.assertEqual(package.total_assets, 0)
+        self.assertEqual(package.total_assets, 1)
         self.assertIsNone(package.project_id)
         with self.storage.open(package.storage_key) as reader:
             self.assertEqual(reader.read(), original)
@@ -385,7 +385,7 @@ class UnityPackageTests(ImportFixture):
         with self.assertRaises(ImportLimitError):
             _inflate(path, io.BytesIO(), budget)
         budget = ExtractionBudget(100_000, 10, time.monotonic() - 1)
-        with self.assertRaises(ImportLimitError):
+        with self.assertRaises(ImportTimeoutError):
             _inflate(path, io.BytesIO(), budget)
 
     def test_late_invalid_record_is_rejected_before_any_reconstructed_files_are_saved(self):
@@ -453,7 +453,7 @@ class UnityPackageApiTests(ImportFixture):
         body = response.json()
         self.assertEqual(body["source_type"], "unitypackage")
         self.assertEqual(body["import_status"], "completed")
-        self.assertEqual(body["total_assets"], 0)
+        self.assertEqual(body["total_assets"], 1)
         detail = self.client.get(f'/api/v1/packages/{body["id"]}')
         self.assertEqual(detail.json()["source_type"], "unitypackage")
         self.assertEqual(self.client.get("/api/v1/packages").json()["total"], 1)
@@ -495,7 +495,7 @@ class UnityPackagePostgreSQLTests(unittest.TestCase):
                         ids.append(package.id)
                         self.assertEqual(package.source_type, "unitypackage")
                         self.assertEqual(package.import_status, "completed")
-                        self.assertEqual(package.total_assets, 0)
+                        self.assertEqual(package.total_assets, 1)
                         with self.assertRaises(ArchiveImportError) as caught:
                             import_archive(io.BytesIO(unitypackage(record(path="../bad"))), "Bad.unitypackage", session, storage, Settings())
                         ids.append(caught.exception.package_id)

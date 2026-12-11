@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.models import Package
 from app.repositories import packages
 from app.services.importer.exceptions import ArchiveImportError, ImportInfrastructureError
+from app.services.indexing.indexer import index_in_transaction
 from app.storage import StorageFileNotFoundError, StorageProvider
 
 logger = logging.getLogger(__name__)
@@ -27,6 +28,7 @@ def run_package_import(
         raise ImportInfrastructureError("Unable to create the package record.") from exc
     try:
         operation(written_keys)
+        index_in_transaction(session, package_id, storage, importing=True)
         result = packages.set_status(session, package_id, "completed")
         logger.info("Package import completed: %s.", package_id)
         return result

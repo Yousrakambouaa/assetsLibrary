@@ -38,7 +38,7 @@ def check_local_import_source(body: LocalProjectImportRequest) -> None:
 @router.post(
     "/import", response_model=ProjectResponse, status_code=201,
     summary="Snapshot an allowed local Unity source project",
-    description="Read-only source import. Creates an archived_game project, never a connected destination.",
+    description="Read-only source import with automatic resource classification/indexing. Creates an archived_game source project with an associated package and accurate asset count.",
     responses={**IMPORT_ERROR_RESPONSES, 403: {"model": ErrorResponse}},
     dependencies=[Depends(check_local_import_source)],
 )
@@ -60,7 +60,7 @@ def _archive_response(source, filename, session, storage) -> ProjectResponse:
 @router.post(
     "/import/archive", response_model=ProjectResponse, status_code=201,
     summary="Snapshot a Unity source project from ZIP or RAR",
-    description="Accepts one project at the archive root or in a wrapper directory; generated directories are excluded.",
+    description="Accepts one project at the archive root or in a wrapper directory; generated directories are excluded. Selected resources are automatically classified and indexed before import completion.",
     responses=IMPORT_ERROR_RESPONSES, openapi_extra=ARCHIVE_REQUEST_BODY,
 )
 async def import_from_archive(request: Request, session: Database, storage: Storage):

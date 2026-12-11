@@ -1,1 +1,1 @@
-"""Unity source project snapshots; no editor connection or asset indexing."""
+"""Unity source project snapshots with resource indexing; no editor connection."""

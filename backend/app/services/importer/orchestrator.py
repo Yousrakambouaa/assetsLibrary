@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.models import Package
 from app.services.importer.detection import detect_archive
-from app.services.importer.exceptions import ImportLimitError
+from app.services.importer.exceptions import ImportLimitError, ImportTimeoutError
 from app.services.importer.extraction import ArchiveSelector, extract_archive
 from app.services.importer.workflow import run_package_import
 from app.services.importer.validation import CHUNK_SIZE, ExtractionBudget, validate_upload_filename
@@ -41,7 +41,7 @@ def import_archive(
             with archive_path.open("xb") as destination:
                 while True:
                     if time.monotonic() > deadline:
-                        raise ImportLimitError("Archive import exceeded its processing time limit.")
+                        raise ImportTimeoutError("Archive upload staging exceeded its configured processing time limit.")
                     chunk = source.read(min(CHUNK_SIZE, settings.IMPORT_MAX_UPLOAD_BYTES - uploaded + 1))
                     if not chunk:
                         break
@@ -57,7 +57,8 @@ def import_archive(
             with archive_path.open("rb") as original:
                 written_keys.append(storage.save(archive_key, original))
             budget = ExtractionBudget(
-                settings.IMPORT_MAX_EXTRACTED_BYTES, settings.IMPORT_MAX_FILES, deadline
+                settings.IMPORT_MAX_EXTRACTED_BYTES, settings.IMPORT_MAX_FILES,
+                time.monotonic() + settings.IMPORT_EXTRACTION_TIMEOUT_SECONDS,
             )
             extract_archive(
                 archive_path, kind, storage, f"packages/{package_id}", budget,

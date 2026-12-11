@@ -1,1 +1,1 @@
-"""Validated archive imports; no asset indexing or archive code execution."""
+"""Validated archive imports with automatic indexing and no archive code execution."""

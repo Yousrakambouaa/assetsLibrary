@@ -15,12 +15,15 @@ def create(session: Session, package: Package) -> None:
 
 
 def set_status(session: Session, package_id: UUID, status: str) -> Package:
-    session.execute(
-        update(Package).where(Package.id == package_id).values(import_status=status, total_assets=0)
-    )
-    session.commit()
+    values = {"import_status": status}
+    if status == "failed":
+        values["total_assets"] = 0
+    session.execute(update(Package).where(Package.id == package_id).values(**values))
     package = session.get(Package, package_id)
     session.refresh(package)
+    # All fallible reads happen before commit. A failed post-commit refresh must
+    # never trigger import cleanup of resources belonging to a committed index.
+    session.commit()
     return package
 
 

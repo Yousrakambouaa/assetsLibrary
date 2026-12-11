@@ -13,7 +13,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
-from sqlalchemy import DefaultClause, JSON, MetaData, create_engine, func, select, text
+from sqlalchemy import create_engine, func, select
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
@@ -28,6 +28,7 @@ from app.services.importer.extraction import find_seven_zip
 from app.services.unity.importer import import_archived_project, import_local_project
 from app.services.unity.local import LocalImportNotAllowedError
 from app.storage import LocalStorageProvider, StorageWriteError, get_storage_provider
+from database_helpers import create_test_schema
 
 
 def project_files(version="2022.3.10f1"):
@@ -86,15 +87,7 @@ class UnityFixture(unittest.TestCase):
         self.config = Settings(UNITY_IMPORT_ALLOWED_ROOTS=[self.allowed])
         self.engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
         self.addCleanup(self.engine.dispose)
-        # Adapt copies of the two tables for disposable SQLite tests. The mapped
-        # PostgreSQL models and their metadata are never changed.
-        tables = MetaData()
-        Project.__table__.to_metadata(tables)
-        Package.__table__.to_metadata(tables)
-        column = tables.tables["projects"].c.installed_packages
-        column.type = JSON()
-        column.server_default = DefaultClause(text("'[]'"))
-        tables.create_all(self.engine)
+        create_test_schema(self.engine)
         self.session = self.enterContext(Session(self.engine))
 
     def local_project(self, name="OriginalProject", files=None):
@@ -145,7 +138,7 @@ class UnityImportTests(UnityFixture):
         self.assertEqual(package.project_id, project.id)
         self.assertEqual(package.source_type, "unity_project_local")
         self.assertEqual(package.import_status, "completed")
-        self.assertEqual(package.total_assets, 0)
+        self.assertEqual(package.total_assets, 6)
         for key, original in before.items():
             with self.storage.open(f"packages/{package.id}/{key}") as reader:
                 self.assertEqual(reader.read(), original[0])

@@ -6,7 +6,7 @@ import unicodedata
 from dataclasses import dataclass
 from typing import BinaryIO
 
-from app.services.importer.exceptions import ArchiveImportError, ImportLimitError
+from app.services.importer.exceptions import ArchiveImportError, ImportLimitError, ImportTimeoutError
 from app.storage.exceptions import InvalidStorageKeyError
 from app.storage.keys import validate_storage_key
 
@@ -71,7 +71,7 @@ class ExtractionBudget:
 
     def check_time(self) -> None:
         if time.monotonic() > self.deadline:
-            raise ImportLimitError("Archive import exceeded its processing time limit.")
+            raise ImportTimeoutError("Archive processing exceeded its configured time limit.")
 
     def add_entry(self, size: int, *, include_size: bool = True) -> None:
         self.check_time()

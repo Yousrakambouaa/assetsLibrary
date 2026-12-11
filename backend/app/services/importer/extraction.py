@@ -1,31 +1,31 @@
 """Read validated archive members as streams; never extract archive paths to disk."""
 
 import os
+import logging
 import lzma
 import shutil
 import struct
-import subprocess
 import tempfile
 import time
 import zipfile
 import zlib
-from contextlib import contextmanager
 from pathlib import Path
-from threading import Event, Timer
 from collections.abc import Callable
 
 import rarfile
 
 from app.services.importer.exceptions import (
-    ArchiveImportError, ExtractionUnavailableError, ImportLimitError, UnsupportedArchiveError,
+    ArchiveImportError, ExtractionUnavailableError, ImportLimitError, ImportTimeoutError, UnsupportedArchiveError,
 )
 from app.services.importer.validation import (
     MAX_METADATA_BYTES, ExtractionBudget, PathRegistry, validate_mode,
 )
 from app.storage import StorageProvider
 from app.services.importer.unitypackage import extract_unitypackage
+from app.services.importer.rar_stream import extract_rar_plan
 
 ArchiveSelector = Callable[[list[str], set[str]], dict[str, str]]
+logger = logging.getLogger(__name__)
 
 
 def find_seven_zip(configured: Path | None) -> Path:
@@ -180,54 +180,14 @@ def _select_plan(plan, directories: set[str], selector: ArchiveSelector | None, 
     return selected
 
 
-@contextmanager
-def _rar_member(executable: Path, archive_path: Path, member: str, budget: ExtractionBudget):
-    budget.check_time()
-    timed_out = Event()
-    try:
-        process = subprocess.Popen(
-            [str(executable), "x", "-so", "-y", "-bd", "-bb0", "-bse0", "-spd", "-ssc",
-             f"-i!{member}", "--", str(archive_path)],
-            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            shell=False, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
-        )
-    except OSError as exc:
-        raise ExtractionUnavailableError("Unable to start 7-Zip. Check SEVEN_ZIP_PATH.") from exc
-
-    def expire():
-        timed_out.set()
-        try:
-            process.kill()
-        except OSError:
-            pass  # The child may have exited between the deadline and kill().
-
-    timer = Timer(max(0.001, budget.deadline - time.monotonic()), expire)
-    timer.daemon = True
-    timer.start()
-    try:
-        yield process.stdout
-        code = process.wait()
-        if timed_out.is_set():
-            raise ImportLimitError("RAR extraction exceeded its processing time limit.")
-        if code != 0:
-            raise ArchiveImportError("RAR extraction failed; the archive is corrupt or unsupported by 7-Zip.")
-    except Exception:
-        if timed_out.is_set():
-            raise ImportLimitError("RAR extraction exceeded its processing time limit.") from None
-        raise
-    finally:
-        timer.cancel()
-        if process.poll() is None:
-            process.kill()
-        process.wait()
-        process.stdout.close()
-
-
 def extract_archive(
     path: Path, kind: str, storage: StorageProvider, prefix: str,
     budget: ExtractionBudget, seven_zip_path: Path | None, written_keys: list[str],
     *, select_files: ArchiveSelector | None = None,
 ) -> None:
+    started = time.monotonic()
+    outcome = "failed"
+    solid = None
     try:
         if kind == "zip":
             _zip_directory_limits(path, budget.max_files)
@@ -245,14 +205,10 @@ def extract_archive(
             with rarfile.RarFile(path, errors="strict", info_callback=_rar_callback(budget, select_files is not None)) as archive:
                 plan, directories = _rar_plan(archive)
                 plan = _select_plan(plan, directories, select_files, budget)
+                solid = archive.is_solid()
+                logger.info("RAR extraction plan: package=%s files=%d solid=%s mode=single_stream", prefix.rsplit("/", 1)[-1], len(plan), solid)
                 executable = find_seven_zip(seven_zip_path)
-                for key, info in plan:
-                    with tempfile.TemporaryFile("w+b") as staged:
-                        with _rar_member(executable, path, info.filename, budget) as source:
-                            budget.copy_member(source, staged, info.file_size)
-                        staged.seek(0)
-                        saved = storage.save(f"{prefix}/{key}", staged)
-                        written_keys.append(saved)
+                extract_rar_plan(executable, path, plan, storage, prefix, budget, written_keys, selected=select_files is not None)
         elif kind == "unitypackage":
             if select_files is not None:
                 raise UnsupportedArchiveError("Native Unity packages use /api/v1/packages/import. Complete project archives must be ZIP or RAR.")
@@ -263,9 +219,17 @@ def extract_archive(
         else:
             raise UnsupportedArchiveError("Unsupported archive format.")
         budget.check_time()
+        outcome = "completed"
+    except ImportTimeoutError:
+        outcome = "timed_out"
+        raise
     except (rarfile.PasswordRequired, rarfile.RarWrongPassword) as exc:
         raise ArchiveImportError("Encrypted archives are not supported.") from exc
     except (zipfile.BadZipFile, rarfile.Error, EOFError, struct.error, zlib.error, lzma.LZMAError) as exc:
         raise ArchiveImportError("Archive is malformed, truncated or corrupt.") from exc
     except NotImplementedError as exc:
         raise UnsupportedArchiveError("Archive compression method is not supported.") from exc
+    finally:
+        logger.info("Archive extraction: package=%s format=%s status=%s duration_seconds=%.3f timeout_seconds=%.1f entries=%d extracted_bytes=%d solid=%s",
+                    prefix.rsplit("/", 1)[-1], kind, outcome, time.monotonic() - started,
+                    max(0, budget.deadline - started), budget.entries, budget.actual_bytes, solid)

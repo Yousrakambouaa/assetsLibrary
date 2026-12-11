@@ -125,6 +125,13 @@ class ApiTests(unittest.TestCase):
             "/api/v1/packages/import", "/api/v1/packages/{package_id}",
             "/api/v1/projects", "/api/v1/projects/import", "/api/v1/projects/import/archive",
             "/api/v1/projects/{project_id}",
+            "/api/v1/categories", "/api/v1/assets/{asset_id}",
+            "/api/v1/packages/{package_id}/index", "/api/v1/packages/{package_id}/assets",
+            "/api/v1/assets/duplicates", "/api/v1/assets/{asset_id}/duplicates",
+            "/api/v1/assets/{asset_id}/dependencies", "/api/v1/assets/{asset_id}/dependencies/recursive",
+            "/api/v1/assets/{asset_id}/dependents", "/api/v1/assets/{asset_id}/dependency-graph",
+            "/api/v1/packages/{package_id}/resolve-dependencies",
+            "/api/v1/assets", "/api/v1/assets/facets",
         })
         for path, expected in (
             ("/", "ApplicationInfoResponse"),

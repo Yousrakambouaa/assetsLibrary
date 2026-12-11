@@ -19,7 +19,9 @@ ARCHIVE_REQUEST_BODY = {"requestBody": {
         "properties": {"file": {"type": "string", "format": "binary"}},
     }}},
 }}
-IMPORT_ERROR_RESPONSES = {code: {"model": ImportErrorResponse} for code in (413, 415, 422, 503)}
+IMPORT_ERROR_RESPONSES = {code: {"model": ImportErrorResponse} for code in (409, 413, 415, 422, 503)}
+IMPORT_ERROR_RESPONSES[413]["description"] = "Upload size, extracted byte count, file count or archive metadata limit exceeded."
+IMPORT_ERROR_RESPONSES[503]["description"] = "Storage/database/backend unavailable or a configured server processing timeout exceeded. The import is marked failed and handled writes are cleaned up."
 
 
 @asynccontextmanager

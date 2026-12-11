@@ -44,6 +44,11 @@ def create_app() -> FastAPI:
             "and integrating assets with Unity projects. "
             "Version 1 exposes health checks, secure package and Unity source project imports, "
             "and project/package status. Package imports support ZIP, RAR and native .unitypackage files."
+            " Imported resources are automatically classified by extension and indexed for basic asset browsing."
+            " Unity sidecar metadata supplies validated GUIDs and importer settings with explicit extraction status."
+            " Streamed SHA-256 fingerprints support read-only discovery of identical asset content across packages and projects."
+            " Bounded Unity serialized GUID extraction supports deterministic dependency resolution, reverse lookup and recursive graphs with explicit scan coverage and traversal limits."
+            " Global asset search combines literal keyword ranking, provenance/content/status filters, stable pagination and matching category/extension/package/project facets."
         ),
         docs_url="/docs",
         redoc_url="/redoc",

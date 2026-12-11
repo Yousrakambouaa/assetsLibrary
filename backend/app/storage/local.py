@@ -3,6 +3,7 @@
 import os
 import stat
 import tempfile
+from collections.abc import Iterator
 from pathlib import Path
 from typing import BinaryIO
 
@@ -133,6 +134,39 @@ class LocalStorageProvider(StorageProvider):
             return False
         except OSError as exc:
             raise StorageReadError("Unable to check the file.") from exc
+
+    def list_files(self, prefix: str) -> Iterator[str]:
+        path = self._path(prefix)
+
+        def walk(directory: Path) -> Iterator[str]:
+            self._check_no_links(directory)
+            with os.scandir(directory) as entries:
+                for entry in entries:
+                    child = Path(entry.path)
+                    key = child.relative_to(self.root).as_posix()
+                    self._path(key)  # Validate every name and reject reparse points.
+                    info = child.lstat()
+                    if stat.S_ISDIR(info.st_mode):
+                        yield from walk(child)
+                    elif stat.S_ISREG(info.st_mode):
+                        if child.name.startswith(".arca-write-") and child.suffix == ".tmp":
+                            raise StorageReadError("Storage contains an incomplete write.")
+                        yield key
+                    else:
+                        raise InvalidStorageKeyError("Storage contains a nonregular file.")
+
+        try:
+            try:
+                info = path.lstat()
+            except FileNotFoundError:
+                return
+            if not stat.S_ISDIR(info.st_mode):
+                raise InvalidStorageKeyError("The listing prefix must identify a directory.")
+            yield from walk(path)
+        except StorageError:
+            raise
+        except OSError as exc:
+            raise StorageReadError("Unable to list storage files safely.") from exc
 
     def get_size(self, key: str) -> int:
         with self.open(key) as source:

@@ -1,4 +1,4 @@
-"""Package metadata and pagination contracts; no individual asset indexing."""
+"""Package metadata, indexed resource counts and pagination contracts."""
 
 from datetime import datetime
 from uuid import UUID

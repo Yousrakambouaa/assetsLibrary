@@ -20,6 +20,12 @@ class ImportLimitError(ArchiveImportError):
     status_code = 413
 
 
+class ImportTimeoutError(ArchiveImportError):
+    # This is a server processing budget, not an oversized HTTP request or a
+    # timeout while receiving the client's request body.
+    status_code = 503
+
+
 class ExtractionUnavailableError(ArchiveImportError):
     status_code = 503
 

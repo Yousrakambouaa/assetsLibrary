@@ -28,12 +28,14 @@ from app.models import Package
 from app.repositories import packages
 from app.services.importer.exceptions import (
     ArchiveImportError, ExtractionUnavailableError, ImportInfrastructureError,
-    ImportLimitError, UnsupportedArchiveError,
+    ImportLimitError, ImportTimeoutError, UnsupportedArchiveError,
 )
-from app.services.importer.extraction import _rar_member, find_seven_zip
+from app.services.importer.extraction import find_seven_zip
+from app.services.importer.rar_stream import rar_stream
 from app.services.importer.orchestrator import import_archive
 from app.services.importer.validation import ExtractionBudget
 from app.storage import LocalStorageProvider, StorageDeleteError, StorageWriteError, get_storage_provider
+from database_helpers import create_test_schema
 
 FIXTURES = Path(__file__).parent / "fixtures/rar"
 
@@ -54,9 +56,7 @@ class ImportFixture(unittest.TestCase):
             "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
         )
         self.addCleanup(self.engine.dispose)
-        # Only this disposable test database gets a table; existing PostgreSQL
-        # models and schema are not altered.
-        Package.__table__.create(self.engine)
+        create_test_schema(self.engine)
         self.session = self.enterContext(Session(self.engine))
         self.config = Settings()
 
@@ -86,7 +86,7 @@ class ImporterTests(ImportFixture):
         package = self.run_import(archive)
         self.assertEqual(package.import_status, "completed")
         self.assertEqual(package.source_type, "zip")
-        self.assertEqual(package.total_assets, 0)
+        self.assertEqual(package.total_assets, 2)
         with self.storage.open(f"archives/{package.id}/Archive.zip") as original:
             self.assertEqual(original.read(), archive)
         for key, expected in files.items():
@@ -235,7 +235,7 @@ class ImporterTests(ImportFixture):
 
     def test_import_timeout_marks_failed_and_cleans_up(self):
         with patch("app.services.importer.orchestrator.time.monotonic", side_effect=[0, 9999]):
-            self.failed(ImportLimitError, make_zip([]))
+            self.failed(ImportTimeoutError, make_zip([]))
 
     def test_storage_failure_cleans_completed_writes(self):
         save = self.storage.save
@@ -307,9 +307,9 @@ class ImporterTests(ImportFixture):
         process.wait.return_value = -9
         process.poll.side_effect = lambda: -9 if killed.is_set() else None
         budget = ExtractionBudget(100, 10, time.monotonic() + 0.03)
-        with patch("app.services.importer.extraction.subprocess.Popen", return_value=process):
-            with self.assertRaises(ImportLimitError):
-                with _rar_member(Path("7z"), Path("input.rar"), "a", budget) as source:
+        with patch("app.services.importer.rar_stream.subprocess.Popen", return_value=process):
+            with self.assertRaises(ImportTimeoutError):
+                with rar_stream(Path("7z"), Path("input.rar"), budget) as source:
                     budget.copy_member(source, io.BytesIO(), 10)
         self.assertTrue(killed.is_set())
         process.stdout.close.assert_called_once()
@@ -318,12 +318,16 @@ class ImporterTests(ImportFixture):
         process = MagicMock()
         process.wait.return_value = 0
         process.poll.return_value = 0
-        with patch("app.services.importer.extraction.subprocess.Popen", return_value=process) as popen:
+        include_list = self.temporary / "members.txt"
+        with patch("app.services.importer.rar_stream.subprocess.Popen", return_value=process) as popen:
             for name in ("@list.txt", "-option.txt", "folder/file.txt"):
-                with _rar_member(Path("7z"), Path("input.rar"), name, ExtractionBudget(100, 10, time.monotonic() + 10)):
+                include_list.write_text(name + "\n", encoding="utf-8")
+                with rar_stream(Path("7z"), Path("input.rar"), ExtractionBudget(100, 10, time.monotonic() + 10), include_list=include_list):
                     pass
                 args = popen.call_args.args[0]
-                self.assertIn(f"-i!{name}", args)
+                self.assertIn(f"-i@{include_list}", args)
+                self.assertIn("-spd", args)
+                self.assertEqual(include_list.read_text(encoding="utf-8"), name + "\n")
                 self.assertNotIn(name, args)
                 self.assertFalse(popen.call_args.kwargs["shell"])
 
