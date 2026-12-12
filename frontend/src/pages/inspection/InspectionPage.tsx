@@ -1,4 +1,5 @@
-import { useParams, Link } from 'react-router';
+import { useLocation, useNavigate, useParams, Link } from 'react-router';
+import { Button } from '@/components/ui';
 import { ButtonLink } from '@/components/navigation/ButtonLink';
 import { PageFoundation } from '@/components/navigation/PageFoundation';
 import { QueryView } from '@/components/ui/QueryView';
@@ -7,6 +8,8 @@ import { AssetRelationships } from '@/features/asset-inspection/AssetRelationshi
 export default function InspectionPage() {
   const { assetId } = useParams();
   const asset = useAsset(assetId);
+  const { state } = useLocation();
+  const navigate = useNavigate();
   return (
     <PageFoundation title="Inspection Room" room="A closer look">
       <dl className="foundation-identity">
@@ -41,9 +44,15 @@ export default function InspectionPage() {
           </>
         )}
       </QueryView>
-      <ButtonLink to="/assets" variant="secondary">
-        Back to All Assets
-      </ButtonLink>
+      {state?.collectionReturn ? (
+        <Button onClick={() => navigate(-1)} variant="secondary">
+          Back to All Assets
+        </Button>
+      ) : (
+        <ButtonLink to="/assets" variant="secondary">
+          Back to All Assets
+        </ButtonLink>
+      )}
     </PageFoundation>
   );
 }

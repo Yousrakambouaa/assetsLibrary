@@ -28,14 +28,17 @@ function choice<T extends string>(parameters: URLSearchParams, key: string, choi
     throw new Error(`Invalid ${key}. Choose ${choices.join(', ')}.`);
   return value as T;
 }
-export function paginationFromUrl(parameters: URLSearchParams) {
+export function paginationFromUrl(parameters: URLSearchParams, defaultLimit = 20) {
   return {
     offset: integer(parameters, 'offset', 0, 1_000_000) ?? 0,
-    limit: integer(parameters, 'limit', 1, 100) ?? 20,
+    limit: integer(parameters, 'limit', 1, 100) ?? defaultLimit,
   };
 }
-export function searchFromUrl(parameters: URLSearchParams): AssetSearchParameters {
-  const result: AssetSearchParameters = { ...paginationFromUrl(parameters) };
+export function searchFromUrl(
+  parameters: URLSearchParams,
+  defaultLimit = 20,
+): AssetSearchParameters {
+  const result: AssetSearchParameters = { ...paginationFromUrl(parameters, defaultLimit) };
   for (const key of textFilters) if (parameters.has(key)) result[key] = parameters.get(key)!;
   if (result.q && result.q.length > 256)
     throw new Error('Keep your search to 256 characters or fewer.');

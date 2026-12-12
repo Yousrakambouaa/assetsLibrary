@@ -59,11 +59,12 @@ describe('route foundations', () => {
     expect(screen.getByRole('banner')).toBeInTheDocument();
   });
 
-  it('identifies temporary layouts while requesting real search data', async () => {
+  it('opens the full collection using the shared search URL', async () => {
     openAt('/assets?q=player');
     await screen.findByRole('heading', { name: 'Full Collection' });
-    expect(screen.getByText('Temporary page foundation')).toBeVisible();
-    expect(screen.getByText('player')).toBeVisible();
+    expect(screen.getByRole('searchbox', { name: 'Search by asset name or path' })).toHaveValue(
+      'player',
+    );
     expect(await screen.findByRole('link', { name: 'Player.cs' })).toBeVisible();
     expect(
       vi

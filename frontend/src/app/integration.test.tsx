@@ -29,7 +29,11 @@ describe('temporary screens with API data', () => {
       'href',
       `/assets/${asset.id}`,
     );
-    expect(await screen.findByText('Scripts: 1')).toBeVisible();
+    expect(
+      await within(screen.getByLabelText('Category', { selector: 'select' })).findByRole('option', {
+        name: 'Scripts (1)',
+      }),
+    ).toBeInTheDocument();
     const urls = vi.mocked(fetch).mock.calls.map(([url]) => new URL(String(url)));
     const listing = urls.find((url) => url.pathname.endsWith('/assets'))!;
     const counts = urls.find((url) => url.pathname.endsWith('/facets'))!;
@@ -114,23 +118,24 @@ describe('temporary screens with API data', () => {
     expect(screen.queryByRole('link', { name: asset.name })).toBeNull();
   });
   it('shows field-level backend validation errors without retrying 422s', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        jsonResponse(
-          {
-            detail: [
-              { loc: ['query', 'unity_guid'], msg: 'Must be hexadecimal', type: 'value_error' },
-            ],
-          },
-          422,
-        ),
+    const fetch = vi.fn<typeof globalThis.fetch>(async () =>
+      jsonResponse(
+        {
+          detail: [
+            { loc: ['query', 'unity_guid'], msg: 'Must be hexadecimal', type: 'value_error' },
+          ],
+        },
+        422,
       ),
     );
+    vi.stubGlobal('fetch', fetch);
     openAt('/assets?unity_guid=bad');
     const messages = await screen.findAllByRole('list', { name: 'Invalid request fields' });
     expect(messages[0]).toHaveTextContent('query.unity_guid');
     expect(screen.queryByRole('list', { name: 'Assets' })).toBeNull();
+    expect(
+      fetch.mock.calls.filter(([url]) => new URL(String(url)).pathname.endsWith('/assets')),
+    ).toHaveLength(1);
   });
   it('handles a network outage and allows a manual retry', async () => {
     const mock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));

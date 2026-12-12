@@ -2,6 +2,20 @@ import type { ReactNode } from 'react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { apiErrorMessage, ApiError } from '@/services/api/client';
 import { ErrorState, LoadingIndicator } from './Feedback';
+
+export function ApiValidationIssues({ error }: { error: unknown }) {
+  if (!(error instanceof ApiError) || error.issues.length === 0) return null;
+  return (
+    <ul className="api-validation-errors" aria-label="Invalid request fields">
+      {error.issues.map((issue, index) => (
+        <li key={index}>
+          {issue.loc.join('.')} — {issue.msg}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function QueryView<T>({
   query,
   children,
@@ -22,15 +36,7 @@ export function QueryView<T>({
           description={apiErrorMessage(query.error)}
           onRetry={() => void query.refetch()}
         />
-        {query.error instanceof ApiError && query.error.issues.length > 0 && (
-          <ul className="api-validation-errors" aria-label="Invalid request fields">
-            {query.error.issues.map((issue, index) => (
-              <li key={index}>
-                {issue.loc.join('.')} — {issue.msg}
-              </li>
-            ))}
-          </ul>
-        )}
+        <ApiValidationIssues error={query.error} />
       </>
     );
   return (
