@@ -121,7 +121,10 @@ describe('temporary screens with API data', () => {
     fireEvent.click(screen.getByText('Unity metadata and annotations'));
     expect(screen.getByText(/Keep this annotation/)).toBeVisible();
     expect(await screen.findByText('0 other matching assets.')).toBeVisible();
-    expect(await screen.findByText(/0 dependencies. Scan: unsupported/)).toBeVisible();
+    const direct = screen.getByRole('region', { name: 'Direct dependencies' });
+    expect(await within(direct).findByText('No direct dependencies detected.')).toBeVisible();
+    expect(within(direct).getByText('Unsupported')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Asset Universe' }));
     expect(await screen.findByText(/1 nodes · 0 edges/)).toBeVisible();
   });
   it('shows both backend and real database health results on Workshop', async () => {

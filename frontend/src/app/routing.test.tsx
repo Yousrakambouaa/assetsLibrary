@@ -84,7 +84,7 @@ describe('route foundations', () => {
     );
     openAt('/assets/unknown-id');
     await screen.findByRole('heading', { name: 'Inspection Room' });
-    expect(screen.getByText('unknown-id')).toBeVisible();
+    expect(await screen.findByText('unknown-id')).toBeVisible();
     expect(await screen.findByText('Asset not found.')).toBeVisible();
   });
 

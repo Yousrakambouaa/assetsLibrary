@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import type { AssetSearchItem } from '@/types/api';
+import type { Asset } from '@/types/api';
 
 const selectionKey = 'arca.collection.selection';
 const viewKey = 'arca.collection.view';
@@ -32,7 +32,7 @@ export function useCollectionSelection() {
     }
   }, [selected]);
 
-  const change = (assets: AssetSearchItem[], nextValue?: boolean) =>
+  const change = (assets: Pick<Asset, 'id' | 'name'>[], nextValue?: boolean) =>
     setSelected((current) => {
       const next = new Map(current);
       for (const asset of assets) {
