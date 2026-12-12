@@ -68,7 +68,7 @@ describe('category object navigation', () => {
     expect(screen.getByText('Loading count')).toBeVisible();
   });
 
-  it('keeps a complete static collectible fallback when the shared WebGL scene is disabled', () => {
+  it('renders the illustrated collectible without a canvas', () => {
     const { container } = render(
       <MemoryRouter>
         <CategoryArtifact
@@ -81,7 +81,6 @@ describe('category object navigation', () => {
       </MemoryRouter>,
     );
     expect(container.querySelector('.collectible-figure')).toBeInTheDocument();
-    expect(container.querySelector('[data-webgl-fallback]')).toBeInTheDocument();
-    expect(container.querySelector('.exhibition-webgl-view')).not.toBeInTheDocument();
+    expect(container.querySelector('canvas')).not.toBeInTheDocument();
   });
 });

@@ -56,18 +56,6 @@
     overflow: hidden;
     background: color-mix(in srgb, var(--color-lavender) 60%, var(--surface));
     border-top: 8px solid color-mix(in srgb, var(--ink) 25%, transparent);
-    perspective: 700px;
-  }
-  .floor-grid {
-    position: absolute;
-    inset: -120% -30% -90%;
-    transform: rotateX(58deg);
-    transform-origin: center 44%;
-    background-image:
-      linear-gradient(var(--rule) 1px, transparent 1px),
-      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: calc(128 * var(--scene-unit)) calc(128 * var(--scene-unit));
-    opacity: 0.45;
   }
   .floor-light {
     position: absolute;
@@ -629,7 +617,6 @@
     background: Canvas;
   }
   .wall-light,
-  .floor-grid,
   .floor-light {
     display: none;
   }

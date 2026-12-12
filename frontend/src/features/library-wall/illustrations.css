@@ -1,0 +1,110 @@
+﻿@layer components {
+  .category-artifact__art {
+    perspective: 700px;
+  }
+
+  .exhibit-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .category-artifact__art .collectible-figure,
+  .category-artifact__art .miniature-house {
+    align-self: end;
+    max-height: 100%;
+  }
+
+  .category-artifact__art .arca-material__sample {
+    display: grid;
+    place-items: center;
+  }
+
+  .category-artifact__art .turntable-platter .arca-vinyl {
+    width: 100%;
+    margin: 0;
+  }
+
+  .collectible-robot,
+  .motion-desk__pose,
+  .mystery-parcel__lid,
+  .mystery-parcel__surprise {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  .mystery-parcel__surprise {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .material-tiles {
+    transition: transform 240ms var(--ease-playful);
+  }
+
+  .turntable-platter .arca-vinyl__disc {
+    animation: exhibit-record-spin 2.4s linear infinite paused;
+  }
+
+  .category-artifact:focus-visible .turntable-platter .arca-vinyl__disc {
+    animation-play-state: running;
+  }
+
+  .collectible-robot,
+  .motion-desk__pose,
+  .mystery-parcel__lid,
+  .mystery-parcel__surprise {
+    transition:
+      transform 240ms var(--ease-playful),
+      opacity 160ms ease;
+  }
+
+  .category-artifact:focus-visible .collectible-robot {
+    transform: rotate(-5deg);
+  }
+
+  .category-artifact:focus-visible .motion-desk__pose {
+    transform: translate(5px, -8px) rotate(15deg);
+  }
+
+  .category-artifact:focus-visible .mystery-parcel__lid {
+    transform: translateY(-24%) rotate(-16deg);
+  }
+
+  .category-artifact:focus-visible .mystery-parcel__surprise {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-artifact:hover .turntable-platter .arca-vinyl__disc {
+    animation-play-state: running;
+  }
+
+  .category-artifact:hover .collectible-robot {
+    transform: rotate(-5deg);
+  }
+
+  .category-artifact:hover .motion-desk__pose {
+    transform: translate(5px, -8px) rotate(15deg);
+  }
+
+  .category-artifact:hover .mystery-parcel__lid {
+    transform: translateY(-24%) rotate(-16deg);
+  }
+
+  .category-artifact:hover .mystery-parcel__surprise {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes exhibit-record-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
