@@ -81,12 +81,38 @@ describe('temporary screens with API data', () => {
     );
     expect(await screen.findByText('3–4 of 4 assets')).toBeVisible();
   });
-  it('loads packages, project provenance and package contents', async () => {
+  it('opens package contents in the filtered Full Collection and preserves them on inspection return', async () => {
     openAt('/vault');
     fireEvent.click((await screen.findAllByRole('link', { name: itemPackage.name }))[0]);
     await screen.findByRole('heading', { name: 'Package contents', level: 1 });
+    expect(await screen.findByRole('heading', { name: itemPackage.name })).toBeVisible();
+    expect(await screen.findByRole('link', { name: 'Browse All Assets' })).toHaveAttribute(
+      'href',
+      `/assets?package_id=${itemPackage.id}`,
+    );
+    const category = await screen.findByRole('link', { name: 'Scripts, 1 asset' });
+    expect(category).toHaveAttribute(
+      'href',
+      `/assets?package_id=${itemPackage.id}&category_slug=scripts`,
+    );
+    fireEvent.click(category);
+    fireEvent.click(await screen.findByRole('link', { name: asset.name }));
+    expect(await screen.findByRole('heading', { name: 'Inspection Room' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to All Assets' }));
     expect(await screen.findByRole('link', { name: asset.name })).toBeVisible();
-    expect(await screen.findByText('completed · zip · 2 indexed assets')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Remove Category filter Scripts' })).toBeVisible();
+    const requests = vi.mocked(fetch).mock.calls.map(([url]) => new URL(String(url)));
+    expect(
+      requests.some(
+        (url) =>
+          url.pathname.endsWith('/assets') &&
+          url.searchParams.get('package_id') === itemPackage.id &&
+          url.searchParams.get('category_slug') === 'scripts',
+      ),
+    ).toBe(true);
+    expect(
+      requests.some((url) => url.pathname.endsWith(`/packages/${itemPackage.id}/assets`)),
+    ).toBe(false);
   });
   it('shows asset metadata, duplicate and dependency coverage data', async () => {
     openAt(`/assets/${asset.id}`);
