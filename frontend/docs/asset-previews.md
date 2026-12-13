@@ -1,0 +1,19 @@
+﻿# Asset preview capabilities
+
+The endpoints under `/api/v1/assets/{asset_id}` are `GET /preview` (capability and bounded text excerpt), `GET /content` (validated bytes or plain text), and `GET /thumbnail` (cached PNG up to 256 × 256). Asset IDs resolve to indexed package storage keys. The same storage provider validation applies to all reads.
+
+| Formats                                                                                                                                          | Preview                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| PNG, JPEG/JPG, WebP                                                                                                                              | Browser raster preview, dimensions, fit and zoom. Thumbnail conversion uses the first frame.                                            |
+| WAV, MP3, Ogg, FLAC                                                                                                                              | Native browser audio controls. Actual codec support depends on the browser.                                                             |
+| Binary FBX, OBJ                                                                                                                                  | Imported geometry, neutral materials and orbit controls. Large/complex models and unsupported FBX versions can be rejected.             |
+| TTF, OTF, WOFF, WOFF2                                                                                                                            | Scoped font sample after browser validation.                                                                                            |
+| CS, SHADER, CGINC, HLSL, JSON, YAML/YML, XML, TXT, MD, CFG, INI, CONFIG, ASMDEF, ASMREF, INPUTACTIONS, USS                                       | Read-only UTF-8 or BOM-marked UTF-16 source with highlighting. Long files show a bounded excerpt.                                       |
+| PREFAB, UNITY, MAT, ASSET, ANIM, CONTROLLER, OVERRIDECONTROLLER, LIGHTING, MASK, MIXER, CURVES, PHYSICMATERIAL, PHYSICSMATERIAL2D, RENDERTEXTURE | Object and property summary for recognizable Unity YAML and a bounded source view. Binary or unrecognized serialization has a fallback. |
+| PSD, TGA, DDS, TIFF, EXR, PDF, HTML, SVG, ASCII FBX, GLTF/GLB and unlisted extensions                                                            | No preview.                                                                                                                             |
+
+Unity summaries read serialized object headers, local file IDs, selected properties and GUIDs. Materials and animations are shown as serialized properties. The model viewer substitutes neutral materials and does not load referenced textures, material libraries or animations.
+
+Deployment settings `PREVIEW_MAX_FILE_BYTES`, `PREVIEW_MAX_MODEL_BYTES`, `PREVIEW_MAX_TEXT_BYTES`, `PREVIEW_MAX_IMAGE_PIXELS` and `PREVIEW_MAX_IMAGE_BYTES` bound content and processing. Some formats have additional hard limits. Binary FBX arrays are checked against a bounded decoded-byte budget before Three.js reads the model. Single byte ranges are available for binary content. Content is served with restrictive headers, and scripts, configuration and markup are displayed as text. Preview and thumbnail caches are disposable and never modify the indexed source files.
+
+The MVP inherits the existing local-access API. Production deployments require authorization checks on every preview, content and thumbnail request.

@@ -3,14 +3,46 @@ import { useLocation, useNavigate, useParams } from 'react-router';
 import { Button, ErrorState } from '@/components/ui';
 import { ButtonLink } from '@/components/navigation/ButtonLink';
 import { QueryView } from '@/components/ui/QueryView';
-import { useAsset } from '@/hooks/useLibraryQueries';
+import { useAsset, useDependencies } from '@/hooks/useLibraryQueries';
 import { useCollectionSelection } from '@/features/asset-library/useCollectionPreferences';
-import { AssetIdentity } from '@/features/asset-inspection/AssetIdentity';
+import { AssetIdentity, TechnicalIdentity } from '@/features/asset-inspection/AssetIdentity';
 import { AssetRelationships } from '@/features/asset-inspection/AssetRelationships';
 import { InspectionDisclosure } from '@/features/asset-inspection/InspectionControls';
 import { MetadataInspector } from '@/features/asset-inspection/MetadataInspector';
+import { scanStatus, technicalLabel } from '@/features/asset-inspection/inspection-model';
+import type { Asset } from '@/types/api';
+import '@/features/asset-preview/preview.css';
 import { ApiError } from '@/services/api/client';
 import './inspection.css';
+
+function DependencyAtAGlance({ asset }: { asset: Asset }) {
+  const query = useDependencies(asset.id, { offset: 0, limit: 12 });
+  const data = query.data;
+  const scan = data ? scanStatus(data.asset.scan) : undefined;
+  return (
+    <aside className="inspection-panel preview-overview" aria-label="Dependency summary">
+      {data ? (
+        <>
+          <strong>
+            {data.total
+              ? data.total.toLocaleString() + ' detected direct references'
+              : 'No direct dependencies detected'}
+          </strong>
+          {scan !== 'scanned' && (
+            <span>Scan coverage: {technicalLabel(scan ?? 'not_scanned')}</span>
+          )}
+          {data.items.some((row) =>
+            ['missing', 'ambiguous', 'unresolved'].includes(row.resolution_status),
+          ) && <span>Unresolved references appear in the indexed results.</span>}
+        </>
+      ) : query.isError ? (
+        <span>Dependency summary unavailable. Open Advanced Details to retry.</span>
+      ) : (
+        <span role="status">Checking dependency summary?</span>
+      )}
+    </aside>
+  );
+}
 
 export default function InspectionPage() {
   const { assetId } = useParams();
@@ -57,13 +89,19 @@ export default function InspectionPage() {
                 selected={selection.selected.has(data.id)}
                 onSelect={() => selection.change([data])}
               />
-              <InspectionDisclosure
-                title="Metadata inspector"
-                label="Unity metadata and annotations"
-              >
-                <MetadataInspector asset={data} />
+              <DependencyAtAGlance asset={data} />
+              <InspectionDisclosure title="Advanced Details">
+                <div className="inspection-panel__body inspection-content">
+                  <TechnicalIdentity asset={data} />
+                  <InspectionDisclosure
+                    title="Metadata inspector"
+                    label="Unity metadata and annotations"
+                  >
+                    <MetadataInspector asset={data} />
+                  </InspectionDisclosure>
+                  <AssetRelationships asset={data} />
+                </div>
               </InspectionDisclosure>
-              <AssetRelationships asset={data} />
             </div>
           )}
         </QueryView>

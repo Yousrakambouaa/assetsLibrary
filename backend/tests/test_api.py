@@ -132,6 +132,13 @@ class ApiTests(unittest.TestCase):
             "/api/v1/assets/{asset_id}/dependents", "/api/v1/assets/{asset_id}/dependency-graph",
             "/api/v1/packages/{package_id}/resolve-dependencies",
             "/api/v1/assets", "/api/v1/assets/facets",
+            "/api/v1/assets/{asset_id}/preview", "/api/v1/assets/{asset_id}/content",
+            "/api/v1/assets/{asset_id}/thumbnail",
+            "/api/v1/logical-assets", "/api/v1/logical-assets/{logical_id}",
+            "/api/v1/logical-assets/{logical_id}/files", "/api/v1/logical-assets/{logical_id}/references",
+            "/api/v1/logical-assets/{logical_id}/evidence", "/api/v1/packages/{package_id}/discover",
+            "/api/v1/logical-assets/{logical_id}/preview",
+            "/api/v1/logical-preview-artifacts/{digest}/{filename}",
         })
         for path, expected in (
             ("/", "ApplicationInfoResponse"),

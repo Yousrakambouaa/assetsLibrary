@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router';
+﻿import { AssetPreview } from '@/features/asset-preview/AssetPreview';
+import { Link } from 'react-router';
 import { Button } from '@/components/ui';
 import { usePackage, useProject } from '@/hooks/useLibraryQueries';
 import { categoryVisual } from '@/features/asset-library/category-visuals';
@@ -79,7 +80,7 @@ export function AssetIdentity({
 
   return (
     <article className="inspection-desk" aria-label="Asset DNA">
-      <AssetPreviewFoundation asset={asset} />
+      <AssetPreview asset={asset} fallback={<AssetPreviewFoundation asset={asset} />} />
       <div className="inspection-identity">
         <div className="inspection-identity__title">
           <p className="inspection-tag">Asset DNA</p>
@@ -161,23 +162,32 @@ export function AssetIdentity({
               </dd>
             </div>
           )}
-          <div>
-            <dt>Created</dt>
-            <dd>
-              <AssetDate value={asset.created_at} />
-            </dd>
-          </div>
-          <div>
-            <dt>Updated</dt>
-            <dd>
-              <AssetDate value={asset.updated_at} />
-            </dd>
-          </div>
-          <IdentityValue label="original path" value={asset.original_path} empty="Not available" />
-          <IdentityValue label="Unity GUID" value={asset.unity_guid} empty="Not available" />
-          <IdentityValue label="SHA-256" value={asset.sha256} empty="Not calculated" />
         </dl>
       </div>
     </article>
+  );
+}
+
+export function TechnicalIdentity({ asset }: { asset: Asset }) {
+  return (
+    <section className="inspection-panel inspection-identity" aria-label="Technical identity">
+      <dl>
+        <div>
+          <dt>Created</dt>
+          <dd>
+            <AssetDate value={asset.created_at} />
+          </dd>
+        </div>
+        <div>
+          <dt>Updated</dt>
+          <dd>
+            <AssetDate value={asset.updated_at} />
+          </dd>
+        </div>
+        <IdentityValue label="original path" value={asset.original_path} empty="Not available" />
+        <IdentityValue label="Unity GUID" value={asset.unity_guid} empty="Not available" />
+        <IdentityValue label="SHA-256" value={asset.sha256} empty="Not calculated" />
+      </dl>
+    </section>
   );
 }

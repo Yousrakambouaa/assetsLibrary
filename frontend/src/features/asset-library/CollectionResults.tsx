@@ -1,7 +1,32 @@
+import { useState } from 'react';
+import { previewUrl } from '@/features/asset-preview/preview-api';
+import './collection-thumbnails.css';
 import { Link, useLocation } from 'react-router';
 import { categoryVisual } from './category-visuals';
 import { AssetCategoryIcon, FileSize } from './AssetFilePresentation';
 import type { AssetSearchItem } from '@/types/api';
+
+const thumbnailFormats = new Set(['.png', '.jpg', '.jpeg', '.webp']);
+
+function CollectionArt({ asset, grid }: { asset: AssetSearchItem; grid: boolean }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="collection-item__art" aria-hidden="true">
+      <AssetCategoryIcon slug={asset.category.slug} strokeWidth={1.7} />
+      <span>{asset.extension || 'FILE'}</span>
+      {grid && thumbnailFormats.has(asset.extension.toLowerCase()) && !failed && (
+        <img
+          className="collection-real-thumbnail"
+          src={previewUrl(asset.id, 'thumbnail')}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  );
+}
 
 export function CollectionResults({
   assets,
@@ -27,10 +52,7 @@ export function CollectionResults({
             data-tone={tone}
             data-selected={selected.has(asset.id)}
           >
-            <div className="collection-item__art" aria-hidden="true">
-              <AssetCategoryIcon slug={asset.category.slug} strokeWidth={1.7} />
-              <span>{asset.extension || 'FILE'}</span>
-            </div>
+            <CollectionArt asset={asset} grid={view === 'grid'} />
             <div className="collection-item__identity">
               <Link to={'/assets/' + asset.id} state={{ collectionReturn: returnTo }}>
                 {asset.name}

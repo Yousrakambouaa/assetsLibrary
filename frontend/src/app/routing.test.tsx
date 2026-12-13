@@ -62,16 +62,17 @@ describe('route foundations', () => {
   it('opens the full collection using the shared search URL', async () => {
     openAt('/assets?q=player');
     await screen.findByRole('heading', { name: 'Full Collection' });
-    expect(screen.getByRole('searchbox', { name: 'Search by asset name or path' })).toHaveValue(
-      'player',
+    expect(screen.getByRole('searchbox', { name: 'Search reusable assets' })).toHaveValue('player');
+    expect(await screen.findByRole('link', { name: 'Player' })).toHaveAttribute(
+      'href',
+      '/assets/logical/logical-player',
     );
-    expect(await screen.findByRole('link', { name: 'Player.cs' })).toBeVisible();
     expect(
       vi
         .mocked(fetch)
         .mock.calls.some(
           ([url]) =>
-            String(url).includes('/assets?') &&
+            String(url).includes('/logical-assets?') &&
             new URL(String(url)).searchParams.get('q') === 'player',
         ),
     ).toBe(true);

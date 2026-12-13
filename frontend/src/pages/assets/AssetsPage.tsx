@@ -23,6 +23,7 @@ import {
 import { useAssets, useAssetFacets } from '@/hooks/useLibraryQueries';
 import { apiErrorMessage } from '@/services/api/client';
 import './collection.css';
+import { CollectionMode, CuratedCollection } from '@/features/logical-assets/CuratedCollection';
 
 const pageSizes = [24, 48, 96];
 const sorting = {
@@ -33,7 +34,35 @@ const sorting = {
   updated_at: 'Updated date',
 };
 
+const technicalFilters = [
+  'extension',
+  'unity_guid',
+  'sha256',
+  'min_file_size',
+  'max_file_size',
+  'metadata_status',
+  'dependency_status',
+  'has_duplicates',
+  'created_from',
+  'created_to',
+  'imported_from',
+  'imported_to',
+];
+const technicalCategories = ['scripts', 'documentation', 'configuration', 'shaders', 'other'];
+
 export default function AssetsPage() {
+  const [query] = useSearchParams();
+  const mode = query.get('view');
+  const technical =
+    mode === 'files' ||
+    (mode !== 'curated' &&
+      (technicalFilters.some((key) => query.has(key)) ||
+        technicalCategories.includes(query.get('category_slug') ?? '') ||
+        (query.has('package_id') && (query.has('category_slug') || query.has('category_id')))));
+  return technical ? <TechnicalCollection /> : <CuratedCollection />;
+}
+
+function TechnicalCollection() {
   const [parameters, setParameters] = useSearchParams();
   const [searchReset, setSearchReset] = useState(0);
   const parsed = readParameters(() => searchFromUrl(parameters, 24), {});
@@ -59,7 +88,7 @@ export default function AssetsPage() {
 
   const search = useCallback((phrase: string) => write({ q: phrase || undefined }), [write]);
   const clearFilters = () => {
-    const next = new URLSearchParams();
+    const next = new URLSearchParams({ view: 'files' });
     for (const key of ['limit', 'sort', 'order']) {
       const value = parameters.get(key);
       if (value !== null) next.set(key, value);
@@ -79,7 +108,7 @@ export default function AssetsPage() {
   const offset = parsed.parameters.offset ?? 0;
   const resetUrl = () => {
     setSearchReset((key) => key + 1);
-    setParameters(new URLSearchParams());
+    setParameters(new URLSearchParams({ view: 'files' }));
   };
 
   return (
@@ -87,6 +116,7 @@ export default function AssetsPage() {
       <div className="collection-heading">
         <h1 id="collection-title">Full Collection</h1>
       </div>
+      <CollectionMode technical />
       <section className="collection-filter-panel" aria-label="Search and filters">
         <CollectionSearch key={searchReset} value={parameters.get('q') ?? ''} onCommit={search} />
         <CollectionFilters

@@ -1,6 +1,6 @@
 import type { Category } from '@/types/api';
 
-/** Build the existing Full Collection filter only from the category API record. */
+/** Gallery IDs still scope the collection by the entry file category. */
 export function categoryHref(category: Category) {
   const parameters = new URLSearchParams({
     category_id: category.id,

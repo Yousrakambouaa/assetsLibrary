@@ -21,11 +21,11 @@ class ModelTests(unittest.TestCase):
     def setUpClass(cls):
         configure_mappers()
 
-    def test_all_twelve_models_are_exported_and_registered(self):
+    def test_all_models_are_exported_and_registered(self):
         expected = {
             "projects", "packages", "categories", "assets", "tags", "asset_tags",
             "dependencies", "validations", "collections", "collection_assets",
-            "integration_jobs", "integration_items",
+            "integration_jobs", "integration_items", "asset_discovery",
         }
         self.assertEqual(set(Base.metadata.tables), expected)
         self.assertEqual(
@@ -57,6 +57,10 @@ class ModelTests(unittest.TestCase):
             indexed_prefixes.update(
                 tuple(column.name for column in index.columns)[:1]
                 for index in table.indexes
+            )
+            indexed_prefixes.update(
+                tuple(column.name for column in constraint.columns)[:1]
+                for constraint in table.constraints if isinstance(constraint, UniqueConstraint)
             )
             for foreign_key in table.foreign_keys:
                 with self.subTest(table=table.name, column=foreign_key.parent.name):
@@ -91,7 +95,9 @@ class ModelTests(unittest.TestCase):
         for table in Base.metadata.tables.values():
             for column in table.primary_key.columns:
                 self.assertIsInstance(column.type, UUID)
-            if "id" in table.c:
+            if table.name == "asset_discovery":
+                self.assertIsNone(table.c.id.default)  # Discovery derives the ID from its entry.
+            elif "id" in table.c:
                 first = table.c.id.default.arg(None)
                 second = table.c.id.default.arg(None)
                 self.assertIsInstance(first, uuid.UUID)

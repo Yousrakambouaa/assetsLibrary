@@ -51,8 +51,10 @@ function displayValue(value: string) {
 export function CollectionSearch({
   value,
   onCommit,
+  label = 'Search by asset name or path',
 }: {
   value: string;
+  label?: string;
   onCommit: (value: string) => void;
 }) {
   const [input, setInput] = useState({ committed: value, draft: value });
@@ -78,11 +80,11 @@ export function CollectionSearch({
       <label>
         <Search aria-hidden="true" size={20} />
         <input
-          aria-label="Search by asset name or path"
+          aria-label={label}
           type="search"
           value={draft}
           maxLength={256}
-          placeholder="Search asset names or paths"
+          placeholder={label}
           onChange={(event) => setInput({ committed: value, draft: event.target.value })}
         />
       </label>

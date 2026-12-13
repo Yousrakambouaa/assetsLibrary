@@ -161,6 +161,24 @@ export function mockLibraryFetch() {
         comparison: 'binary_content_only',
         compatibility_note: 'Identical bytes do not establish compatibility.',
       });
+    if (path === '/logical-assets')
+      return jsonResponse(
+        page([
+          {
+            id: 'logical-player',
+            name: 'Player',
+            kind: 'character',
+            role: 'primary',
+            confidence: 'high',
+            entry: asset,
+            source: {
+              package_id: itemPackage.id,
+              package_name: itemPackage.name,
+              project_id: null,
+            },
+          },
+        ]),
+      );
     if (path === '/assets')
       return jsonResponse({
         ...searchPage,
@@ -183,6 +201,12 @@ export function mockLibraryFetch() {
         fingerprint_status: 'available',
         comparison: 'binary_content_only',
         compatibility_note: 'Identical bytes do not establish compatibility.',
+      });
+    if (path.endsWith('/preview'))
+      return jsonResponse({
+        status: 'unsupported',
+        kind: null,
+        message: 'This file format has no preview.',
       });
     if (path.startsWith('/assets/')) return jsonResponse(asset);
     if (/\/packages\/[^/]+\/assets$/.test(path)) return jsonResponse(page([asset]));

@@ -9,6 +9,7 @@ const pages = {
   explore: lazy(() => import('@/pages/explore/ExplorePage')),
   assets: lazy(() => import('@/pages/assets/AssetsPage')),
   inspection: lazy(() => import('@/pages/inspection/InspectionPage')),
+  logicalInspection: lazy(() => import('@/pages/inspection/LogicalInspectionPage')),
   vault: lazy(() => import('@/pages/vault/VaultPage')),
   package: lazy(() => import('@/pages/vault/PackagePage')),
   workshop: lazy(() => import('@/pages/workshop/WorkshopPage')),

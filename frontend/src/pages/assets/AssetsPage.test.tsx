@@ -11,6 +11,7 @@ function Location() {
 }
 
 function open(path = '/assets') {
+  if (!path.includes('category_slug')) path += path.includes('?') ? '&view=files' : '?view=files';
   render(
     <MemoryRouter initialEntries={[path]}>
       <AppProviders>

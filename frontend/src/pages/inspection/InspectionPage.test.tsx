@@ -216,6 +216,7 @@ describe('Inspection Room', () => {
       '/assets?category_slug=scripts',
     );
     expect(screen.getByText(/preview placeholder/)).toBeVisible();
+    fireEvent.click(await screen.findByRole('button', { name: 'Advanced Details' }));
     for (const [label, value] of [
       ['Unity GUID', root.unity_guid],
       ['SHA-256', root.sha256],
@@ -239,6 +240,7 @@ describe('Inspection Room', () => {
 
   it('paginates direct references, opens bounded traversal views only on demand and supports keyboard map controls', async () => {
     const { fetch } = open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Advanced Details' }));
     const direct = await screen.findByRole('region', { name: 'Direct dependencies' });
     expect(await within(direct).findByText('Ambiguous')).toBeVisible();
     expect(within(direct).getByText('Missing')).toBeVisible();
@@ -295,6 +297,7 @@ describe('Inspection Room', () => {
     const checkbox = await screen.findByRole('checkbox', { name: 'Select for collection' });
     fireEvent.click(checkbox);
     expect(checkbox).toBeChecked();
+    fireEvent.click(await screen.findByRole('button', { name: 'Advanced Details' }));
     const direct = await screen.findByRole('region', { name: 'Direct dependencies' });
     fireEvent.click(await within(direct).findByRole('link', { name: 'Paint.mat' }));
     expect(await screen.findByRole('heading', { name: 'Paint.mat' })).toBeVisible();
@@ -309,6 +312,7 @@ describe('Inspection Room', () => {
 
   it('retries a secondary endpoint without hiding the identity', async () => {
     const { fetch, restoreDependencies } = open(false, true);
+    fireEvent.click(await screen.findByRole('button', { name: 'Advanced Details' }));
     const direct = await screen.findByRole('region', { name: 'Direct dependencies' });
     expect(await within(direct).findByText('Dependency lookup unavailable.')).toBeVisible();
     expect(screen.getByRole('heading', { name: root.name })).toBeVisible();

@@ -117,6 +117,7 @@ describe('temporary screens with API data', () => {
   it('shows asset metadata, duplicate and dependency coverage data', async () => {
     openAt(`/assets/${asset.id}`);
     expect(await screen.findByRole('heading', { name: asset.name })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Advanced Details' }));
     expect(screen.getByText('Not available')).toBeVisible();
     fireEvent.click(screen.getByText('Unity metadata and annotations'));
     expect(screen.getByText(/Keep this annotation/)).toBeVisible();
@@ -142,7 +143,7 @@ describe('temporary screens with API data', () => {
           : mock(input, init),
       ),
     );
-    openAt('/assets?q=no-match');
+    openAt('/assets?q=no-match&view=files');
     expect(await screen.findByText('No matching assets.')).toBeVisible();
     expect(screen.queryByRole('link', { name: asset.name })).toBeNull();
   });

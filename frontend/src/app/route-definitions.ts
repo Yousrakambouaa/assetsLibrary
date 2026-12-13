@@ -1,6 +1,7 @@
 export const routeDefinitions = [
   { path: '/', title: 'Explore', page: 'explore' },
   { path: '/assets', title: 'Full Collection', page: 'assets' },
+  { path: '/assets/logical/:logicalId', title: 'Inspection Room', page: 'logicalInspection' },
   { path: '/assets/:assetId', title: 'Inspection Room', page: 'inspection' },
   { path: '/vault', title: 'Game Vault', page: 'vault' },
   { path: '/vault/:packageId', title: 'Package contents', page: 'package' },

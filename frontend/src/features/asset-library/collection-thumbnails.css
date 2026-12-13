@@ -1,0 +1,15 @@
+﻿@layer components {
+  .collection-item__art .collection-real-thumbnail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0.3rem;
+    object-fit: contain;
+    background: repeating-conic-gradient(#fff 0% 25%, #e4e0eb 0% 50%) 0 0 / 16px 16px;
+  }
+
+  .collection-item__art .collection-real-thumbnail:hover {
+    cursor: inherit;
+  }
+}

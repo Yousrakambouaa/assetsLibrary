@@ -9,7 +9,7 @@ export function CollectionSelection({
   items,
   selection,
 }: {
-  items: AssetSearchItem[];
+  items: Pick<AssetSearchItem, 'id' | 'name'>[];
   selection: ReturnType<typeof useCollectionSelection>;
 }) {
   const [reviewing, setReviewing] = useState(false);
