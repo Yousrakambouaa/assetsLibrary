@@ -38,6 +38,8 @@ The application reuses `app.config.settings`, the existing `.env`, and
 | `GET /api/v1/assets/{asset_id}/dependents` | Paginated resolved reverse references |
 | `GET /api/v1/assets/{asset_id}/dependency-graph` | Unique nodes/edges, unresolved placeholders and detected cycles |
 | `POST /api/v1/packages/{package_id}/resolve-dependencies` | Extract/reconcile registered package references transactionally |
+| `POST /api/v1/exports/plans` | Prepare a dependency-aware plan from logical and/or physical asset IDs |
+| `GET /api/v1/exports/plans/{plan_id}` | Inspect a persisted preparation plan for a connected Unity project |
 
 `CORS_ORIGINS` defaults to `["http://localhost:5173"]`. Override it with a JSON
 array in the environment or the existing `.env`, for example:
@@ -185,7 +187,6 @@ Category concurrency tests idempotently seed the standard categories. They do no
 change the schema or existing user category labels.
 
 ## Native .unitypackage imports
-
 Use the existing `POST /api/v1/packages/import` endpoint with a `.unitypackage`
 file. It must have a gzip signature and decompress to a valid tar stream with
 Unity's per-GUID record layout; renaming an arbitrary archive is insufficient.
@@ -1072,3 +1073,45 @@ existing safe filesystem operations and actual PostgreSQL indexing, metadata,
 hashing and dependency stages; they are observations, not latency guarantees.
 The failed attempt shown in the original report was also checked: its record was
 `failed`, with zero assets/dependencies and no remaining archive or resource files.
+
+## Dependency-aware export preparation
+
+`POST /api/v1/exports/plans` accepts logical reusable asset IDs, physical asset IDs,
+or both. It returns the selected entries, bounded recursive dependencies, original
+relative paths, asset and folder `.meta` files, actual file sizes, provenance,
+missing/ambiguous references, path/GUID conflicts, source project package
+declarations and indexed license references. Shared resources are included once
+by storage identity; SHA-256 equality never merges distinct paths or Unity
+identities. Unresolved required references, missing source files and path/GUID
+collisions block packaging. Incomplete scans are warnings and compatibility stays
+explicitly unassessed.
+
+For ZIP or native Unity package preparation, submit for example:
+
+```powershell
+curl.exe -X POST http://localhost:8000/api/v1/exports/plans `
+  -H "Content-Type: application/json" `
+  -d '{"logical_asset_ids":["LOGICAL_ASSET_UUID"],"export_format":"zip"}'
+```
+
+You may instead pass `asset_ids`, or combine both lists. `export_format` accepts
+`zip`, `unitypackage`, or `unity_project`. Preparation does not create an archive
+or write to a Unity project. For `unity_project`, also provide a connected
+`target_project_id`; the response includes a `plan_id`, and prepared history is
+recorded through the existing `integration_jobs`/`integration_items` tables.
+Inspect the saved plan with:
+
+```powershell
+curl.exe http://localhost:8000/api/v1/exports/plans/PLAN_UUID
+```
+
+Each request is bounded to 100 selected IDs, 5,000 assets, 10,000 dependency
+references and 20,000 manifest files; broader plans return HTTP 422.
+
+ZIP/native plans are returned in the POST response and are not persisted because
+the existing schema requires every integration job to target a project. The
+planner reuses bounded dependency membership and does not modify source files.
+Dependency collection covers observed serialized GUID references only; binary
+Unity resources, dynamic/runtime references and external packages may be missed.
+A prepared plan does not certify integration compatibility. Archive writing,
+native `.unitypackage` writing and destination modification remain future work.

@@ -61,6 +61,7 @@ def create_app() -> FastAPI:
             " Streamed SHA-256 fingerprints support read-only discovery of identical asset content across packages and projects."
             " Bounded Unity serialized GUID extraction supports deterministic dependency resolution, reverse lookup and recursive graphs with explicit scan coverage and traversal limits."
             " Global asset search combines literal keyword ranking, provenance/content/status filters, stable pagination and matching category/extension/package/project facets."
+            " Dependency-aware export preparation resolves selected reusable or physical assets, collects bounded serialized dependencies and metadata files, and reports conflicts and coverage limitations without writing archives or modifying Unity projects."
         ),
         docs_url="/docs",
         redoc_url="/redoc",

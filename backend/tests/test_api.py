@@ -141,6 +141,7 @@ class ApiTests(unittest.TestCase):
             "/api/v1/logical-assets/{logical_id}/preview",
             "/api/v1/logical-preview-artifacts/{digest}/{filename}",
             "/api/v1/packages/{package_id}/preview-preparation",
+            "/api/v1/exports/plans", "/api/v1/exports/plans/{plan_id}",
         })
         for path, expected in (
             ("/", "ApplicationInfoResponse"),
