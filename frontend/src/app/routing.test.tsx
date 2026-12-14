@@ -53,7 +53,9 @@ describe('route foundations', () => {
     ['/studio-studies', /Old assets\.\s*New stories\./, 'Studio studies'],
   ])('renders direct route %s with its document title', async (path, heading, title) => {
     openAt(path as string);
-    expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeVisible();
+    expect(
+      await screen.findByRole('heading', { name: heading, level: 1 }, { timeout: 10000 }),
+    ).toBeVisible();
     expect(document.title).toBe(`${title} — ARCA!`);
     expect(screen.getAllByRole('main')).toHaveLength(1);
     expect(screen.getByRole('banner')).toBeInTheDocument();

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "20232.3520",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c/preview",
+    "ms": 224.937,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "geometry",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "image": "/logical-preview-artifacts/101de6c12085d9e31b0f211263c6bb92d3fc9530fff6f1d7c3771d5f1651e6c2/0.png"
+    }
+  },
+  {
+    "id": "20232.3522",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/5fa908a2-4863-59c0-b059-d252375460c5/preview",
+    "ms": 262.321,
+    "body": {
+      "status": "completed",
+      "kind": "sprite",
+      "pixelated": true,
+      "image": "/logical-preview-artifacts/5953fcfc39c8ffde6105bf712bd1d9a9531975c08a4c900b366c0f18e2a854f3/0.png"
+    }
+  },
+  {
+    "id": "20232.3524",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/4c2aaa3e-7b32-505f-9263-db12ac69ea68/preview",
+    "ms": 332.418,
+    "body": {
+      "status": "completed",
+      "kind": "animation",
+      "pixelated": true,
+      "duration": 0.25,
+      "loop": true,
+      "frames": [
+        {
+          "time": 0,
+          "image": "/logical-preview-artifacts/f9d20d6a5fcf48f14777302ab6d38e761625a4dbe4d5f506eaeb691727f0cb95/0.png"
+        },
+        {
+          "time": 0.0625,
+          "image": "/logical-preview-artifacts/f9d20d6a5fcf48f14777302ab6d38e761625a4dbe4d5f506eaeb691727f0cb95/1.png"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/f9d20d6a5fcf48f14777302ab6d38e761625a4dbe4d5f506eaeb691727f0cb95/2.png"
+        },
+        {
+          "time": 0.1875,
+          "image": "/logical-preview-artifacts/f9d20d6a5fcf48f14777302ab6d38e761625a4dbe4d5f506eaeb691727f0cb95/3.png"
+        }
+      ],
+      "image": "/logical-preview-artifacts/f9d20d6a5fcf48f14777302ab6d38e761625a4dbe4d5f506eaeb691727f0cb95/0.png"
+    }
+  },
+  {
+    "id": "20232.3521",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/61d7e9b5-7ef1-5046-a315-5ff88384ea95/preview",
+    "ms": 357.91,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "material",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "image": "/logical-preview-artifacts/df95580b55c68e954e68709e33a24e76b815e6e24027601d63f2360102f4cbea/0.png"
+    }
+  },
+  {
+    "id": "20232.3525",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/73a3a5e6-9350-5b11-861e-02a3657fd4fe/preview",
+    "ms": 431.059,
+    "body": {
+      "status": "unsupported",
+      "provider": "unity",
+      "message": "The prefab contains components outside the static allowlist."
+    }
+  },
+  {
+    "id": "20232.3526",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/d22f2fc4-462b-5087-9102-fcf746334cc7/preview",
+    "ms": 528.278,
+    "body": {
+      "status": "completed",
+      "kind": "geometry",
+      "description": "Geometry only",
+      "image": "/logical-preview-artifacts/d6fd49dbac59f2560bce77b39515015dc76eede4790cc86aef0dc5bd28ba5943/0.png",
+      "unity": {
+        "status": "pending"
+      }
+    }
+  },
+  {
+    "id": "20232.3527",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/f5feaa62-368c-5f95-b079-8312bfc78e7b/preview",
+    "ms": 531.684,
+    "body": {
+      "status": "unsupported",
+      "provider": "unity",
+      "message": "The prefab contains components outside the static allowlist."
+    }
+  },
+  {
+    "id": "20232.3523",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/a1848b21-077a-5e6e-aba4-1a5dad2c03ba/preview",
+    "ms": 983.238,
+    "body": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 0.86,
+      "loop": true,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0,
+          "image": "/logical-preview-artifacts/617dbc8e9aa536e6ebe1912b8b479d40b7dba9bdbfbcc42e7949ef44c27bc6d6/0.png"
+        },
+        {
+          "time": 0.12,
+          "image": "/logical-preview-artifacts/617dbc8e9aa536e6ebe1912b8b479d40b7dba9bdbfbcc42e7949ef44c27bc6d6/1.png"
+        },
+        {
+          "time": 0.39,
+          "image": "/logical-preview-artifacts/617dbc8e9aa536e6ebe1912b8b479d40b7dba9bdbfbcc42e7949ef44c27bc6d6/2.png"
+        },
+        {
+          "time": 0.54,
+          "image": "/logical-preview-artifacts/617dbc8e9aa536e6ebe1912b8b479d40b7dba9bdbfbcc42e7949ef44c27bc6d6/3.png"
+        },
+        {
+          "time": 0.71,
+          "image": "/logical-preview-artifacts/617dbc8e9aa536e6ebe1912b8b479d40b7dba9bdbfbcc42e7949ef44c27bc6d6/4.png"
+        }
+      ],
+      "image": "/logical-preview-artifacts/617dbc8e9aa536e6ebe1912b8b479d40b7dba9bdbfbcc42e7949ef44c27bc6d6/0.png"
+    }
+  }
+]

@@ -1,0 +1,21 @@
+cold batch elapsed_seconds=135.297
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+  Product: Unity Personal
+    Renderer: Intel(R) HD Graphics 5500 (ID=0x1616)
+Asset Pipeline Refresh (id=cffcb199efb29ac47b703bf38c8832e4): Total: 109.442 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=b6f7bb77be5445645ab8d7206f712f3a): Total: 0.089 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+ARCA_BATCH version=6000.3.24f1 gpu=Direct3D11 count=3
+ARCA_CAPTURE index=0 elapsed_ms=1531
+ARCA_CAPTURE index=1 elapsed_ms=1113
+ARCA_CAPTURE index=2 elapsed_ms=923
+Exiting batchmode successfully now!
+warm batch elapsed_seconds=26.765
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+  Product: Unity Personal
+    Renderer: Intel(R) HD Graphics 5500 (ID=0x1616)
+Asset Pipeline Refresh (id=b208f6608a5d00849a0ca577e5a9cafa): Total: 9.914 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+ARCA_BATCH version=6000.3.24f1 gpu=Direct3D11 count=3
+ARCA_CAPTURE index=0 elapsed_ms=324
+ARCA_CAPTURE index=1 elapsed_ms=126
+ARCA_CAPTURE index=2 elapsed_ms=64
+Exiting batchmode successfully now!

@@ -116,6 +116,8 @@ describe('Full Collection browsing', () => {
     expect(screen.getByText('1 selected')).toBeVisible();
     expect(screen.getByRole('checkbox', { name: 'Select ' + second.name })).toBeChecked();
     fireEvent.click(screen.getByRole('button', { name: 'Clear selection' }));
+    const confirmation = screen.getByRole('dialog', { name: 'Clear selected assets?' });
+    fireEvent.click(within(confirmation).getByRole('button', { name: 'Clear selection' }));
     expect(screen.getByText('0 selected')).toBeVisible();
 
     const paths = fetch.mock.calls.map(([url]) => new URL(String(url)).pathname);

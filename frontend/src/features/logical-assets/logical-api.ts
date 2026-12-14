@@ -84,3 +84,35 @@ export const logicalApi = {
 };
 
 export const logicalHref = (id: string) => '/assets/logical/' + encodeURIComponent(id);
+
+export type Manifest = {
+  provider?: 'unity';
+  completeness?: string;
+  unity?: { status: Manifest['status']; message?: string };
+  status: 'pending' | 'processing' | 'completed' | 'failed' | 'unsupported';
+  kind?: 'image' | 'sprite' | 'animation' | 'geometry' | 'font' | 'audio' | 'summary';
+  image?: string;
+  asset_id?: string;
+  duration?: number;
+  loop?: boolean;
+  pixelated?: boolean;
+  message?: string;
+  description?: string;
+  frames?: { time: number; image: string }[];
+  properties?: Record<string, string>;
+  links?: { id: string; name: string }[];
+};
+
+export function fetchLogicalPreview(id: string, signal: AbortSignal) {
+  return apiRequest<Manifest>('/logical-assets/' + encodeURIComponent(id) + '/preview', {
+    signal,
+    timeoutMs: 5000,
+  });
+}
+
+export function isVisualPreview(preview: Manifest) {
+  return (
+    preview.status === 'completed' &&
+    ['image', 'sprite', 'animation', 'geometry', 'font'].includes(preview.kind ?? '')
+  );
+}

@@ -1,0 +1,259 @@
+{
+  "timestamps": [
+    121,
+    246,
+    388,
+    551,
+    685,
+    844,
+    1021,
+    1176,
+    1316,
+    1473,
+    1641,
+    1791,
+    2038,
+    2241,
+    2375,
+    2477,
+    2657,
+    3050,
+    3240
+  ],
+  "timings": [
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 10,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    }
+  ],
+  "posters": [
+    "http://localhost:8000/api/v1/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/56.webp"
+  ],
+  "changed": [
+    "http://localhost:8000/api/v1/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/55.webp"
+  ]
+}

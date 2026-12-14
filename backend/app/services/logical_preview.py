@@ -19,7 +19,8 @@ from app.models import Asset, AssetDiscovery
 from app.services.asset_preview import format_for
 from app.services.geometry_thumbnail import geometry_thumbnail
 from app.services.sprite_preview import REFERENCE, Unsupported, sprite_images, sprite_sequence
-from app.storage.exceptions import StorageFileExistsError
+from app.storage.exceptions import StorageError, StorageFileExistsError
+from app.services.native_preview_cache import native_key, read_native, reserve_native, save_native
 
 VERSION = "independent-2"
 PREFIX = "derived/logical-previews/"
@@ -64,12 +65,13 @@ def cached(storage, key, generate):
     if sum(map(len, images)) > 4 * 1024 * 1024:
         raise Unsupported("The generated frames exceed the artifact budget.")
     paths = []
+    extension = "webp" if manifest.pop("artifact_format", None) == "webp" else "png"
     for position, data in enumerate(images):
-        filename = f"{position}.png"
+        filename = f"{position}.{extension}"
         persist(storage, root + filename, data)
         paths.append(f"/logical-preview-artifacts/{key}/{filename}")
     if paths:
-        manifest["image"] = paths[0]
+        manifest["image"] = paths[manifest.pop("poster_index", 0)]
     if manifest.get("frames"):
         for frame in manifest["frames"]:
             frame["image"] = paths[frame.pop("index")]
@@ -215,9 +217,21 @@ def provide(session, storage, asset, kind):
     return manifest
 
 
-def run(key, storage, logical_id, kind):
+def run(key, storage, logical_id, kind, fingerprint):
+    try:
+        owner = reserve_native(fingerprint)
+    except Exception:
+        logger.exception("Native preview reservation failed for %s", logical_id)
+        with lock:
+            jobs[key] = (monotonic(), {"status": "failed", "message": "Native preview queue unavailable."})
+        return
+    if not owner:
+        with lock:
+            jobs.pop(key, None)
+        return
     with lock:
         jobs[key] = (monotonic(), {"status": "processing"})
+    asset = None
     try:
         with SessionLocal() as session:
             entry = session.get(AssetDiscovery, logical_id)
@@ -230,20 +244,41 @@ def run(key, storage, logical_id, kind):
     except Exception:
         logger.exception("Logical preview failed for %s", logical_id)
         result = {"status": "failed", "message": "The preview source could not be decoded."}
+    if result["status"] == "unsupported" and asset is not None:
+        try:
+            from app.services.unity_preview_staging import root_blocker
+            blocker = root_blocker(storage, asset)
+            if blocker:
+                result["unity_blocker"] = blocker
+        except (ValueError, StorageError):
+            pass
+    try:
+        save_native(fingerprint, result, owner)
+    except Exception:
+        logger.exception("Unable to persist native preview %s", logical_id)
     with lock:
         jobs[key] = (monotonic(), result)
 
 
 def request_preview(storage, logical_id, revision, kind):
+    fingerprint = native_key(VERSION, logical_id, (*revision, kind))
+    try:
+        prepared = read_native(fingerprint)
+        if prepared is not None:
+            return prepared
+    except Exception:
+        logger.exception("Unable to read native preview cache")
     key = (storage, logical_id, revision, kind)
     with lock:
         now = monotonic()
         existing = jobs.get(key)
-        if existing and (now - existing[0] < 30 or existing[1]["status"] in {"pending", "processing"}):
+        if existing:
+            if existing[1]["status"] in {"pending", "processing"} and now - existing[0] >= 18:
+                return {"status": "failed", "message": "Native preview preparation exceeded its response budget."}
             return existing[1]
         active = sum(result["status"] in {"pending", "processing"} for _, result in jobs.values())
         if active >= 32:
-            return {"status": "pending"}
+            return {"status": "failed", "message": "Native previews are temporarily busy."}
         for old, (created, result) in list(jobs.items()):
             if now - created >= 30 and result["status"] not in {"pending", "processing"}:
                 jobs.pop(old)
@@ -254,5 +289,5 @@ def request_preview(storage, logical_id, revision, kind):
                 jobs.pop(oldest)
         result = {"status": "pending"}
         jobs[key] = (now, result)
-        executor.submit(run, key, storage, logical_id, kind)
+        executor.submit(run, key, storage, logical_id, kind, fingerprint)
         return result

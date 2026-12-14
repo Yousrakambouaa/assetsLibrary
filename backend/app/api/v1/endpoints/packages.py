@@ -4,6 +4,7 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
@@ -11,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from app.config import settings
 from app.api.v1.uploads import ARCHIVE_REQUEST_BODY, IMPORT_ERROR_RESPONSES, archive_upload, import_error_response
 from app.database import get_db
+from app.models import Asset, Dependency
 from app.repositories import packages
 from app.repositories import assets
 from app.schemas.asset import AssetListResponse, AssetResponse
@@ -24,6 +26,27 @@ from app.storage import StorageProvider, get_storage_provider
 router = APIRouter()
 Database = Annotated[Session, Depends(get_db)]
 Storage = Annotated[StorageProvider, Depends(get_storage_provider)]
+
+
+@router.get("/import-capabilities")
+def import_capabilities():
+    return {
+        "max_upload_bytes": settings.IMPORT_MAX_UPLOAD_BYTES,
+        "local_projects_enabled": bool(settings.UNITY_IMPORT_ALLOWED_ROOTS),
+    }
+
+
+@router.get("/{package_id}/dependency-summary")
+def package_dependency_summary(package_id: UUID, session: Database):
+    if packages.get(session, package_id) is None:
+        raise HTTPException(404, "Package not found.")
+    counts = session.execute(
+        select(Dependency.resolution_status, func.count())
+        .join(Asset, Asset.id == Dependency.source_asset_id)
+        .where(Asset.package_id == package_id)
+        .group_by(Dependency.resolution_status)
+    )
+    return {"references": dict(counts.all())}
 
 
 @router.post(

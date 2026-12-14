@@ -1,4 +1,6 @@
 ﻿import { useState } from 'react';
+import { ConfirmAction } from '@/components/ui/ConfirmAction';
+import { notifyUser } from '@/components/ui/notifications';
 import { Button } from '@/components/ui';
 import type { AssetSearchItem } from '@/types/api';
 import type { useCollectionSelection } from './useCollectionPreferences';
@@ -12,6 +14,7 @@ export function CollectionSelection({
   items: Pick<AssetSearchItem, 'id' | 'name'>[];
   selection: ReturnType<typeof useCollectionSelection>;
 }) {
+  const [confirming, setConfirming] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const [page, setPage] = useState(0);
   const count = selection.selected.size;
@@ -45,17 +48,23 @@ export function CollectionSelection({
         >
           Review selection
         </Button>
-        <Button
-          variant="secondary"
-          disabled={!count}
-          onClick={() => {
-            selection.clear();
-            setReviewing(false);
-          }}
-        >
+        <Button variant="secondary" disabled={!count} onClick={() => setConfirming(true)}>
           Clear selection
         </Button>
       </div>
+      <ConfirmAction
+        open={confirming}
+        title="Clear selected assets?"
+        description="This clears your current selection."
+        action="Clear selection"
+        onCancel={() => setConfirming(false)}
+        onConfirm={() => {
+          selection.clear();
+          setReviewing(false);
+          setConfirming(false);
+          notifyUser({ tone: 'success', message: 'Selection cleared.' });
+        }}
+      />
       <section
         id="collection-selection-review"
         className="collection-review"

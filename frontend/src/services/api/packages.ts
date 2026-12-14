@@ -8,7 +8,7 @@ export const packagesApi = {
     apiRequest<Package>(`/packages/${encodeURIComponent(id)}`, { signal }),
   assets: (id: string, params: Pagination = {}, signal?: AbortSignal) =>
     apiRequest<Page<Asset>>(`/packages/${encodeURIComponent(id)}/assets`, { params, signal }),
-  import: (file: File, signal?: AbortSignal) => {
+  import: (file: File, signal?: AbortSignal, onUploaded?: () => void) => {
     const body = new FormData();
     body.append('file', file);
     return apiRequest<Package>('/packages/import', {
@@ -16,6 +16,8 @@ export const packagesApi = {
       body,
       signal,
       timeoutMs: IMPORT_TIMEOUT_MS,
+      importRequest: true,
+      onUploaded,
     });
   },
 };

@@ -1,0 +1,290 @@
+﻿[
+    {
+        "model":  "TopDownEngine/Demos/Colonel/Models/Colonel@T-Pose.fbx",
+        "id":  "886ba4a0-a329-44e8-8775-94df432bd70e",
+        "media":  false,
+        "remap":  [
+                      "FBI@T-Pose.fbx"
+                  ],
+        "incoming":  0,
+        "variants":  [
+
+                     ]
+    },
+    {
+        "model":  "TopDownEngine/Demos/Colonel/Models/FBI@T-Pose.fbx",
+        "id":  "1e1e5f42-35ef-4510-a9c6-20813d64c00e",
+        "media":  false,
+        "remap":  [
+
+                  ],
+        "incoming":  40,
+        "variants":  [
+
+                     ]
+    },
+    {
+        "model":  "TopDownEngine/Demos/Explodudes/Models/ExplodudeCrate.fbx",
+        "id":  "bf041ab5-1a2f-4b76-bbf4-addc0aa0cff0",
+        "media":  false,
+        "remap":  [
+
+                  ],
+        "incoming":  1,
+        "variants":  [
+                         {
+                             "prefab":  "TopDownEngine/Demos/Tanks/Tanks.unity",
+                             "renderer":  "8659710047934060500",
+                             "slots":  [
+                                           {
+                                               "mat":  "TankCrateMaterial.mat",
+                                               "id":  "2822c863-968e-4d5f-b760-23e6644f8ece",
+                                               "shader":  "{fileID: 4800000, guid: 83e4eb1c16a47f44e898b0393a5322e8, type: 3}",
+                                               "textures":  [
+                                                                [
+                                                                    "_Diffuse",
+                                                                    "ExplodudesCrate.png",
+                                                                    "63960dcb-291e-4421-ac5d-28fc99a5b94e"
+                                                                ],
+                                                                [
+                                                                    "_MainTex",
+                                                                    "e6979534211ba3143992febfcb5f772e",
+                                                                    ""
+                                                                ],
+                                                                [
+                                                                    "_ToonRamp",
+                                                                    "ExplodudesRamp.png",
+                                                                    "8fcfbbd1-d79f-4f14-a86e-25fa846dfa07"
+                                                                ]
+                                                            ]
+                                           }
+                                       ]
+                         }
+                     ]
+    },
+    {
+        "model":  "TopDownEngine/Demos/Loft3D/Models/Characters/Suit/LoftSuit@StandingIdle.fbx",
+        "id":  "e7422c0d-6946-4280-b849-221c5f4bf263",
+        "media":  false,
+        "remap":  [
+                      "LoftMazeMaterial.mat",
+                      "LoftPantsMaterial.mat",
+                      "LoftShirtMaterial.mat",
+                      "LoftShoesMaterial.mat"
+                  ],
+        "incoming":  1,
+        "variants":  [
+                         {
+                             "prefab":  "TopDownEngine/Demos/Loft3D/Prefabs/PlayableCharacters/LoftSuit.prefab",
+                             "renderer":  "137784146589670834",
+                             "slots":  [
+                                           {
+                                               "mat":  "LoftClothesWhite.mat",
+                                               "id":  "cad4943c-1510-44c0-9cc5-97683c98e124",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+                                               "textures":  [
+
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/Loft3D/Prefabs/PlayableCharacters/LoftSuit.prefab",
+                             "renderer":  "137911034503309790",
+                             "slots":  [
+                                           {
+                                               "mat":  "LoftClothesGray.mat",
+                                               "id":  "eab7295b-c6c3-4e96-9fa7-98c46eb9324c",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+                                               "textures":  [
+
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/Loft3D/Prefabs/PlayableCharacters/LoftSuit.prefab",
+                             "renderer":  "137935056784454582",
+                             "slots":  [
+                                           {
+                                               "mat":  "LoftClothesGray.mat",
+                                               "id":  "eab7295b-c6c3-4e96-9fa7-98c46eb9324c",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+                                               "textures":  [
+
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/Loft3D/Prefabs/PlayableCharacters/LoftSuit.prefab",
+                             "renderer":  "137940672594808848",
+                             "slots":  [
+                                           {
+                                               "mat":  "LoftClothesDark.mat",
+                                               "id":  "e2183c60-bd7a-47d0-9a45-e57a072d7942",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+                                               "textures":  [
+
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/Loft3D/Prefabs/PlayableCharacters/LoftSuit.prefab",
+                             "renderer":  "137948268127012862",
+                             "slots":  [
+                                           {
+                                               "mat":  "LoftSkinBlack.mat",
+                                               "id":  "7501a3d2-0be1-4e1c-bbca-8e7f50faacd5",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+                                               "textures":  [
+
+                                                            ]
+                                           }
+                                       ]
+                         }
+                     ]
+    },
+    {
+        "model":  "TopDownEngine/Demos/Loft3D/Models/Characters/Suit/LoftSuit@StandingIdle2.fbx",
+        "id":  "36258d88-1659-4a80-9503-024d39470306",
+        "media":  false,
+        "remap":  [
+
+                  ],
+        "incoming":  2,
+        "variants":  [
+
+                     ]
+    },
+    {
+        "model":  "TopDownEngine/Demos/Minimal3D/Models/MinimalDude.fbx",
+        "id":  "f71f90ad-9070-49a5-8564-7ae296457b30",
+        "media":  false,
+        "remap":  [
+
+                  ],
+        "incoming":  4,
+        "variants":  [
+                         {
+                             "prefab":  "TopDownEngine/Demos/Minimal3D/Prefabs/PlayableCharacters/MinimalCharacter.prefab",
+                             "renderer":  "23574501634781586",
+                             "slots":  [
+                                           {
+                                               "mat":  "MinimalDude.mat",
+                                               "id":  "913b3302-3574-4a6d-ac57-9fb1a92c2a41",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}\r",
+                                               "textures":  [
+
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/Minimal3D/MinimalGrid3D.unity",
+                             "renderer":  "23574501866587134",
+                             "slots":  [
+                                           {
+                                               "mat":  "LoftScreenMaterial.mat",
+                                               "id":  "0a23b245-01f6-46f4-927f-9fd163267ac1",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}\r",
+                                               "textures":  [
+                                                                [
+                                                                    "_BumpMap",
+                                                                    "LoftPlasticNormal.png",
+                                                                    "884bec4e-7ada-401a-8171-371e89519c48"
+                                                                ]
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/Minimal3D/Prefabs/PlayableCharacters/MinimalCharacterInfiniteHealth.prefab",
+                             "renderer":  "23574501634781586",
+                             "slots":  [
+                                           {
+                                               "mat":  "MinimalDude.mat",
+                                               "id":  "913b3302-3574-4a6d-ac57-9fb1a92c2a41",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}\r",
+                                               "textures":  [
+
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/StartScreen/StartScreen.unity",
+                             "renderer":  "94364425",
+                             "slots":  [
+                                           {
+                                               "mat":  "StartScreenGreenEmissive.mat",
+                                               "id":  "e37b14bb-fa91-4207-808e-ca7cc8f623f2",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}\r",
+                                               "textures":  [
+                                                                [
+                                                                    "_BumpMap",
+                                                                    "LoftPlasticNormal.png",
+                                                                    "884bec4e-7ada-401a-8171-371e89519c48"
+                                                                ]
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/StartScreen/StartScreen.unity",
+                             "renderer":  "165279018",
+                             "slots":  [
+                                           {
+                                               "mat":  "StartScreenPurpleEmissive.mat",
+                                               "id":  "8039eae1-6d4d-473a-b05e-5cafec9d9760",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}\r",
+                                               "textures":  [
+                                                                [
+                                                                    "_BumpMap",
+                                                                    "LoftPlasticNormal.png",
+                                                                    "884bec4e-7ada-401a-8171-371e89519c48"
+                                                                ]
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/StartScreen/StartScreen.unity",
+                             "renderer":  "1960669333",
+                             "slots":  [
+                                           {
+                                               "mat":  "StartScreenBlueEmissive.mat",
+                                               "id":  "8f15a37d-5321-482b-a099-1c344196da64",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}\r",
+                                               "textures":  [
+                                                                [
+                                                                    "_BumpMap",
+                                                                    "LoftPlasticNormal.png",
+                                                                    "884bec4e-7ada-401a-8171-371e89519c48"
+                                                                ]
+                                                            ]
+                                           }
+                                       ]
+                         },
+                         {
+                             "prefab":  "TopDownEngine/Demos/StartScreen/StartScreen.unity",
+                             "renderer":  "23574501866587134",
+                             "slots":  [
+                                           {
+                                               "mat":  "StartScreenYellowEmissive.mat",
+                                               "id":  "b3600b59-941f-483e-987e-e189f1fcb85d",
+                                               "shader":  "{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}\r",
+                                               "textures":  [
+                                                                [
+                                                                    "_BumpMap",
+                                                                    "LoftPlasticNormal.png",
+                                                                    "884bec4e-7ada-401a-8171-371e89519c48"
+                                                                ]
+                                                            ]
+                                           }
+                                       ]
+                         }
+                     ]
+    }
+]

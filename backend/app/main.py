@@ -24,7 +24,12 @@ API_PREFIX = "/api/v1"
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    from app.services.package_previews import start_preparation
+    from app.services.unity_worker.__main__ import start_managed
+
     logger.info("Starting ARCA Library API.")
+    stop, thread = start_preparation()
+    managed = start_managed()
     try:
         yield
     finally:

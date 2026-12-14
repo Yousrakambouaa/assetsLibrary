@@ -1,0 +1,119 @@
+@layer components {
+  .arca-notices {
+    position: fixed;
+    z-index: 30;
+    inset: auto 1rem 1rem auto;
+    width: min(26rem, calc(100% - 2rem));
+    display: grid;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .arca-notice {
+    margin: 0;
+    padding: 0.7rem;
+    border: 1px solid var(--ink);
+    border-left: 0.45rem solid var(--color-sunshine);
+    border-radius: 0.45rem;
+    background: var(--color-gallery-white);
+    color: var(--ink);
+    box-shadow: 2px 3px var(--ink);
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  .arca-notice[data-tone='success'] {
+    border-left-color: var(--color-lime-pop);
+  }
+  .arca-notice[data-tone='error'] {
+    border-left-color: var(--color-cherry-red);
+  }
+
+  .arca-notice span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .arca-notice button {
+    margin-inline-start: auto;
+    min-width: 2rem;
+    min-height: 2rem;
+    border: 1px solid var(--ink);
+    border-radius: 0.35rem;
+  }
+
+  .arca-loading:has(.arca-loading-skeleton) {
+    flex-wrap: wrap;
+  }
+
+  .arca-loading-skeleton {
+    flex-basis: 100%;
+    display: grid;
+    gap: 0.35rem;
+    width: min(18rem, 100%);
+  }
+
+  .arca-loading-skeleton i {
+    width: min(16rem, 100%);
+    height: 0.55rem;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--color-lavender) 30%, transparent);
+  }
+
+  .arca-loading-skeleton i:nth-child(2) {
+    width: min(13rem, 85%);
+  }
+  .arca-loading-skeleton i:nth-child(3) {
+    width: min(9rem, 70%);
+  }
+
+  :is(.arca-button, .arca-icon-button, .workshop button):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .workshop button:active:not(:disabled) {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arca-route-enter {
+      animation: arca-enter 140ms ease-out both;
+    }
+    .arca-overlay[open] {
+      animation: arca-enter 150ms ease-out;
+    }
+    .arca-overlay[open]::backdrop {
+      animation: arca-backdrop-enter 150ms ease-out;
+    }
+    .arca-notice {
+      animation: arca-enter 140ms ease-out;
+    }
+    :is(.arca-button, .arca-icon-button, .workshop button) {
+      transition:
+        background-color 120ms ease,
+        box-shadow 120ms ease;
+    }
+  }
+}
+
+@keyframes arca-enter {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes arca-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

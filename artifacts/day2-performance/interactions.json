@@ -1,0 +1,123 @@
+{
+  "search": [
+    {
+      "width": 1440,
+      "selection": [
+        88.5,
+        1336.5,
+        1425
+      ],
+      "dialog": {
+        "left": 424.5,
+        "right": 1000.5,
+        "width": 1440,
+        "client": 572,
+        "scroll": 572
+      }
+    },
+    {
+      "width": 1280,
+      "selection": [
+        16,
+        1249,
+        1265
+      ],
+      "dialog": {
+        "left": 344.5,
+        "right": 920.5,
+        "width": 1280,
+        "client": 572,
+        "scroll": 572
+      }
+    },
+    {
+      "width": 768,
+      "selection": [
+        16,
+        737,
+        753
+      ],
+      "dialog": {
+        "left": 88.5,
+        "right": 664.5,
+        "width": 768,
+        "client": 572,
+        "scroll": 572
+      }
+    },
+    {
+      "width": 390,
+      "selection": [
+        11.203125,
+        363.796875,
+        375
+      ],
+      "dialog": {
+        "left": 19,
+        "right": 356,
+        "width": 390,
+        "client": 333,
+        "scroll": 333
+      }
+    }
+  ],
+  "viewer": [
+    {
+      "drawn": true,
+      "open": 48832708,
+      "closed": 28041392,
+      "remainingCanvas": 0
+    },
+    {
+      "drawn": true,
+      "open": 30627716,
+      "closed": 28218852,
+      "remainingCanvas": 0
+    },
+    {
+      "drawn": true,
+      "open": 30778416,
+      "closed": 28374152,
+      "remainingCanvas": 0
+    }
+  ],
+  "motion": {},
+  "cancelled": [
+    "http://localhost:8000/api/v1/packages?limit=100",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=Apple.prefab&sort=relevance&order=desc",
+    "http://localhost:8000/api/v1/packages?limit=100",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=Apple.prefab&sort=relevance&order=desc",
+    "http://localhost:8000/api/v1/packages?limit=100",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=Apple.prefab&sort=relevance&order=desc",
+    "http://localhost:8000/api/v1/packages?limit=100",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=Apple.prefab&sort=relevance&order=desc",
+    "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30",
+    "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0",
+    "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/preview",
+    "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/dependencies?offset=0&limit=12",
+    "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/content",
+    "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/content",
+    "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/content",
+    "http://localhost:8000/api/v1/packages?limit=100",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&kind=vfx&sort=name&order=asc",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&sort=name&order=asc",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&sort=name&order=asc",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&sort=name&order=asc",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&sort=name&order=asc",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&sort=name&order=asc",
+    "http://localhost:8000/api/v1/packages?limit=100",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=Day2CancelProbe&sort=relevance&order=desc",
+    "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=Day2CancelProbe&sort=relevance&order=desc",
+    "http://localhost:8000/api/v1/packages?offset=0&limit=100",
+    "http://localhost:8000/api/v1/projects?offset=0&limit=100",
+    "http://localhost:8000/api/v1/assets/facets?facet_limit=1"
+  ],
+  "background": {},
+  "viewerColdModule": 0,
+  "navigationHeap": [
+    42793680,
+    43029528,
+    43125812
+  ],
+  "cancellationStarted": true
+}

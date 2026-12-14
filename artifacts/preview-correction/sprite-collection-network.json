@@ -1,0 +1,90 @@
+[
+  {
+    "id": "20232.2009",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/41a2d842-d810-5a04-8039-cb5656a4a125/preview",
+    "ms": 92.273,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "55eca586-8db5-43a0-af96-b57909c62531"
+    }
+  },
+  {
+    "id": "20232.2011",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/62484eb3-a652-53ef-b8e3-c3ca8ba5b731/preview",
+    "ms": 249.357,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "a5696593-a8b4-4c16-95ff-7a719c4dfedb"
+    }
+  },
+  {
+    "id": "20232.2012",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/b84bf353-f052-5ea1-b7e7-f45d04ffcdc0/preview",
+    "ms": 249.009,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "cbe71a2d-b0e3-4041-944d-ac1c910d0a80"
+    }
+  },
+  {
+    "id": "20232.2010",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/240c52bc-62d9-56d5-8dcf-101b517f0e7c/preview",
+    "ms": 260.759,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "32ef5d01-9031-4b42-98a9-71c8aeace8f8"
+    }
+  },
+  {
+    "id": "20232.2014",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/05a3f8b5-7dc6-565a-a87f-0f87d246d9a7/preview",
+    "ms": 606.981,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "6a40d022-dd50-40bd-87e6-9457ff822e23"
+    }
+  },
+  {
+    "id": "20232.2016",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/c33fc83c-7751-5da8-8170-dd32b51299f4/preview",
+    "ms": 607.913,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "4d99d8da-794c-447b-9b5d-0c067b313b1e"
+    }
+  },
+  {
+    "id": "20232.2013",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/b8d24f58-6e05-500e-a457-078f78198c59/preview",
+    "ms": 674.373,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "5a09f7fa-140b-4647-b554-3a2ffd4f67e8"
+    }
+  },
+  {
+    "id": "20232.2015",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/372c1408-992d-503d-b2c7-95d6729c6754/preview",
+    "ms": 672.926,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "asset_id": "c6918688-5ba0-4dc1-90f9-72b215e8c164"
+    }
+  }
+]

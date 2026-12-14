@@ -156,3 +156,18 @@
     cursor: pointer;
   }
 }
+@layer components {
+  .preview-model--studio {
+    border: 0;
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 45% 35%, #fbfcfd, #d7e0eb);
+  }
+
+  .preview-model--studio[data-backdrop='lilac'] {
+    background: radial-gradient(ellipse at 45% 35%, #fcf6ff, #d9c6f1);
+  }
+
+  .preview-model--studio[data-backdrop='turquoise'] {
+    background: radial-gradient(ellipse at 45% 35%, #f3fffc, #b8e8df);
+  }
+}

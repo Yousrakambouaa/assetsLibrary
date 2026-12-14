@@ -68,7 +68,7 @@ def classify(asset, structure: Structure, prefix: bytes, incoming: int, target_n
             equipment_context = context & {"weapons", "equipment", "armors"}
             vfx_context = context & {"vfx", "particles", "effects"}
             nested = bool(structure.prefab_guids)
-            effects = {"ParticleSystem", "VisualEffect"}
+            effects = {"ParticleSystem", "VisualEffect", "TrailRenderer"}
             if rooted and character_context and (rendered or (nested and "CharacterController" in root_components)) and (
                 effective & {"Animator", "SkinnedMeshRenderer", "CharacterController"} or structure.component_scripts
             ):
@@ -78,10 +78,10 @@ def classify(asset, structure: Structure, prefix: bytes, incoming: int, target_n
             ):
                 roles = (PRIMARY, "equipment", "medium", "Rooted equipment prefab with behaviour and rendered, nested or physical components")
             elif rooted and owned & effects and not (rendered and root_components & PHYSICS) and (
-                root_components & effects or (vfx_context and not nested and not root_components & PHYSICS
+                root_components & effects or ((vfx_context or not rendered) and not nested and not owned & PHYSICS
                                              and not owned & {"Canvas", "CanvasRenderer"})
             ):
-                roles = (PRIMARY, "vfx", "high", "Owned particle-system or visual-effect component in an effect assembly")
+                roles = (PRIMARY, "vfx", "high", "Owned particle, trail or visual-effect component in an effect assembly")
             elif inherited and inherited[0] in {PRIMARY, INDEPENDENT}:
                 roles = (PRIMARY, inherited[1], "medium", "Prefab instance links to a structurally classified source prefab")
             elif rooted and ("Canvas" in root_components or (

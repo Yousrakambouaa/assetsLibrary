@@ -55,3 +55,10 @@ def run_package_import(
             exc.package_id = package_id
             raise
         raise ImportInfrastructureError("Import failed due to an internal storage or database error.", package_id) from None
+
+    try:
+        from app.services.package_previews import schedule_after_index
+        schedule_after_index(package_id)
+    except Exception:
+        logger.exception("Unable to start preview preparation for %s", package_id)
+    return result

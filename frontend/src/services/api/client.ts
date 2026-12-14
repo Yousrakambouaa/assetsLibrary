@@ -29,6 +29,8 @@ export interface RequestOptions {
   method?: 'GET' | 'POST';
   body?: FormData | object;
   timeoutMs?: number;
+  onUploaded?: () => void;
+  importRequest?: boolean;
 }
 
 /** Retains false, zero and empty extensions. URLSearchParams encodes literal search phrases. */
@@ -38,6 +40,31 @@ export function queryString(parameters: object = {}) {
     if (value !== undefined && value !== null) query.set(key, String(value));
   }
   return query.toString();
+}
+
+function submitUpload(url: string, body: FormData, signal: AbortSignal, uploaded: () => void) {
+  return new Promise<{ ok: boolean; status: number; text: () => string }>((resolve, reject) => {
+    if (signal.aborted) {
+      reject(signal.reason);
+      return;
+    }
+    const request = new XMLHttpRequest();
+    const abort = () => request.abort();
+    request.open('POST', url);
+    request.setRequestHeader('Accept', 'application/json');
+    request.upload.addEventListener('load', uploaded, { once: true });
+    request.onload = () =>
+      resolve({
+        ok: request.status >= 200 && request.status < 300,
+        status: request.status,
+        text: () => request.responseText,
+      });
+    request.onerror = () => reject(new Error('Upload connection interrupted.'));
+    request.onabort = () => reject(signal.reason);
+    request.onloadend = () => signal.removeEventListener('abort', abort);
+    signal.addEventListener('abort', abort, { once: true });
+    request.send(body);
+  });
 }
 
 export function createApiClient(baseUrl: string) {
@@ -57,20 +84,24 @@ export function createApiClient(baseUrl: string) {
     const query = queryString(options.params);
     try {
       const multipart = options.body instanceof FormData;
-      const response = await fetch(`${root}${path}${query ? `?${query}` : ''}`, {
-        method: options.method ?? 'GET',
-        signal: controller.signal,
-        credentials: 'omit',
-        headers: {
-          Accept: 'application/json',
-          ...(!multipart && options.body ? { 'Content-Type': 'application/json' } : {}),
-        },
-        body: options.body
-          ? multipart
-            ? (options.body as FormData)
-            : JSON.stringify(options.body)
-          : undefined,
-      });
+      const url = `${root}${path}${query ? `?${query}` : ''}`;
+      const response =
+        options.onUploaded && options.body instanceof FormData
+          ? await submitUpload(url, options.body, controller.signal, options.onUploaded)
+          : await fetch(url, {
+              method: options.method ?? 'GET',
+              signal: controller.signal,
+              credentials: 'omit',
+              headers: {
+                Accept: 'application/json',
+                ...(!multipart && options.body ? { 'Content-Type': 'application/json' } : {}),
+              },
+              body: options.body
+                ? multipart
+                  ? (options.body as FormData)
+                  : JSON.stringify(options.body)
+                : undefined,
+            });
       const text = await response.text();
       let data: unknown;
       try {
@@ -94,11 +125,13 @@ export function createApiClient(baseUrl: string) {
           : [];
         const detail = typeof payload.detail === 'string' ? payload.detail : undefined;
         const message =
-          response.status === 422
-            ? 'Some request values are invalid. Check the filters and try again.'
-            : response.status >= 500
-              ? 'The library service is unavailable. Please try again shortly.'
-              : detail || `The request could not be completed (HTTP ${response.status}).`;
+          options.importRequest && detail
+            ? detail
+            : response.status === 422
+              ? 'Some request values are invalid. Check the filters and try again.'
+              : response.status >= 500
+                ? 'The library service is unavailable. Please try again shortly.'
+                : detail || `The request could not be completed (HTTP ${response.status}).`;
         throw new ApiError(
           message,
           response.status === 422 ? 'validation' : 'http',

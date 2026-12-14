@@ -12,8 +12,9 @@ export const projectsApi = {
       body,
       signal,
       timeoutMs: IMPORT_TIMEOUT_MS,
+      importRequest: true,
     }),
-  importArchive: (file: File, signal?: AbortSignal) => {
+  importArchive: (file: File, signal?: AbortSignal, onUploaded?: () => void) => {
     const body = new FormData();
     body.append('file', file);
     return apiRequest<Project>('/projects/import/archive', {
@@ -21,6 +22,8 @@ export const projectsApi = {
       body,
       signal,
       timeoutMs: IMPORT_TIMEOUT_MS,
+      importRequest: true,
+      onUploaded,
     });
   },
 };

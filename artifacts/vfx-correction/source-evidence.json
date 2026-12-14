@@ -1,0 +1,985 @@
+{
+  "KoalaCollectionExplosionRed.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionRedMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 1.7519714, g: 0.054241646, b: 0, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCollectionExplosionMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 2.433572, g: 1.4779809, b: 0.5988371, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "KoalaCollectionExplosionBlue.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCollectionExplosionMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 2.433572, g: 1.4779809, b: 0.5988371, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionBlueMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 0.38031903, g: 0.83051324, b: 1.5455518, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "KoalaCollectionExplosionGreen.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCollectionExplosionMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 2.433572, g: 1.4779809, b: 0.5988371, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionGreenMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 0.570441, g: 1.5455518, b: 0.38031903, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "KoalaCollectionExplosionYellow.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionYellowMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 1.5455517, g: 0.93203336, b: 0.37502354, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCollectionExplosionMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 2.433572, g: 1.4779809, b: 0.5988371, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "Minimal3DExplosion.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftExplosionRemnantsMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords:",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 0.32352942, g: 0.32352942, b: 0.32352942, a: 1}",
+        "- _EmissionColor: {r: 1.5455517, g: 0.93203336, b: 0.37502354, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftExplosionMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 0.8726415, b: 0.5990566, a: 1}",
+        "- _EmissionColor: {r: 2.9960785, g: 1.8196079, b: 0.7372549, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "Minimal3DCoinExplosion.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCoinMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 0.68275857, b: 0, a: 1}",
+        "- _EmissionColor: {r: 0.75, g: 0.41896552, b: 0, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "Minimal3DCollectionExplosion.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftTeleporterYellow.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 0.990566, g: 0.96427184, b: 0.7989943, a: 1}",
+        "- _EmissionColor: {r: 2.9960785, g: 2.2588236, b: 0.047058824, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCollectionExplosionMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 2.433572, g: 1.4779809, b: 0.5988371, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 0.3207547, g: 0.21938412, b: 0.21938412, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "LoftDeathVFX.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Loft3D/Models/Weapons/Materials/LoftMuzzleFlare.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 0.86065483, b: 0.5613208, a: 1}",
+        "- _EmissionColor: {r: 3.6886053, g: 2.2402, b: 0.9076673, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftBlood.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 0.63529414, g: 0.07450981, b: 0.043137256, a: 1}",
+        "- _EmissionColor: {r: 2.1185474, g: 0.24402116, b: 0, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  },
+  "KoalaLootExplosion.prefab": {
+    "materials": {
+      "Assets/TopDownEngine/Demos/Koala2D/Materials/KoalaCollectionExplosionYellowMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 1.5455517, g: 0.93203336, b: 0.37502354, a: 1}"
+      ],
+      "Assets/TopDownEngine/Demos/Loft3D/Materials/LoftCollectionExplosionMaterial.mat": [
+        "m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}",
+        "m_ShaderKeywords: _EMISSION",
+        "- _EmissionMap:",
+        "- _MainTex:",
+        "- _DstBlend: 0",
+        "- _Mode: 0",
+        "- _SrcBlend: 1",
+        "- _ZWrite: 1",
+        "- _Color: {r: 1, g: 1, b: 1, a: 1}",
+        "- _EmissionColor: {r: 2.433572, g: 1.4779809, b: 0.5988371, a: 1}"
+      ]
+    },
+    "particle_blocks": [
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      },
+      {
+        "initial_colors": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}"
+        ],
+        "color_over_life_enabled": [
+          "0"
+        ],
+        "color_over_life": [
+          "minColor: {r: 1, g: 1, b: 1, a: 1}",
+          "maxColor: {r: 1, g: 1, b: 1, a: 1}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}",
+          "key0: {r: 1, g: 1, b: 1, a: 1}",
+          "key1: {r: 1, g: 1, b: 1, a: 1}",
+          "key2: {r: 0, g: 0, b: 0, a: 0}",
+          "key3: {r: 0, g: 0, b: 0, a: 0}",
+          "key4: {r: 0, g: 0, b: 0, a: 0}",
+          "key5: {r: 0, g: 0, b: 0, a: 0}",
+          "key6: {r: 0, g: 0, b: 0, a: 0}",
+          "key7: {r: 0, g: 0, b: 0, a: 0}"
+        ]
+      }
+    ]
+  }
+}

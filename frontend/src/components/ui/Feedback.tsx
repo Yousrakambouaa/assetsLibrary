@@ -2,11 +2,24 @@ import { FolderOpen, RotateCcw, TriangleAlert } from 'lucide-react';
 import { useId } from 'react';
 import { Button } from '@/components/ui/Button';
 
-export function LoadingIndicator({ label = 'Gathering good things…' }: { label?: string }) {
+export function LoadingIndicator({
+  label = 'Gathering good things…',
+  skeleton = false,
+}: {
+  label?: string;
+  skeleton?: boolean;
+}) {
   return (
     <div className="arca-loading" role="status">
       <span className="arca-spinner" aria-hidden="true" />
       <span>{label}</span>
+      {skeleton && (
+        <span className="arca-loading-skeleton" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
     </div>
   );
 }

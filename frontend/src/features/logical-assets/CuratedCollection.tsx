@@ -1,4 +1,4 @@
-﻿import { useCallback } from 'react';
+﻿import { useCallback, useState } from 'react';
 import { Grid2X2, List } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useSearchParams } from 'react-router';
@@ -11,10 +11,10 @@ import {
   useCollectionSelection,
   useCollectionView,
 } from '@/features/asset-library/useCollectionPreferences';
-import { LogicalPreview } from './LogicalPreview';
+import { AssetCard } from './AssetCard';
 import { paginationFromUrl, readParameters } from '@/features/search/search-parameters';
 import { usePackages, useCategories } from '@/hooks/useLibraryQueries';
-import { kindLabel, kinds, logicalApi, logicalHref } from './logical-api';
+import { fetchLogicalPreview, isVisualPreview, kindLabel, kinds, logicalApi } from './logical-api';
 import './curated.css';
 
 export function CollectionMode({ technical }: { technical: boolean }) {
@@ -40,9 +40,11 @@ export function CuratedCollection() {
   const [view, setView] = useCollectionView();
   const selection = useCollectionSelection();
   const packages = usePackages({ limit: 100 });
-  const categories = useCategories();
   const location = useLocation();
   const pagination = readParameters(() => paginationFromUrl(params, 24), { offset: 0, limit: 24 });
+  const studio = params.get('studio') ?? '';
+  const visualOnly = params.get('visual') === '1';
+  const [rotating, setRotating] = useState<string | null>(null);
   const q = params.get('q') ?? '';
   const kind = params.get('kind') ?? '';
   const requestedRole = params.get('role') ?? '';
@@ -50,6 +52,7 @@ export function CuratedCollection() {
   const packageId = params.get('package_id') ?? '';
   const categoryId = params.get('category_id') ?? '';
   const categorySlug = params.get('category_slug') ?? '';
+  const categories = useCategories(Boolean(categoryId || categorySlug));
   const projectId = params.get('project_id') ?? '';
   const sort = params.get('sort') ?? (q ? 'relevance' : 'name');
   const order = params.get('order') ?? (sort === 'relevance' ? 'desc' : 'asc');
@@ -68,7 +71,26 @@ export function CuratedCollection() {
   const query = useQuery({
     queryKey: ['logical-assets', criteria],
     queryFn: ({ signal }) => logicalApi.list(criteria, signal),
-    enabled: !pagination.error,
+    enabled: !studio && !pagination.error,
+  });
+  const studioQuery = useQuery({
+    queryKey: ['asset-studio', studio, visualOnly],
+    enabled: Boolean(studio),
+    queryFn: async ({ signal }) => {
+      const ids = [...new Set(studio.split(','))]
+        .filter((id) => /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id))
+        .slice(0, 12);
+      const items = await Promise.all(ids.map((id) => logicalApi.detail(id, signal)));
+      if (!visualOnly) return items;
+      const visuals = await Promise.all(
+        items.map((item) =>
+          fetchLogicalPreview(item.id, signal)
+            .then(isVisualPreview)
+            .catch(() => false),
+        ),
+      );
+      return items.filter((_, index) => visuals[index]);
+    },
   });
   const change = useCallback(
     (key: string, value: string) => {
@@ -90,6 +112,53 @@ export function CuratedCollection() {
   );
   const returning = location.pathname + location.search;
   const active = q || kind || packageId || role || categorySlug || categoryId || projectId;
+  const assetCard = (item: NonNullable<typeof query.data>['items'][number]) => (
+    <AssetCard
+      key={item.id}
+      item={item}
+      selected={selection.selected.has(item.id)}
+      toggle={() => selection.change([item])}
+      returning={returning}
+      studio={Boolean(studio)}
+      rotating={rotating === item.id}
+      onRotate={setRotating}
+    />
+  );
+  if (studio) {
+    return (
+      <section
+        className="full-collection curated-collection studio-collection"
+        aria-labelledby="collection-title"
+      >
+        <div className="studio-collection__heading">
+          <h1 id="collection-title">Full Collection</h1>
+          <Link to="/assets">Browse all assets</Link>
+        </div>
+        <div className="studio-collection__tools">
+          <label>
+            <input
+              type="checkbox"
+              checked={visualOnly}
+              onChange={(event) => change('visual', event.target.checked ? '1' : '')}
+            />
+            Visual previews only
+          </label>
+          <CollectionSelection items={studioQuery.data ?? []} selection={selection} />
+        </div>
+        <QueryView query={studioQuery} label="Loading studio assets?">
+          {(items) =>
+            items.length ? (
+              <ul className="curated-results" aria-label="Studio assets">
+                {items.map(assetCard)}
+              </ul>
+            ) : (
+              <EmptyState title="No matching studio assets." />
+            )
+          }
+        </QueryView>
+      </section>
+    );
+  }
   return (
     <section className="full-collection curated-collection" aria-labelledby="collection-title">
       <div className="collection-heading">
@@ -247,41 +316,7 @@ export function CuratedCollection() {
                   />
                 ) : (
                   <ul className="curated-results" data-view={view} aria-label="Reusable assets">
-                    {page.items.map((item) => (
-                      <li
-                        key={item.id}
-                        className="curated-card"
-                        data-selected={selection.selected.has(item.id)}
-                      >
-                        <LogicalPreview item={item} />
-                        <div className="curated-card__body">
-                          <div className="curated-card__title">
-                            <h2>
-                              <Link
-                                to={logicalHref(item.id)}
-                                state={{ collectionReturn: returning }}
-                              >
-                                {item.name}
-                              </Link>
-                            </h2>
-                            <label>
-                              <input
-                                aria-label={'Select ' + item.name}
-                                type="checkbox"
-                                checked={selection.selected.has(item.id)}
-                                onChange={() => selection.change([item])}
-                              />
-                            </label>
-                          </div>
-                          <span className="arca-category-label" data-tone="lavender">
-                            {kindLabel(item.kind)}
-                          </span>
-                          <div className="curated-card__facts">
-                            <span>{item.source.package_name}</span>
-                          </div>
-                        </div>
-                      </li>
-                    ))}
+                    {page.items.map(assetCard)}
                   </ul>
                 )}
               </>

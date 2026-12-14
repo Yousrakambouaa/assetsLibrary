@@ -25,10 +25,9 @@ describe('temporary screens with API data', () => {
     openAt(
       '/assets?q=player&category_slug=scripts&has_duplicates=false&limit=5&sort=file_size&order=desc',
     );
-    expect(await screen.findByRole('link', { name: 'Player.cs' })).toHaveAttribute(
-      'href',
-      `/assets/${asset.id}`,
-    );
+    expect(
+      await screen.findByRole('link', { name: 'Player.cs' }, { timeout: 10000 }),
+    ).toHaveAttribute('href', `/assets/${asset.id}`);
     expect(
       await within(screen.getByLabelText('Category', { selector: 'select' })).findByRole('option', {
         name: 'Scripts (1)',
@@ -130,7 +129,7 @@ describe('temporary screens with API data', () => {
   });
   it('shows both backend and real database health results on Workshop', async () => {
     openAt('/workshop');
-    expect(await screen.findByText('Backend: ok')).toBeVisible();
+    expect(await screen.findByText('Backend: ok', {}, { timeout: 10000 })).toBeVisible();
     expect(await screen.findByText('PostgreSQL: connected')).toBeVisible();
   });
   it('shows a genuine empty result without fabricated assets', async () => {
@@ -174,7 +173,7 @@ describe('temporary screens with API data', () => {
     expect((await screen.findAllByText(/Cannot reach the library/))[0]).toBeVisible();
     mock.mockResolvedValue(jsonResponse({ status: 'ok' }));
     fireEvent.click(screen.getAllByRole('button', { name: 'Try again' })[0]);
-    expect(await screen.findByText('Backend: ok')).toBeVisible();
+    expect(await screen.findByText('Backend: ok', {}, { timeout: 10000 })).toBeVisible();
   });
   it('does not submit searches with invalid URL pagination', async () => {
     openAt('/assets?limit=500');

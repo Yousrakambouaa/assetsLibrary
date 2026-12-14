@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
+import { notifyUser } from '@/components/ui/notifications';
 import type { Asset } from '@/types/api';
 
 const selectionKey = 'arca.collection.selection';
@@ -32,7 +33,15 @@ export function useCollectionSelection() {
     }
   }, [selected]);
 
-  const change = (assets: Pick<Asset, 'id' | 'name'>[], nextValue?: boolean) =>
+  const change = (assets: Pick<Asset, 'id' | 'name'>[], nextValue?: boolean) => {
+    const item = assets.length === 1 ? assets[0] : undefined;
+    if (item) {
+      const added = nextValue ?? !selected.has(item.id);
+      notifyUser({
+        tone: 'success',
+        message: added ? `Selected ${item.name}.` : `Deselected ${item.name}.`,
+      });
+    }
     setSelected((current) => {
       const next = new Map(current);
       for (const asset of assets) {
@@ -41,6 +50,7 @@ export function useCollectionSelection() {
       }
       return next;
     });
+  };
 
   const remove = (id: string) =>
     setSelected((current) => {

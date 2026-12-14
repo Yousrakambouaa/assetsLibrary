@@ -1,0 +1,1136 @@
+[
+  {
+    "width": 1440,
+    "name": "wall",
+    "ready": true,
+    "elapsed": 2495,
+    "vw": 1425,
+    "body": 1425,
+    "outside": [],
+    "dom": 790,
+    "heading": "ARCA!",
+    "canvases": 0,
+    "heap": 52306109,
+    "heapUsed": 27893268,
+    "api": [],
+    "resourceCount": 89
+  },
+  {
+    "width": 1440,
+    "name": "collection",
+    "ready": true,
+    "elapsed": 2533,
+    "vw": 1425,
+    "body": 1425,
+    "outside": [],
+    "dom": 559,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 59126546,
+    "heapUsed": 34649652,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 356.346
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 407.702
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=name&order=asc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 719.324
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/04afad79-a0a4-528c-8a4e-a918f64f2ecf/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 200.22
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/d20f48d5-023d-5ee3-ab56-1432d2784edb/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 381.551
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/6507252c-ef47-5842-a917-6233b469db30/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 426.451
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/32f7ccea-8797-5cfe-b08d-f1eefdd3d786/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 492.456
+      }
+    ],
+    "resourceCount": 77
+  },
+  {
+    "width": 1440,
+    "name": "search",
+    "ready": true,
+    "elapsed": 1948,
+    "vw": 1425,
+    "body": 1425,
+    "outside": [],
+    "dom": 810,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 63521620,
+    "heapUsed": 39039052,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 237.949
+      },
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 253.929
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=LoftDeathVFX&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=relevance&order=desc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 401.318
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/a1848b21-077a-5e6e-aba4-1a5dad2c03ba/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 55.117
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/56.webp",
+        "status": 200,
+        "type": "Image",
+        "ms": 18.704
+      }
+    ],
+    "resourceCount": 75
+  },
+  {
+    "width": 1440,
+    "name": "inspection",
+    "ready": true,
+    "elapsed": 963,
+    "vw": 1425,
+    "body": 1425,
+    "outside": [],
+    "dom": 312,
+    "heading": "Inspection Room",
+    "canvases": 0,
+    "heap": 66418340,
+    "heapUsed": 41989960,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 62.082
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 73.05
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 134.877
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-preview-artifacts/101de6c12085d9e31b0f211263c6bb92d3fc9530fff6f1d7c3771d5f1651e6c2/0.png",
+        "status": 200,
+        "type": "Image",
+        "ms": 4.269
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 229.95
+      }
+    ],
+    "resourceCount": 69
+  },
+  {
+    "width": 1440,
+    "name": "vault",
+    "ready": true,
+    "elapsed": 951,
+    "vw": 1425,
+    "body": 1425,
+    "outside": [],
+    "dom": 336,
+    "heading": "Game Vault",
+    "canvases": 0,
+    "heap": 77342336,
+    "heapUsed": 52739836,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 248.478
+      },
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 325.969
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?facet_limit=1",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 394.435
+      }
+    ],
+    "resourceCount": 60
+  },
+  {
+    "width": 1440,
+    "name": "package",
+    "ready": true,
+    "elapsed": 824,
+    "vw": 1425,
+    "body": 1425,
+    "outside": [],
+    "dom": 266,
+    "heading": "Package contents",
+    "canvases": 0,
+    "heap": 77425951,
+    "heapUsed": 52773040,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 186.926
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&facet_limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 156.217
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0/preview-preparation",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 157.747
+      }
+    ],
+    "resourceCount": 62
+  },
+  {
+    "width": 1440,
+    "name": "workshop",
+    "ready": true,
+    "elapsed": 980,
+    "vw": 1425,
+    "body": 1425,
+    "outside": [],
+    "dom": 397,
+    "heading": "Workshop",
+    "canvases": 0,
+    "heap": 78711329,
+    "heapUsed": 53961312,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/health",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 81.176
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 112.858
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages/import-capabilities",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 106.639
+      },
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 114.859
+      },
+      {
+        "url": "http://localhost:8000/api/v1/health/db",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 141.555
+      }
+    ],
+    "resourceCount": 62
+  },
+  {
+    "width": 1280,
+    "name": "wall",
+    "ready": true,
+    "elapsed": 2390,
+    "vw": 1265,
+    "body": 1265,
+    "outside": [],
+    "dom": 672,
+    "heading": "ARCA!",
+    "canvases": 0,
+    "heap": 87608854,
+    "heapUsed": 56933596,
+    "api": [],
+    "resourceCount": 89
+  },
+  {
+    "width": 1280,
+    "name": "collection",
+    "ready": true,
+    "elapsed": 4273,
+    "vw": 1265,
+    "body": 1265,
+    "outside": [],
+    "dom": 1290,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 91858404,
+    "heapUsed": 67144712,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 314.699
+      },
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 445.882
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=name&order=asc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 1610.45
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/d20f48d5-023d-5ee3-ab56-1432d2784edb/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 231.664
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/6507252c-ef47-5842-a917-6233b469db30/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 217.958
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/04afad79-a0a4-528c-8a4e-a918f64f2ecf/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 227.971
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/32f7ccea-8797-5cfe-b08d-f1eefdd3d786/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 353.572
+      }
+    ],
+    "resourceCount": 77
+  },
+  {
+    "width": 1280,
+    "name": "search",
+    "ready": true,
+    "elapsed": 2752,
+    "vw": 1265,
+    "body": 1265,
+    "outside": [],
+    "dom": 1162,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 99555627,
+    "heapUsed": 74833292,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 314.392
+      },
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 365.258
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=LoftDeathVFX&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=relevance&order=desc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 663.341
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/a1848b21-077a-5e6e-aba4-1a5dad2c03ba/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 115.99
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/56.webp",
+        "status": 200,
+        "type": "Image",
+        "ms": 18.704
+      }
+    ],
+    "resourceCount": 75
+  },
+  {
+    "width": 1280,
+    "name": "inspection",
+    "ready": true,
+    "elapsed": 871,
+    "vw": 1265,
+    "body": 1265,
+    "outside": [],
+    "dom": 405,
+    "heading": "Inspection Room",
+    "canvases": 0,
+    "heap": 106052622,
+    "heapUsed": 81324816,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 40.955
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 74.123
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 119.25
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-preview-artifacts/101de6c12085d9e31b0f211263c6bb92d3fc9530fff6f1d7c3771d5f1651e6c2/0.png",
+        "status": 200,
+        "type": "Image",
+        "ms": 4.269
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 92.408
+      }
+    ],
+    "resourceCount": 69
+  },
+  {
+    "width": 1280,
+    "name": "vault",
+    "ready": true,
+    "elapsed": 6390,
+    "vw": 1265,
+    "body": 1265,
+    "outside": [],
+    "dom": 5728,
+    "heading": "Game Vault",
+    "canvases": 0,
+    "heap": 78655556,
+    "heapUsed": 53968528,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 269.031
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?facet_limit=1",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 280.392
+      },
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 285.561
+      }
+    ],
+    "resourceCount": 60
+  },
+  {
+    "width": 1280,
+    "name": "package",
+    "ready": true,
+    "elapsed": 1268,
+    "vw": 1265,
+    "body": 1265,
+    "outside": [],
+    "dom": 504,
+    "heading": "Package contents",
+    "canvases": 0,
+    "heap": 86093279,
+    "heapUsed": 61399108,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 25.663
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0/preview-preparation",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 100.111
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&facet_limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 131.036
+      }
+    ],
+    "resourceCount": 62
+  },
+  {
+    "width": 1280,
+    "name": "workshop",
+    "ready": true,
+    "elapsed": 979,
+    "vw": 1265,
+    "body": 1265,
+    "outside": [],
+    "dom": 365,
+    "heading": "Workshop",
+    "canvases": 0,
+    "heap": 93250717,
+    "heapUsed": 68550780,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages/import-capabilities",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 83.336
+      },
+      {
+        "url": "http://localhost:8000/api/v1/health",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 157.296
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 193.163
+      },
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 207.473
+      },
+      {
+        "url": "http://localhost:8000/api/v1/health/db",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 339.442
+      }
+    ],
+    "resourceCount": 62
+  },
+  {
+    "width": 768,
+    "name": "wall",
+    "ready": true,
+    "elapsed": 1068,
+    "vw": 753,
+    "body": 753,
+    "outside": [],
+    "dom": 356,
+    "heading": "ARCA!",
+    "canvases": 0,
+    "heap": 88686426,
+    "heapUsed": 63977828,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 131.432
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?facet_limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 145.565
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets?limit=1",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 264.006
+      }
+    ],
+    "resourceCount": 92
+  },
+  {
+    "width": 768,
+    "name": "collection",
+    "ready": true,
+    "elapsed": 1286,
+    "vw": 753,
+    "body": 753,
+    "outside": [],
+    "dom": 325,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 101254770,
+    "heapUsed": 76519348,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 105.75
+      },
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 107.477
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=name&order=asc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 296.453
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/d20f48d5-023d-5ee3-ab56-1432d2784edb/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 97.346
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/04afad79-a0a4-528c-8a4e-a918f64f2ecf/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 130.645
+      }
+    ],
+    "resourceCount": 75
+  },
+  {
+    "width": 768,
+    "name": "search",
+    "ready": true,
+    "elapsed": 1497,
+    "vw": 753,
+    "body": 753,
+    "outside": [],
+    "dom": 349,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 72711671,
+    "heapUsed": 48027868,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 177.378
+      },
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 193.82
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=LoftDeathVFX&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=relevance&order=desc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 286.543
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/a1848b21-077a-5e6e-aba4-1a5dad2c03ba/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 95.351
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/56.webp",
+        "status": 200,
+        "type": "Image",
+        "ms": 18.704
+      }
+    ],
+    "resourceCount": 75
+  },
+  {
+    "width": 768,
+    "name": "inspection",
+    "ready": true,
+    "elapsed": 836,
+    "vw": 753,
+    "body": 753,
+    "outside": [],
+    "dom": 253,
+    "heading": "Inspection Room",
+    "canvases": 0,
+    "heap": 79287254,
+    "heapUsed": 54597728,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 23.707
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 58.427
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 132.744
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-preview-artifacts/101de6c12085d9e31b0f211263c6bb92d3fc9530fff6f1d7c3771d5f1651e6c2/0.png",
+        "status": 200,
+        "type": "Image",
+        "ms": 4.269
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 91.382
+      }
+    ],
+    "resourceCount": 68
+  },
+  {
+    "width": 768,
+    "name": "vault",
+    "ready": true,
+    "elapsed": 867,
+    "vw": 753,
+    "body": 753,
+    "outside": [],
+    "dom": 392,
+    "heading": "Game Vault",
+    "canvases": 0,
+    "heap": 88445325,
+    "heapUsed": 63744296,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 58.565
+      },
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 111.137
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?facet_limit=1",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 140.702
+      }
+    ],
+    "resourceCount": 60
+  },
+  {
+    "width": 768,
+    "name": "package",
+    "ready": true,
+    "elapsed": 882,
+    "vw": 753,
+    "body": 753,
+    "outside": [],
+    "dom": 326,
+    "heading": "Package contents",
+    "canvases": 0,
+    "heap": 95869422,
+    "heapUsed": 71161448,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 27.464
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&facet_limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 151.888
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0/preview-preparation",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 183.481
+      }
+    ],
+    "resourceCount": 62
+  },
+  {
+    "width": 768,
+    "name": "workshop",
+    "ready": true,
+    "elapsed": 775,
+    "vw": 753,
+    "body": 753,
+    "outside": [],
+    "dom": 331,
+    "heading": "Workshop",
+    "canvases": 0,
+    "heap": 102851633,
+    "heapUsed": 78137892,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages/import-capabilities",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 257.671
+      },
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 273.559
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 346.365
+      },
+      {
+        "url": "http://localhost:8000/api/v1/health",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 354.294
+      },
+      {
+        "url": "http://localhost:8000/api/v1/health/db",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 364.964
+      }
+    ],
+    "resourceCount": 62
+  },
+  {
+    "width": 390,
+    "name": "wall",
+    "ready": true,
+    "elapsed": 962,
+    "vw": 375,
+    "body": 375,
+    "outside": [],
+    "dom": 277,
+    "heading": "ARCA!",
+    "canvases": 0,
+    "heap": 98814467,
+    "heapUsed": 74093020,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 97.71
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?facet_limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 99.422
+      }
+    ],
+    "resourceCount": 91
+  },
+  {
+    "width": 390,
+    "name": "collection",
+    "ready": true,
+    "elapsed": 1459,
+    "vw": 375,
+    "body": 375,
+    "outside": [],
+    "dom": 389,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 97949333,
+    "heapUsed": 73201260,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/assets?limit=1",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 565.916
+      },
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 120.982
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 137.869
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=name&order=asc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 402.926
+      }
+    ],
+    "resourceCount": 74
+  },
+  {
+    "width": 390,
+    "name": "search",
+    "ready": true,
+    "elapsed": 2060,
+    "vw": 375,
+    "body": 375,
+    "outside": [],
+    "dom": 859,
+    "heading": "Full Collection",
+    "canvases": 0,
+    "heap": 105510728,
+    "heapUsed": 80761344,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/categories",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 122.404
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages?limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 220.866
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets?offset=0&limit=24&q=LoftDeathVFX&package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&sort=relevance&order=desc",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 504.554
+      }
+    ],
+    "resourceCount": 73
+  },
+  {
+    "width": 390,
+    "name": "inspection",
+    "ready": true,
+    "elapsed": 1008,
+    "vw": 375,
+    "body": 684,
+    "outside": [],
+    "dom": 426,
+    "heading": "Inspection Room",
+    "canvases": 0,
+    "heap": 111973678,
+    "heapUsed": 87224240,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 59.289
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 43.896
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 76.498
+      },
+      {
+        "url": "http://localhost:8000/api/v1/logical-preview-artifacts/101de6c12085d9e31b0f211263c6bb92d3fc9530fff6f1d7c3771d5f1651e6c2/0.png",
+        "status": 200,
+        "type": "Image",
+        "ms": 4.269
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/f71f90ad-9070-49a5-8564-7ae296457b30/preview",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 96.854
+      }
+    ],
+    "resourceCount": 68
+  },
+  {
+    "width": 390,
+    "name": "vault",
+    "ready": true,
+    "elapsed": 885,
+    "vw": 375,
+    "body": 375,
+    "outside": [],
+    "dom": 434,
+    "heading": "Game Vault",
+    "canvases": 0,
+    "heap": 121649511,
+    "heapUsed": 96899972,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 52.08
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 96.449
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?facet_limit=1",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 150.78
+      }
+    ],
+    "resourceCount": 60
+  },
+  {
+    "width": 390,
+    "name": "package",
+    "ready": true,
+    "elapsed": 715,
+    "vw": 375,
+    "body": 375,
+    "outside": [],
+    "dom": 308,
+    "heading": "Package contents",
+    "canvases": 0,
+    "heap": 114324741,
+    "heapUsed": 89575148,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 26.92
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0/preview-preparation",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 115.154
+      },
+      {
+        "url": "http://localhost:8000/api/v1/assets/facets?package_id=ff28840c-9ec5-4111-b716-30a53a5b28c0&facet_limit=100",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 135.923
+      }
+    ],
+    "resourceCount": 62
+  },
+  {
+    "width": 390,
+    "name": "workshop",
+    "ready": true,
+    "elapsed": 846,
+    "vw": 375,
+    "body": 375,
+    "outside": [],
+    "dom": 430,
+    "heading": "Workshop",
+    "canvases": 0,
+    "heap": 121694314,
+    "heapUsed": 96944620,
+    "api": [
+      {
+        "url": "http://localhost:8000/api/v1/packages?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 85.876
+      },
+      {
+        "url": "http://localhost:8000/api/v1/health",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 102.557
+      },
+      {
+        "url": "http://localhost:8000/api/v1/projects?offset=0&limit=8",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 134.627
+      },
+      {
+        "url": "http://localhost:8000/api/v1/health/db",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 133.87
+      },
+      {
+        "url": "http://localhost:8000/api/v1/packages/import-capabilities",
+        "status": 200,
+        "type": "Fetch",
+        "ms": 132.277
+      }
+    ],
+    "resourceCount": 62
+  }
+]

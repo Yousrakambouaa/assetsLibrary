@@ -23,6 +23,14 @@ class Settings(BaseSettings):
     IMPORT_TIMEOUT_SECONDS: PositiveInt = 300
     IMPORT_EXTRACTION_TIMEOUT_SECONDS: PositiveInt = 900
     UNITY_IMPORT_ALLOWED_ROOTS: list[Path] = []
+    UNITY_PREVIEW_ENABLED: bool = False
+    UNITY_PREVIEW_AUTOSTART: bool = True
+    UNITY_PREVIEW_EXECUTABLE: Path | None = None
+    UNITY_PREVIEW_WORKSPACE: Path = REPOSITORY_ROOT / "storage" / "unity-preview-worker"
+    UNITY_PREVIEW_EDITOR_VERSION: str = "6000.3.24f1"
+    UNITY_PREVIEW_BATCH_SIZE: PositiveInt = 4
+    UNITY_PREVIEW_TIMEOUT_SECONDS: PositiveInt = 360
+    UNITY_PREVIEW_MEMORY_MIB: PositiveInt = 4096
     PREVIEW_MAX_FILE_BYTES: PositiveInt = 32 * 1024 * 1024
     PREVIEW_MAX_MODEL_BYTES: PositiveInt = 8 * 1024 * 1024
     PREVIEW_MAX_TEXT_BYTES: PositiveInt = 256 * 1024
@@ -44,7 +52,7 @@ class Settings(BaseSettings):
     def resolve_seven_zip_path(cls, value: Path | None) -> Path | None:
         return repository_path(value) if value is not None else None
 
-    @field_validator("STORAGE_ROOT")
+    @field_validator("STORAGE_ROOT", "UNITY_PREVIEW_WORKSPACE")
     @classmethod
     def resolve_storage_root(cls, value: Path) -> Path:
         return repository_path(value)

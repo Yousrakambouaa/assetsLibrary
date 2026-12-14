@@ -1,0 +1,19 @@
+asset,stage,corner_rgb,poster_bounds,visible_pixels,mean_channel_contrast,dominant_hue_bins
+LoftDeathVFX.prefab,before,"(229, 229, 229)","(215, 56, 368, 158)",311,33.9,"[(20, 93), (10, 15), (30, 13)]"
+LoftDeathVFX.prefab,after,"(30, 41, 49)","(59, 144, 455, 360)",2536,33.4,"[(0, 439), (10, 437), (20, 244)]"
+KoalaLootExplosion.prefab,before,"(229, 229, 229)","(130, 120, 384, 393)",243,24.6,[]
+KoalaLootExplosion.prefab,after,"(34, 39, 49)","(106, 101, 414, 420)",4156,48.7,"[(20, 352), (30, 238), (10, 49)]"
+KoalaCollectionExplosionRed.prefab,before,"(229, 229, 229)","(71, 59, 443, 453)",53380,22.2,"[(10, 1672), (0, 960), (20, 32)]"
+KoalaCollectionExplosionRed.prefab,after,"(34, 39, 51)","(44, 32, 470, 483)",72854,120.0,"[(0, 35801), (30, 30588), (20, 2710)]"
+KoalaCollectionExplosionBlue.prefab,before,"(229, 229, 229)","(71, 59, 442, 453)",54502,25.9,[]
+KoalaCollectionExplosionBlue.prefab,after,"(34, 39, 49)","(44, 32, 470, 483)",72677,135.2,"[(220, 33318), (30, 31285), (210, 3699)]"
+KoalaCollectionExplosionGreen.prefab,before,"(229, 229, 229)","(71, 59, 442, 453)",54502,25.9,[]
+KoalaCollectionExplosionGreen.prefab,after,"(34, 39, 51)","(44, 32, 470, 483)",72974,133.1,"[(30, 31010), (120, 28001), (110, 7555)]"
+KoalaCollectionExplosionYellow.prefab,before,"(229, 229, 229)","(71, 59, 442, 453)",54502,25.9,[]
+KoalaCollectionExplosionYellow.prefab,after,"(34, 39, 49)","(44, 32, 470, 483)",72843,141.1,"[(30, 69413), (20, 2120), (40, 111)]"
+Minimal3DExplosion.prefab,before,"(229, 229, 229)","(144, 124, 395, 384)",14759,44.2,"[(210, 4), (220, 1)]"
+Minimal3DExplosion.prefab,after,"(34, 39, 51)","(152, 129, 389, 379)",21289,103.8,"[(30, 9515), (40, 434), (20, 259)]"
+Minimal3DCoinExplosion.prefab,before,"(229, 229, 229)","(117, 124, 399, 396)",13994,39.5,"[(60, 11847), (70, 556), (50, 112)]"
+Minimal3DCoinExplosion.prefab,after,"(34, 39, 51)","(99, 104, 420, 414)",19964,87.9,"[(40, 17160), (30, 640), (50, 348)]"
+Minimal3DCollectionExplosion.prefab,before,"(229, 229, 229)","(124, 111, 394, 401)",13751,25.6,[]
+Minimal3DCollectionExplosion.prefab,after,"(34, 39, 51)","(104, 89, 415, 423)",23573,120.8,"[(50, 16349), (30, 2592), (40, 1659)]"

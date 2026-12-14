@@ -1,8 +1,9 @@
 import { Component, Suspense, type ReactNode, useEffect, useRef } from 'react';
-import { matchPath, Outlet, useLocation } from 'react-router';
+import { Link, matchPath, Outlet, useLocation } from 'react-router';
 import { routeDefinitions } from '@/app/route-definitions';
 import { TopNavigation } from '@/components/navigation/TopNavigation';
 import { ErrorState, LoadingIndicator } from '@/components/ui';
+import { NoticeCenter } from '@/components/ui/NoticeCenter';
 import { GlobalSearch } from '@/features/search/GlobalSearch';
 import { useRouteDisclosure } from '@/hooks/useRouteDisclosure';
 
@@ -15,10 +16,14 @@ class RouteBoundary extends Component<{ children: ReactNode }, { failed: boolean
     return this.state.failed ? (
       <div className="route-pending">
         <ErrorState
-          title="This room needs a moment."
-          description="The page couldn’t be loaded. Refresh to try again."
-          onRetry={() => window.location.reload()}
+          title="This page could not open."
+          description="Try reopening the page or return to the library."
+          onRetry={() => this.setState({ failed: false })}
         />
+        <div className="control-row">
+          <Link to="/assets">Back to Full Collection</Link>
+          <Link to="/">Back to Explore</Link>
+        </div>
       </div>
     ) : (
       this.props.children
@@ -84,10 +89,16 @@ export function AppLayout() {
               </div>
             }
           >
-            <Outlet />
+            <div
+              className={location.pathname === '/' ? undefined : 'arca-route-enter'}
+              key={location.pathname}
+            >
+              <Outlet />
+            </div>
           </Suspense>
         </RouteBoundary>
       </main>
+      <NoticeCenter />
       {searchOpen && (
         <GlobalSearch
           onClose={() => setSearchOpen(false)}

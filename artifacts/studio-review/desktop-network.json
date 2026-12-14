@@ -1,0 +1,56 @@
+[
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/5fa908a2-4863-59c0-b059-d252375460c5/preview",
+    "status": 200,
+    "ms": 149.632,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:5173/src/features/asset-preview/preview-api.ts",
+    "status": 200,
+    "ms": 20.885,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/bb1a7642-9642-5494-8992-c54f1b1b1f0c/preview",
+    "status": 200,
+    "ms": 201.681,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/5fa908a2-4863-59c0-b059-d252375460c5/preview",
+    "status": 200,
+    "ms": 211.709,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/a1848b21-077a-5e6e-aba4-1a5dad2c03ba/preview",
+    "status": 200,
+    "ms": 208.74,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/4c2aaa3e-7b32-505f-9263-db12ac69ea68/preview",
+    "status": 200,
+    "ms": 219.481,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/61d7e9b5-7ef1-5046-a315-5ff88384ea95/preview",
+    "status": 200,
+    "ms": 318.374,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/f5feaa62-368c-5f95-b079-8312bfc78e7b/preview",
+    "status": 200,
+    "ms": 518.867,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/73a3a5e6-9350-5b11-861e-02a3657fd4fe/preview",
+    "status": 200,
+    "ms": 667.379,
+    "fromDiskCache": false
+  }
+]

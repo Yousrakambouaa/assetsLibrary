@@ -1,13 +1,15 @@
+import { EmptyState } from '@/components/ui';
+import { Link } from 'react-router';
 import { PageFoundation } from '@/components/navigation/PageFoundation';
 
 export default function CollectionsPage() {
   return (
     <PageFoundation title="Saved collections" room="Good things, kept together">
-      <p>A place to gather the pieces that belong in your next story.</p>
-      <p className="foundation-note">
-        Collection loading and saving will be connected in a later task. Nothing is saved by this
-        foundation.
-      </p>
+      <EmptyState
+        title="No saved collections"
+        description="Saving collections is planned for a later release."
+      />
+      <Link to="/assets">Browse Full Collection</Link>
     </PageFoundation>
   );
 }

@@ -123,6 +123,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(set(schema["paths"]), {
             "/", "/api/v1/health", "/api/v1/health/db", "/api/v1/packages",
             "/api/v1/packages/import", "/api/v1/packages/{package_id}",
+            "/api/v1/packages/import-capabilities", "/api/v1/packages/{package_id}/dependency-summary",
             "/api/v1/projects", "/api/v1/projects/import", "/api/v1/projects/import/archive",
             "/api/v1/projects/{project_id}",
             "/api/v1/categories", "/api/v1/assets/{asset_id}",
@@ -139,6 +140,7 @@ class ApiTests(unittest.TestCase):
             "/api/v1/logical-assets/{logical_id}/evidence", "/api/v1/packages/{package_id}/discover",
             "/api/v1/logical-assets/{logical_id}/preview",
             "/api/v1/logical-preview-artifacts/{digest}/{filename}",
+            "/api/v1/packages/{package_id}/preview-preparation",
         })
         for path, expected in (
             ("/", "ApplicationInfoResponse"),

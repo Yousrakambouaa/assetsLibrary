@@ -36,11 +36,12 @@ export function useDatabaseHealth() {
     retry: false,
   });
 }
-export function useCategories() {
+export function useCategories(enabled = true) {
   return useQuery({
     queryKey: libraryKeys.categories,
     queryFn: ({ signal }) => assetsApi.categories(signal),
     staleTime: 5 * 60_000,
+    enabled,
   });
 }
 export function useAssets(params: AssetSearchParameters = {}, enabled = true) {
@@ -77,9 +78,10 @@ export function useAssetDuplicates(id: string | undefined, params: Pagination = 
     enabled: !!id,
   });
 }
-export function usePackages(params: Pagination = {}) {
+export function usePackages(params: Pagination = {}, enabled = true) {
   return useQuery({
     queryKey: [...libraryKeys.packages, 'list', params],
+    enabled,
     queryFn: ({ signal }) => packagesApi.list(params, signal),
   });
 }
@@ -97,9 +99,10 @@ export function usePackageAssets(id: string | undefined, params: Pagination = {}
     enabled: !!id,
   });
 }
-export function useProjects(params: ProjectParameters = {}) {
+export function useProjects(params: ProjectParameters = {}, enabled = true) {
   return useQuery({
     queryKey: [...libraryKeys.projects, 'list', params],
+    enabled,
     queryFn: ({ signal }) => projectsApi.list(params, signal),
   });
 }

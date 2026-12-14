@@ -1,0 +1,1948 @@
+{
+  "LoftDeathVFX.prefab": {
+    "bytes": 70104,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.333,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/50.webp"
+        },
+        {
+          "time": 2.125,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/51.webp"
+        },
+        {
+          "time": 2.167,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/52.webp"
+        },
+        {
+          "time": 2.208,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/53.webp"
+        },
+        {
+          "time": 2.25,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/54.webp"
+        },
+        {
+          "time": 2.292,
+          "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/55.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/42285293c23f8ce5ef820e525b58b0a66b09a0a76535e6735819a28c0e72737a/56.webp"
+    }
+  },
+  "KoalaLootExplosion.prefab": {
+    "bytes": 46712,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.25,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/50.webp"
+        },
+        {
+          "time": 2.125,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/51.webp"
+        },
+        {
+          "time": 2.167,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/52.webp"
+        },
+        {
+          "time": 2.208,
+          "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/53.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/2ee3195bebe6c49248e3dfd37f8ea0e0e284092a9a4db3ebf8b9580740cc3da6/1.webp"
+    }
+  },
+  "KoalaCollectionExplosionRed.prefab": {
+    "bytes": 65240,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.25,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/50.webp"
+        },
+        {
+          "time": 2.125,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/51.webp"
+        },
+        {
+          "time": 2.167,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/52.webp"
+        },
+        {
+          "time": 2.208,
+          "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/53.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/0abfefe7e5022d2c8a9a440a4c53a7408a9111ee297faae8a7eeab6d6693ff52/1.webp"
+    }
+  },
+  "KoalaCollectionExplosionBlue.prefab": {
+    "bytes": 66350,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.25,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/50.webp"
+        },
+        {
+          "time": 2.125,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/51.webp"
+        },
+        {
+          "time": 2.167,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/52.webp"
+        },
+        {
+          "time": 2.208,
+          "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/53.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/5fded4e92582886629c189fa9e56a681711a0ebcfbd76642d29dbe6eea5274d3/1.webp"
+    }
+  },
+  "KoalaCollectionExplosionGreen.prefab": {
+    "bytes": 63280,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.25,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/50.webp"
+        },
+        {
+          "time": 2.125,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/51.webp"
+        },
+        {
+          "time": 2.167,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/52.webp"
+        },
+        {
+          "time": 2.208,
+          "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/53.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/929869f724be274690d2e51d94a3fdd5dbfedae7882ddd7999e0359c9ab93c11/1.webp"
+    }
+  },
+  "KoalaCollectionExplosionYellow.prefab": {
+    "bytes": 60766,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.25,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/50.webp"
+        },
+        {
+          "time": 2.125,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/51.webp"
+        },
+        {
+          "time": 2.167,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/52.webp"
+        },
+        {
+          "time": 2.208,
+          "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/53.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/f688c6f1e20b8847300cba2cb94ffa81b874180aeeddc4fe4f274f0313a25207/1.webp"
+    }
+  },
+  "Minimal3DExplosion.prefab": {
+    "bytes": 71188,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.375,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/50.webp"
+        },
+        {
+          "time": 2.125,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/51.webp"
+        },
+        {
+          "time": 2.167,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/52.webp"
+        },
+        {
+          "time": 2.208,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/53.webp"
+        },
+        {
+          "time": 2.25,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/54.webp"
+        },
+        {
+          "time": 2.292,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/55.webp"
+        },
+        {
+          "time": 2.333,
+          "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/56.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/428f004a6cde8a23fd77766da003e6c26d99f573bf4407a4b6341feb5146e957/2.webp"
+    }
+  },
+  "Minimal3DCoinExplosion.prefab": {
+    "bytes": 27730,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 0.5,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/11.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/1.webp"
+    }
+  },
+  "Minimal3DCollectionExplosion.prefab": {
+    "bytes": 55904,
+    "manifest": {
+      "status": "completed",
+      "kind": "animation",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "visual-only",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "duration": 2.125,
+      "loop": false,
+      "pixelated": false,
+      "frames": [
+        {
+          "time": 0.0,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/0.webp"
+        },
+        {
+          "time": 0.042,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/1.webp"
+        },
+        {
+          "time": 0.083,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/2.webp"
+        },
+        {
+          "time": 0.125,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/3.webp"
+        },
+        {
+          "time": 0.167,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/4.webp"
+        },
+        {
+          "time": 0.208,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/5.webp"
+        },
+        {
+          "time": 0.25,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/6.webp"
+        },
+        {
+          "time": 0.292,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/7.webp"
+        },
+        {
+          "time": 0.333,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/8.webp"
+        },
+        {
+          "time": 0.375,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/9.webp"
+        },
+        {
+          "time": 0.417,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/10.webp"
+        },
+        {
+          "time": 0.458,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/11.webp"
+        },
+        {
+          "time": 0.5,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/12.webp"
+        },
+        {
+          "time": 0.542,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/13.webp"
+        },
+        {
+          "time": 0.583,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/14.webp"
+        },
+        {
+          "time": 0.625,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/15.webp"
+        },
+        {
+          "time": 0.667,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/16.webp"
+        },
+        {
+          "time": 0.708,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/17.webp"
+        },
+        {
+          "time": 0.75,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/18.webp"
+        },
+        {
+          "time": 0.792,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/19.webp"
+        },
+        {
+          "time": 0.833,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/20.webp"
+        },
+        {
+          "time": 0.875,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/21.webp"
+        },
+        {
+          "time": 0.917,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/22.webp"
+        },
+        {
+          "time": 0.958,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/23.webp"
+        },
+        {
+          "time": 1.0,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/24.webp"
+        },
+        {
+          "time": 1.042,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/25.webp"
+        },
+        {
+          "time": 1.083,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/26.webp"
+        },
+        {
+          "time": 1.125,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/27.webp"
+        },
+        {
+          "time": 1.167,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/28.webp"
+        },
+        {
+          "time": 1.208,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/29.webp"
+        },
+        {
+          "time": 1.25,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/30.webp"
+        },
+        {
+          "time": 1.292,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/31.webp"
+        },
+        {
+          "time": 1.333,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/32.webp"
+        },
+        {
+          "time": 1.375,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/33.webp"
+        },
+        {
+          "time": 1.417,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/34.webp"
+        },
+        {
+          "time": 1.458,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/35.webp"
+        },
+        {
+          "time": 1.5,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/36.webp"
+        },
+        {
+          "time": 1.542,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/37.webp"
+        },
+        {
+          "time": 1.583,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/38.webp"
+        },
+        {
+          "time": 1.625,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/39.webp"
+        },
+        {
+          "time": 1.667,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/40.webp"
+        },
+        {
+          "time": 1.708,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/41.webp"
+        },
+        {
+          "time": 1.75,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/42.webp"
+        },
+        {
+          "time": 1.792,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/43.webp"
+        },
+        {
+          "time": 1.833,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/44.webp"
+        },
+        {
+          "time": 1.875,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/45.webp"
+        },
+        {
+          "time": 1.917,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/46.webp"
+        },
+        {
+          "time": 1.958,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/47.webp"
+        },
+        {
+          "time": 2.0,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/48.webp"
+        },
+        {
+          "time": 2.042,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/49.webp"
+        },
+        {
+          "time": 2.083,
+          "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/50.webp"
+        }
+      ],
+      "image": "/logical-preview-artifacts/f61124f6ed8a9a7c89123354bc3c936a5ee8409077e66f373cb4576a3da08fa2/0.webp"
+    }
+  }
+}

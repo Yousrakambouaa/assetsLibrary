@@ -41,6 +41,16 @@ def get_record(session, logical_id):
     return result
 
 
+VFX_PURPOSE_TERMS = {
+    "explosion": ("explosion", "explode", "detonation", "blast"),
+    "fire": ("fire", "flame", "burn"),
+    "smoke": ("smoke", "exhaust"),
+    "impact": ("impact", "hit", "ricochet"),
+    "projectile": ("projectile", "bullet", "missile", "tracer"),
+    "magic": ("magic", "spell", "arcane"),
+    "environmental": ("ambient", "environment", "weather", "rain", "snow", "dust"),
+}
+
 SEARCH_KINDS = {
     "vfx": ("vfx",), "visual effects": ("vfx",), "effects": ("vfx",),
     "characters": ("character",), "character": ("character",),
@@ -107,6 +117,11 @@ def list_logical_assets(session: Database, package_id: UUID | None = None,
         by_kind = kind_field.in_(SEARCH_KINDS.get(normalized, ()))
         if normalized in {"pickup", "pickups"}:
             by_kind = and_(kind_field == "prop", Asset.original_path.icontains("/itemspickers/", autoescape=True))
+        if normalized in VFX_PURPOSE_TERMS:
+            by_kind = and_(kind_field == "vfx", or_(*(
+                name_field.icontains(term, autoescape=True)
+                for term in VFX_PURPOSE_TERMS[normalized]
+            )))
         filename = func.lower(Asset.name)
         by_filename = or_(filename == normalized, filename == literal(normalized) + func.lower(Asset.extension))
         conditions.append(or_(by_kind, by_name, by_filename))

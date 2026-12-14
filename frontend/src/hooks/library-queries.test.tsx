@@ -171,7 +171,8 @@ describe('retry policy and import preparation', () => {
       await result.current.packageImport.mutateAsync({ file: new File(['test'], 'test.zip') });
     });
     await waitFor(() => expect(result.current.packageImport.isSuccess).toBe(true));
-    expect(invalidate).toHaveBeenCalledTimes(4);
+    expect(invalidate).toHaveBeenCalledTimes(5);
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['logical-assets'] });
     expect(fetch).toHaveBeenCalledTimes(1);
   });
   it('does not retry failed mutations and invalidates failed import records too', async () => {
@@ -187,6 +188,7 @@ describe('retry policy and import preparation', () => {
       ).rejects.toMatchObject({ packageId: itemPackage.id });
     });
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(invalidate).toHaveBeenCalledTimes(4);
+    expect(invalidate).toHaveBeenCalledTimes(5);
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['logical-assets'] });
   });
 });

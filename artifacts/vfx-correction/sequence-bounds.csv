@@ -1,0 +1,10 @@
+effect,frames,duration,decoded_bounds,frames_with_visible_particles,peak_foreground_pixels
+LoftDeathVFX.prefab,56,2.333,"[108, 29, 403, 483]",54,607
+KoalaLootExplosion.prefab,54,2.25,"[46, 28, 468, 484]",5,4156
+KoalaCollectionExplosionRed.prefab,54,2.25,"[44, 29, 470, 483]",7,72854
+KoalaCollectionExplosionBlue.prefab,54,2.25,"[44, 29, 470, 483]",7,72677
+KoalaCollectionExplosionGreen.prefab,54,2.25,"[44, 29, 470, 483]",7,72974
+KoalaCollectionExplosionYellow.prefab,54,2.25,"[44, 29, 470, 483]",7,72843
+Minimal3DExplosion.prefab,57,2.375,"[44, 28, 468, 486]",12,22265
+Minimal3DCoinExplosion.prefab,12,0.5,"[29, 36, 484, 476]",4,19964
+Minimal3DCollectionExplosion.prefab,51,2.125,"[44, 29, 470, 483]",6,23573

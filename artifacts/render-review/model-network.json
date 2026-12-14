@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://localhost:5173/src/features/asset-preview/preview.css",
+    "status": 200,
+    "ms": 81.755,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:5173/src/features/asset-preview/preview-api.ts",
+    "status": 200,
+    "ms": 38.591,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/logical-assets/d22f2fc4-462b-5087-9102-fcf746334cc7/preview",
+    "status": 200,
+    "ms": 119.811,
+    "fromDiskCache": false
+  },
+  {
+    "url": "http://localhost:8000/api/v1/assets/bf041ab5-1a2f-4b76-bbf4-addc0aa0cff0/preview",
+    "status": 200,
+    "ms": 78.212,
+    "fromDiskCache": false
+  }
+]

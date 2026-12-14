@@ -1,0 +1,18 @@
+[
+  {
+    "id": "20232.1840",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/61d7e9b5-7ef1-5046-a315-5ff88384ea95/preview",
+    "ms": 96.584,
+    "body": {
+      "status": "completed",
+      "kind": "image",
+      "provider": "unity",
+      "generator_version": "unity-builtin-2",
+      "completeness": "material",
+      "description": "Unity preview",
+      "pipeline": "built-in",
+      "image": "/logical-preview-artifacts/df95580b55c68e954e68709e33a24e76b815e6e24027601d63f2360102f4cbea/0.png"
+    }
+  }
+]

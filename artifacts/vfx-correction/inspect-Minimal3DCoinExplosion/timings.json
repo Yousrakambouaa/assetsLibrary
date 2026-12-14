@@ -1,0 +1,79 @@
+{
+  "timestamps": [
+    214,
+    539,
+    728,
+    867,
+    985,
+    1105,
+    1203,
+    1287,
+    1385,
+    1496,
+    1595,
+    1694,
+    1786,
+    1900,
+    1984,
+    2095,
+    2188,
+    2287,
+    2387
+  ],
+  "timings": [
+    {
+      "ms": 3.9000000059604645,
+      "bytes": 0
+    },
+    {
+      "ms": 6,
+      "bytes": 0
+    },
+    {
+      "ms": 7,
+      "bytes": 0
+    },
+    {
+      "ms": 7.199999988079071,
+      "bytes": 0
+    },
+    {
+      "ms": 12.200000017881393,
+      "bytes": 0
+    },
+    {
+      "ms": 19.799999982118607,
+      "bytes": 0
+    },
+    {
+      "ms": 19.900000005960464,
+      "bytes": 0
+    },
+    {
+      "ms": 20,
+      "bytes": 0
+    },
+    {
+      "ms": 20.30000001192093,
+      "bytes": 0
+    },
+    {
+      "ms": 1.9000000059604645,
+      "bytes": 0
+    },
+    {
+      "ms": 2.5999999940395355,
+      "bytes": 0
+    },
+    {
+      "ms": 0,
+      "bytes": 0
+    }
+  ],
+  "posters": [
+    "http://localhost:8000/api/v1/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/1.webp"
+  ],
+  "changed": [
+    "http://localhost:8000/api/v1/logical-preview-artifacts/fda818373ee512e4e35f11ffbf33a6a47d72f64db8f6d5d44915d9f7e62cbab6/11.webp"
+  ]
+}

@@ -1,0 +1,332 @@
+[
+  {
+    "url": "http://localhost:8019/api/v1/packages/import-capabilities",
+    "status": 200,
+    "id": "5976.173"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/health",
+    "status": 200,
+    "id": "5976.171"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.169"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/health/db",
+    "status": 200,
+    "id": "5976.172"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.170"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/import",
+    "status": 415,
+    "id": "5976.174"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.175"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.176"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/import",
+    "status": 201,
+    "id": "5976.177"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.179"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.178"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/29f5a8fc-cb78-47c7-aac7-c7b0e2c61135/dependency-summary",
+    "status": 200,
+    "id": "5976.188"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/logical-assets?package_id=29f5a8fc-cb78-47c7-aac7-c7b0e2c61135&limit=1",
+    "status": 200,
+    "id": "5976.185"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/29f5a8fc-cb78-47c7-aac7-c7b0e2c61135/preview-preparation",
+    "status": 200,
+    "id": "5976.189"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets/facets?package_id=29f5a8fc-cb78-47c7-aac7-c7b0e2c61135&facet_limit=100",
+    "status": 200,
+    "id": "5976.186"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets?package_id=29f5a8fc-cb78-47c7-aac7-c7b0e2c61135&limit=1&has_duplicates=true",
+    "status": 200,
+    "id": "5976.187"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/health",
+    "status": 200,
+    "id": "5976.264"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.263"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.262"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/import-capabilities",
+    "status": 200,
+    "id": "5976.266"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/health/db",
+    "status": 200,
+    "id": "5976.265"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/import",
+    "status": 201,
+    "id": "5976.267"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.268"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.269"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/logical-assets?package_id=e0947e06-c3c4-44c6-8857-35a17c9b8df5&limit=1",
+    "status": 200,
+    "id": "5976.275"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/e0947e06-c3c4-44c6-8857-35a17c9b8df5/preview-preparation",
+    "status": 200,
+    "id": "5976.279"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets/facets?package_id=e0947e06-c3c4-44c6-8857-35a17c9b8df5&facet_limit=100",
+    "status": 200,
+    "id": "5976.276"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/e0947e06-c3c4-44c6-8857-35a17c9b8df5/dependency-summary",
+    "status": 200,
+    "id": "5976.278"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets?package_id=e0947e06-c3c4-44c6-8857-35a17c9b8df5&limit=1&has_duplicates=true",
+    "status": 200,
+    "id": "5976.277"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/import",
+    "status": 201,
+    "id": "5976.280"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.281"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.282"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/18555b7b-1bbd-433e-ad71-e4a594f88ef6/dependency-summary",
+    "status": 200,
+    "id": "5976.291"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets?package_id=18555b7b-1bbd-433e-ad71-e4a594f88ef6&limit=1&has_duplicates=true",
+    "status": 200,
+    "id": "5976.290"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/logical-assets?package_id=18555b7b-1bbd-433e-ad71-e4a594f88ef6&limit=1",
+    "status": 200,
+    "id": "5976.288"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets/facets?package_id=18555b7b-1bbd-433e-ad71-e4a594f88ef6&facet_limit=100",
+    "status": 200,
+    "id": "5976.289"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/18555b7b-1bbd-433e-ad71-e4a594f88ef6/preview-preparation",
+    "status": 200,
+    "id": "5976.292"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects/import/archive",
+    "status": 200,
+    "id": "EE582BAFA68192BFCA81A013E206942E"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects/import/archive",
+    "status": 201,
+    "id": "5976.293"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.294"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.295"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets/facets?package_id=8678b3b1-581f-45d2-a332-dbe98e30bab2&facet_limit=100",
+    "status": 200,
+    "id": "5976.302"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/8678b3b1-581f-45d2-a332-dbe98e30bab2/dependency-summary",
+    "status": 200,
+    "id": "5976.304"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets?package_id=8678b3b1-581f-45d2-a332-dbe98e30bab2&limit=1&has_duplicates=true",
+    "status": 200,
+    "id": "5976.303"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/logical-assets?package_id=8678b3b1-581f-45d2-a332-dbe98e30bab2&limit=1",
+    "status": 200,
+    "id": "5976.301"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/8678b3b1-581f-45d2-a332-dbe98e30bab2/preview-preparation",
+    "status": 200,
+    "id": "5976.305"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects/import",
+    "status": 200,
+    "id": "EC6A18FC7E32EFC671890790373E8022"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects/import",
+    "status": 422,
+    "id": "5976.306"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.307"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.308"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects/import",
+    "status": 201,
+    "id": "5976.309"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.310"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.311"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets/facets?package_id=980d0eef-64ad-43af-983c-02fe919766cd&facet_limit=100",
+    "status": 200,
+    "id": "5976.318"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/980d0eef-64ad-43af-983c-02fe919766cd/dependency-summary",
+    "status": 200,
+    "id": "5976.320"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/logical-assets?package_id=980d0eef-64ad-43af-983c-02fe919766cd&limit=1",
+    "status": 200,
+    "id": "5976.317"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets?package_id=980d0eef-64ad-43af-983c-02fe919766cd&limit=1&has_duplicates=true",
+    "status": 200,
+    "id": "5976.319"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/980d0eef-64ad-43af-983c-02fe919766cd/preview-preparation",
+    "status": 200,
+    "id": "5976.321"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/980d0eef-64ad-43af-983c-02fe919766cd",
+    "status": 200,
+    "id": "5976.331"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects/896189d2-bf27-414d-9cc9-d2eff27e1ebd",
+    "status": 200,
+    "id": "5976.335"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/assets/facets?package_id=980d0eef-64ad-43af-983c-02fe919766cd&facet_limit=100",
+    "status": 200,
+    "id": "5976.334"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/health",
+    "status": 200,
+    "id": "5976.409"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/projects?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.408"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages?offset=0&limit=8",
+    "status": 200,
+    "id": "5976.407"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/health/db",
+    "status": 200,
+    "id": "5976.410"
+  },
+  {
+    "url": "http://localhost:8019/api/v1/packages/import-capabilities",
+    "status": 200,
+    "id": "5976.411"
+  }
+]

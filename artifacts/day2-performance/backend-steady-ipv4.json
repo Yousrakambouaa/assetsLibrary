@@ -1,0 +1,110 @@
+{
+  "logical_first": {
+    "milliseconds": [
+      2301.9,
+      1062.4,
+      643.1,
+      1222.1,
+      677.7,
+      738.9
+    ],
+    "median_ms": 900.6500000000001,
+    "bytes": 22583
+  },
+  "logical_deep": {
+    "milliseconds": [
+      1004.3,
+      591.8,
+      1274.6,
+      956.6,
+      1244.2,
+      1916.6
+    ],
+    "median_ms": 1124.25,
+    "bytes": 22346
+  },
+  "search_vfx": {
+    "milliseconds": [
+      479.5,
+      2038.3,
+      986.7,
+      895.6,
+      792.1,
+      301.4
+    ],
+    "median_ms": 843.85,
+    "bytes": 17940
+  },
+  "filtered_sprites": {
+    "milliseconds": [
+      263.3,
+      249.6,
+      209.9,
+      177.3,
+      200.6,
+      183.0
+    ],
+    "median_ms": 205.25,
+    "bytes": 22468
+  },
+  "facets": {
+    "milliseconds": [
+      57.4,
+      68.9,
+      55.0,
+      75.9,
+      50.0,
+      55.8
+    ],
+    "median_ms": 56.599999999999994,
+    "bytes": 2712
+  },
+  "package_files": {
+    "milliseconds": [
+      26.7,
+      24.6,
+      21.9,
+      34.9,
+      23.3,
+      22.0
+    ],
+    "median_ms": 23.950000000000003,
+    "bytes": 39291
+  },
+  "packages": {
+    "milliseconds": [
+      13.0,
+      14.3,
+      20.3,
+      19.4,
+      24.7,
+      19.6
+    ],
+    "median_ms": 19.5,
+    "bytes": 8897
+  },
+  "projects": {
+    "milliseconds": [
+      21.6,
+      27.0,
+      20.9,
+      27.4,
+      24.3,
+      37.2
+    ],
+    "median_ms": 25.65,
+    "bytes": 1833
+  },
+  "preview_prep": {
+    "milliseconds": [
+      30.5,
+      32.5,
+      28.6,
+      36.1,
+      36.0,
+      40.0
+    ],
+    "median_ms": 34.25,
+    "bytes": 127
+  }
+}

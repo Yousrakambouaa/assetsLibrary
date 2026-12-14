@@ -1,0 +1,28 @@
+[
+  {
+    "id": "20232.64",
+    "status": 200,
+    "url": "http://localhost:5173/src/features/asset-preview/preview-api.ts",
+    "ms": 15.248
+  },
+  {
+    "id": "20232.83",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/79949413-cf28-54ea-a574-fce44f348808/preview",
+    "ms": 79.671,
+    "body": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "20232.84",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/logical-assets/79949413-cf28-54ea-a574-fce44f348808/preview",
+    "ms": 52.538,
+    "body": {
+      "status": "unsupported",
+      "message": "The prefab contains components outside the static allowlist.",
+      "provider": "unity"
+    }
+  }
+]

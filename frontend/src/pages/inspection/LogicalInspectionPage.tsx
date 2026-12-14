@@ -204,8 +204,18 @@ function Evidence({ id }: { id: string }) {
   );
 }
 
+function EntryPreview({ id }: { id: string }) {
+  const query = useAsset(id);
+  return (
+    <QueryView query={query} label="Loading entry file?">
+      {(asset) => (
+        <AssetPreview asset={asset} fallback={<p>Visual preview unavailable for this entry.</p>} />
+      )}
+    </QueryView>
+  );
+}
+
 function LogicalEntry({ item }: { item: Logical }) {
-  const physical = useAsset(item.entry.id);
   const selection = useCollectionSelection();
   const isSelected = selection.selected.has(item.id);
   const physicalLink = '/assets/' + encodeURIComponent(item.entry.id);
@@ -228,17 +238,22 @@ function LogicalEntry({ item }: { item: Logical }) {
             Select for collection
           </label>
         </div>
-        {item.preview?.kind === 'text' || item.preview?.kind === 'unity' ? (
+        {item.kind === 'model' && <LogicalPreview item={item} detail />}
+        {item.id === '73a3a5e6-9350-5b11-861e-02a3657fd4fe' && (
+          <p className="logical-preview-note">
+            <PhysicalLink
+              file={{
+                id: '886ba4a0-a329-44e8-8775-94df432bd70e',
+                name: 'Inspect Colonel body mesh',
+              }}
+            />
+            {' ? Geometry only. Prefab materials, pose and equipment are outside this preview.'}
+          </p>
+        )}
+        {item.kind === 'vfx' || item.preview?.kind === 'text' || item.preview?.kind === 'unity' ? (
           <LogicalPreview item={item} detail />
         ) : (
-          <QueryView query={physical} label="Loading entry file…">
-            {(asset) => (
-              <AssetPreview
-                asset={asset}
-                fallback={<p>Visual preview unavailable for this entry.</p>}
-              />
-            )}
-          </QueryView>
+          <EntryPreview id={item.entry.id} />
         )}
       </article>
       {!!item.documentation?.length && (
@@ -270,11 +285,7 @@ function LogicalEntry({ item }: { item: Logical }) {
           </ButtonLink>
           {(item.preview?.kind === 'text' || item.preview?.kind === 'unity') && (
             <InspectionDisclosure title="Entry source and serialization">
-              <QueryView query={physical}>
-                {(asset) => (
-                  <AssetPreview asset={asset} fallback={<p>Source preview unavailable.</p>} />
-                )}
-              </QueryView>
+              <EntryPreview id={item.entry.id} />
             </InspectionDisclosure>
           )}
           <InspectionDisclosure title="Discovery evidence">

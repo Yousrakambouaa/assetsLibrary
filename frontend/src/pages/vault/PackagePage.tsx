@@ -9,6 +9,7 @@ import { ApiError } from '@/services/api/client';
 import { categoryVisual } from '@/features/asset-library/category-visuals';
 import { VaultCover } from '@/features/game-vault/VaultCover';
 import { ImportStatus, PackageFacts } from '@/features/game-vault/VaultRecords';
+import { PackagePreviewProgress } from '@/features/logical-assets/PackagePreviewProgress';
 import { packageAssetsHref } from '@/features/game-vault/vault-model';
 import type { Package } from '@/types/api';
 import './vault.css';
@@ -93,6 +94,7 @@ function PackageOverview({ item }: { item: Package }) {
         </div>
       </article>
 
+      {item.import_status === 'completed' && <PackagePreviewProgress id={item.id} />}
       {failedImport && total === 0 ? (
         <EmptyState title="Import failed" description="This import has no indexed assets." />
       ) : (

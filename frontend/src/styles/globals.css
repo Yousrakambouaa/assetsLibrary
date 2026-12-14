@@ -6,6 +6,7 @@
 @import './application.css';
 @import './integration.css';
 @import './retro-pop.css';
+@import '../layouts/interactions.css';
 
 :root {
   font-family: var(--font-interface);

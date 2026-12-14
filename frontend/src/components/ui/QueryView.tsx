@@ -25,16 +25,34 @@ export function QueryView<T>({
   children: (data: T) => ReactNode;
   label?: string;
 }) {
-  if (query.isPending)
+  const retry = () => void query.refetch();
+  const error = query.error instanceof ApiError ? query.error : undefined;
+  const status = error?.status;
+  const title =
+    status === 404
+      ? 'This item is unavailable.'
+      : error?.kind === 'network'
+        ? 'The library could not be reached.'
+        : error?.kind === 'timeout'
+          ? 'The request timed out.'
+          : status !== undefined && status >= 500
+            ? 'The library service is unavailable.'
+            : undefined;
+  if (query.isPending && query.isPaused)
     return (
-      <LoadingIndicator label={query.isPaused ? 'Waiting for a network connection…' : label} />
+      <ErrorState
+        title="Waiting for a connection."
+        description="Reconnect to continue loading this page."
+      />
     );
+  if (query.isPending) return <LoadingIndicator label={label} skeleton />;
   if (query.isError && query.data === undefined)
     return (
       <>
         <ErrorState
+          title={title}
           description={apiErrorMessage(query.error)}
-          onRetry={() => void query.refetch()}
+          onRetry={status === 404 || status === 403 || status === 422 ? undefined : retry}
         />
         <ApiValidationIssues error={query.error} />
       </>

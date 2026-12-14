@@ -1,0 +1,16 @@
+kind,total,authentic,partial,summary,audio,pending,failed,unsupported
+animation,144,82,0,0,0,0,0,62
+audio,141,0,0,0,140,0,1,0
+character,26,0,11,0,0,1,0,14
+environment,71,0,0,0,0,0,0,71
+equipment,57,0,22,0,0,0,0,35
+font,46,46,0,0,0,0,0,0
+gameplay_data,56,0,0,36,0,0,0,20
+material,352,2,0,0,0,175,0,175
+model,110,0,17,0,0,93,0,0
+physics_material,3,0,0,3,0,0,0,0
+prop,221,0,65,0,0,0,0,156
+sprite,205,205,0,0,0,0,0,0
+texture,63,63,0,0,0,0,0,0
+ui,548,0,0,0,0,0,0,548
+vfx,19,1,0,0,0,6,1,11

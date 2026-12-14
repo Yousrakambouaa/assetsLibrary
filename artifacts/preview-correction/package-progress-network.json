@@ -1,0 +1,22 @@
+[
+  {
+    "id": "20232.2214",
+    "status": 200,
+    "url": "http://localhost:8000/api/v1/packages/ff28840c-9ec5-4111-b716-30a53a5b28c0/preview-preparation",
+    "ms": 384.763,
+    "body": {
+      "status": "processing",
+      "phase": "enqueue",
+      "prepared": 2062,
+      "total": 2062,
+      "unity": {
+        "completed": 4,
+        "failed": 1,
+        "pending": 254,
+        "processing": 2,
+        "unsupported": 995,
+        "waiting": 27
+      }
+    }
+  }
+]
