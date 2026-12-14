@@ -107,12 +107,16 @@ def classify(asset, structure: Structure, prefix: bytes, incoming: int, target_n
         roles = (INDEPENDENT, "audio", "high", "Audio container signature and Unity AudioImporter metadata")
     elif signature and ext in FONTS:
         roles = (INDEPENDENT, "font", "medium", "Font container signature")
-    elif signature and ext in IMAGES and importer == "TextureImporter":
+    elif signature and ext in IMAGES and (
+        importer == "TextureImporter" or metadata.get("status") == "missing"
+    ):
         sprite = str(properties.get("spriteMode", "")) in {"1", "2", "3"} or str(properties.get("textureType", "")) == "8"
         technical = bool(TEXTURE_INPUT.search(path.stem))
         standalone = not technical and (sprite or not incoming or bool(context & {"tiles", "tilemaps"}))
         roles = (INDEPENDENT if standalone else SUPPORTING, "sprite" if sprite else "texture", "medium",
-                 "Raster signature with TextureImporter metadata; " + ("sprite/standalone use evidence" if standalone else "referenced or technical texture input"))
+                 ("Raster signature with TextureImporter metadata; " if importer == "TextureImporter"
+                  else "Valid raster signature without a Unity sidecar; ")
+                 + ("sprite/standalone use evidence" if standalone else "referenced or technical texture input"))
     elif signature and ext in {".fbx", ".obj"} and importer == "ModelImporter":
         roles = (INDEPENDENT, "model", "medium", "Model container/geometry signature and Unity ModelImporter metadata")
     elif incoming:

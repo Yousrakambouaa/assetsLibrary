@@ -31,7 +31,6 @@ def run_package_import(
         index_in_transaction(session, package_id, storage, importing=True)
         result = packages.set_status(session, package_id, "completed")
         logger.info("Package import completed: %s.", package_id)
-        return result
     except Exception as exc:
         session.rollback()
         cleanup_failed = False
@@ -48,7 +47,10 @@ def run_package_import(
             session.rollback()
             logger.error("Unable to persist failed import status: %s.", package_id)
             raise ImportInfrastructureError("Unable to persist the failed import status.", package_id) from None
-        logger.warning("Package import failed: %s (%s).", package_id, type(exc).__name__)
+        if isinstance(exc, ArchiveImportError):
+            logger.warning("Package import failed: %s (%s): %s", package_id, type(exc).__name__, exc.message)
+        else:
+            logger.warning("Package import failed: %s (%s).", package_id, type(exc).__name__)
         if cleanup_failed:
             raise ImportInfrastructureError("Import failed and storage cleanup could not be completed.", package_id) from None
         if isinstance(exc, ArchiveImportError):

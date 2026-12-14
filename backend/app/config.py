@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     IMPORT_MAX_UPLOAD_BYTES: PositiveInt = 512 * 1024 * 1024
     IMPORT_MAX_EXTRACTED_BYTES: PositiveInt = 2 * 1024 * 1024 * 1024
     IMPORT_MAX_FILES: PositiveInt = 10_000
-    IMPORT_TIMEOUT_SECONDS: PositiveInt = 300
+    IMPORT_TIMEOUT_SECONDS: PositiveInt = 900
     IMPORT_EXTRACTION_TIMEOUT_SECONDS: PositiveInt = 900
     UNITY_IMPORT_ALLOWED_ROOTS: list[Path] = []
     UNITY_PREVIEW_ENABLED: bool = False

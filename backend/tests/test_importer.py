@@ -105,6 +105,12 @@ class ImporterTests(ImportFixture):
             package = self.run_import(make_zip([("file.bin", b"file")]))
         self.assertEqual(package.import_status, "completed")
 
+    def test_successful_import_schedules_discovery_and_preview_preparation(self):
+        with patch("app.services.package_previews.schedule_after_index") as schedule:
+            package = self.run_import(make_zip([("asset.png", b"not previewable")]))
+        self.assertEqual(package.import_status, "completed")
+        schedule.assert_called_once_with(package.id)
+
     def test_empty_zip_and_explicit_directories(self):
         empty = self.run_import(make_zip([]), "Empty.zip")
         self.assertEqual(empty.import_status, "completed")

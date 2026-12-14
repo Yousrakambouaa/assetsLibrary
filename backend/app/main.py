@@ -33,6 +33,13 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     try:
         yield
     finally:
+        stop.set()
+        if managed is not None:
+            managed_stop, managed_thread = managed
+            managed_stop.set()
+        thread.join(timeout=5)
+        if managed is not None:
+            managed_thread.join(timeout=5)
         engine.dispose()
         logger.info("Stopped ARCA Library API.")
 

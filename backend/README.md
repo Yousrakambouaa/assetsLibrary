@@ -128,7 +128,7 @@ from the repository root):
 | `IMPORT_MAX_UPLOAD_BYTES` | `536870912` (512 MiB) |
 | `IMPORT_MAX_EXTRACTED_BYTES` | `2147483648` (2 GiB) |
 | `IMPORT_MAX_FILES` | `10000` (all archive members, including directories and Unity package internal files) |
-| `IMPORT_TIMEOUT_SECONDS` | `300` (upload staging, local project copy and separate indexing processing budgets) |
+| `IMPORT_TIMEOUT_SECONDS` | `900` (upload staging, local project copy and separate indexing deadlines; recommended for large Unity packs) |
 | `IMPORT_EXTRACTION_TIMEOUT_SECONDS` | `900` (fresh archive extraction budget; 15 minutes recommended for large Unity packs) |
 | `SEVEN_ZIP_PATH` | Auto-detect `7z`/`7zz` on PATH or `C:/Program Files/7-Zip/7z.exe` on Windows |
 

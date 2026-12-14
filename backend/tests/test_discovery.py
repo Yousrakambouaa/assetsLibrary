@@ -117,6 +117,22 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(self.session.get(AssetDiscovery, logical_id(item.id)).role, "uncertain")
         self.assertEqual(inspect_serialized((PREFAB.replace("%s", GUID)).encode(), prefix=True).status, "bounded")
 
+    def test_valid_standalone_image_without_meta_is_reusable_but_fake_image_is_not(self):
+        # A tiny valid PNG signature/body is sufficient for format recognition here;
+        # the independent native-preview tests exercise full image decoding.
+        png = (b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\rIHDR"
+               + b"\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00"
+               + b"\x1f\x15\xc4\x89\x00\x00\x00\x0bIDATx\x9cc\x00\x02\x00\x00\x05\x00\x01"
+               + b"\xa5\xf6\x45\x40\x00\x00\x00\x00IEND\xaeB\x60\x82")
+        image = self.asset("Art/ArcadeIcon.png", png, metadata={"unity_metadata": {"status": "missing"}})
+        fake = self.asset("Art/Fake.png", b"not actually a png", metadata={"unity_metadata": {"status": "missing"}})
+        summary = discover(self.session, self.package.id, self.storage)
+        self.assertEqual(summary["logical_candidates"], 1)
+        row = self.session.get(AssetDiscovery, logical_id(image.id))
+        self.assertEqual((row.role, row.kind), ("independent", "texture"))
+        self.assertIn("without a Unity sidecar", row.evidence["rule"])
+        self.assertEqual(self.session.get(AssetDiscovery, logical_id(fake.id)).role, "uncertain")
+
     def test_variant_with_ambiguous_source_is_not_promoted(self):
         self.asset("One.prefab", PREFAB.replace("%s", GUID), GUID)
         self.asset("Two.prefab", PREFAB.replace("%s", GUID), GUID)
