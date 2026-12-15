@@ -15,6 +15,16 @@ ARCA is a centralized game asset management platform for studios that work acros
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791)](https://www.postgresql.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-E52B91.svg)](LICENSE)
 
+## Not your average asset library.
+
+Your studio's assets deserve more than a folder tree. ARCA brings them together in an interactive digital gallery, where every collection becomes something to explore.
+
+<div align="center">
+  <img src="docs/media/arca-wall.gif" alt="The Library Wall, an interactive journey through ARCA's asset collections" width="100%">
+</div>
+
+*The Library Wall — an interactive journey through ARCA's asset collections.*
+
 ## Why ARCA
 
 Studio assets become difficult to manage when they are scattered across old projects and collections:
