@@ -228,7 +228,10 @@ props, rendered through one lazy, demand-driven canvas with responsive static
 fallbacks. The arcade, shelf books and entrance vinyl navigate to existing Vault
 and live category routes; Patch opens a small dismissible guide. The camera
 progress uses the Lime Pop token and browser Back restores the prior camera
-position. Real asset previews, audio playback, export and Unity integration
-remain future work. See [docs/entrance.md](docs/entrance.md) for the current
+position. Asset inspection and collection selection now expose a functional
+export dialog backed by the export-plan and archive endpoints. ZIP downloads and
+native `.unitypackage` generation are available; Editor import compatibility and
+direct destination-project integration still require separate verification.
+See [docs/entrance.md](docs/entrance.md) for the current
 scene map, rendering strategy and Task 08 extension boundaries. Existing backend
 capabilities and imported files are unchanged.

@@ -2,6 +2,7 @@
 import { ConfirmAction } from '@/components/ui/ConfirmAction';
 import { notifyUser } from '@/components/ui/notifications';
 import { Button } from '@/components/ui';
+import { ExportDialog } from '@/features/export/ExportDialog';
 import type { AssetSearchItem } from '@/types/api';
 import type { useCollectionSelection } from './useCollectionPreferences';
 
@@ -10,12 +11,15 @@ const reviewPageSize = 20;
 export function CollectionSelection({
   items,
   selection,
+  selectionType,
 }: {
   items: Pick<AssetSearchItem, 'id' | 'name'>[];
   selection: ReturnType<typeof useCollectionSelection>;
+  selectionType: 'logical' | 'physical';
 }) {
   const [confirming, setConfirming] = useState(false);
   const [reviewing, setReviewing] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [page, setPage] = useState(0);
   const count = selection.selected.size;
   const reviewingSelection = reviewing && count > 0;
@@ -36,6 +40,13 @@ export function CollectionSelection({
           Select current page
         </Button>
         <span aria-live="polite">{count.toLocaleString()} selected</span>
+        <Button
+          disabled={!count}
+          onClick={() => setExporting(true)}
+          aria-label={`Export ${count} selected assets`}
+        >
+          Export selected
+        </Button>
         <Button
           variant="secondary"
           disabled={!count}
@@ -119,6 +130,12 @@ export function CollectionSelection({
           </>
         )}
       </section>
+      <ExportDialog
+        open={exporting}
+        onClose={() => setExporting(false)}
+        selected={[...selection.selected]}
+        selectionType={selectionType}
+      />
     </>
   );
 }

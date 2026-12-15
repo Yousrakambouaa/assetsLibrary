@@ -1,8 +1,0 @@
-  Product: Unity Personal
-Asset Pipeline Refresh (id=a0631cddc608dba4392a68bce541a141): Total: 126.005 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
-Asset Pipeline Refresh (id=8343e2213145c9943825c3c0fe393799): Total: 0.071 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
-ARCA_BATCH version=6000.3.24f1 gpu=Direct3D11 count=3
-ARCA_CAPTURE index=0 elapsed_ms=1075
-ARCA_CAPTURE index=1 elapsed_ms=896
-ARCA_CAPTURE index=2 elapsed_ms=744
-Exiting batchmode successfully now!

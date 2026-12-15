@@ -180,7 +180,7 @@ function TechnicalCollection() {
             </select>
           </label>
         </div>
-        <CollectionSelection items={items} selection={selection} />
+        <CollectionSelection items={items} selection={selection} selectionType="physical" />
 
         {parsed.error ? (
           <>

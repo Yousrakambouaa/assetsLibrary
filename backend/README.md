@@ -40,6 +40,10 @@ The application reuses `app.config.settings`, the existing `.env`, and
 | `POST /api/v1/packages/{package_id}/resolve-dependencies` | Extract/reconcile registered package references transactionally |
 | `POST /api/v1/exports/plans` | Prepare a dependency-aware plan from logical and/or physical asset IDs |
 | `GET /api/v1/exports/plans/{plan_id}` | Inspect a persisted preparation plan for a connected Unity project |
+| `POST /api/v1/exports` | Revalidate and generate a ZIP or native Unity package |
+| `GET /api/v1/exports/{export_id}` | Read persisted export status and validation |
+| `GET /api/v1/exports/{export_id}/manifest` | Read the companion export manifest |
+| `GET /api/v1/exports/{export_id}/download` | Stream a completed archive |
 
 `CORS_ORIGINS` defaults to `["http://localhost:5173"]`. Override it with a JSON
 array in the environment or the existing `.env`, for example:
@@ -1058,7 +1062,7 @@ an outer PostgreSQL transaction. Run it or the full suite with:
 ```powershell
 cd backend
 $env:ARCA_TEST_POSTGRES = "1"
-$env:ARCA_TEST_LARGE_RAR_PATH = "C:/Users/new/Downloads/TopDownEngine.rar"
+$env:ARCA_TEST_LARGE_RAR_PATH = "/absolute/path/to/TopDownEngine.rar"
 python -W error -m unittest discover -s tests -v
 ```
 
@@ -1074,7 +1078,7 @@ hashing and dependency stages; they are observations, not latency guarantees.
 The failed attempt shown in the original report was also checked: its record was
 `failed`, with zero assets/dependencies and no remaining archive or resource files.
 
-## Dependency-aware export preparation
+## Dependency-aware export preparation and downloads
 
 `POST /api/v1/exports/plans` accepts logical reusable asset IDs, physical asset IDs,
 or both. It returns the selected entries, bounded recursive dependencies, original
@@ -1086,7 +1090,7 @@ identities. Unresolved required references, missing source files and path/GUID
 collisions block packaging. Incomplete scans are warnings and compatibility stays
 explicitly unassessed.
 
-For ZIP or native Unity package preparation, submit for example:
+For a validation-only plan, submit for example:
 
 ```powershell
 curl.exe -X POST http://localhost:8000/api/v1/exports/plans `
@@ -1095,8 +1099,10 @@ curl.exe -X POST http://localhost:8000/api/v1/exports/plans `
 ```
 
 You may instead pass `asset_ids`, or combine both lists. `export_format` accepts
-`zip`, `unitypackage`, or `unity_project`. Preparation does not create an archive
-or write to a Unity project. For `unity_project`, also provide a connected
+`zip`, `unitypackage`, or `unity_project`. ZIP paths are mapped into `Assets/` if
+the imported package did not already use an `Assets/` or `Packages/` root. The
+manifest reports transformed archive paths alongside original library paths.
+For `unity_project`, also provide a connected
 `target_project_id`; the response includes a `plan_id`, and prepared history is
 recorded through the existing `integration_jobs`/`integration_items` tables.
 Inspect the saved plan with:
@@ -1108,10 +1114,47 @@ curl.exe http://localhost:8000/api/v1/exports/plans/PLAN_UUID
 Each request is bounded to 100 selected IDs, 5,000 assets, 10,000 dependency
 references and 20,000 manifest files; broader plans return HTTP 422.
 
-ZIP/native plans are returned in the POST response and are not persisted because
-the existing schema requires every integration job to target a project. The
-planner reuses bounded dependency membership and does not modify source files.
+Validation-only ZIP/native plans are returned in the POST response and are not
+persisted. Generated export status and manifests are persisted in the configured
+storage provider (the existing schema requires every IntegrationJob to target a
+project). The planner reuses bounded dependency membership and does not modify source files.
 Dependency collection covers observed serialized GUID references only; binary
 Unity resources, dynamic/runtime references and external packages may be missed.
-A prepared plan does not certify integration compatibility. Archive writing,
-native `.unitypackage` writing and destination modification remain future work.
+A plan is never a compatibility certification. If ZIP assets lack original
+metadata, generation is blocked unless the caller sets `allow_new_unity_guid` to
+true. In that case the ZIP omits a synthetic sidecar, and Unity may assign a GUID
+on import; ARCA does not invent or silently replace GUIDs. Native `.unitypackage`
+generation always requires original, valid asset and folder metadata.
+
+Generate a real ZIP or native package with the same selection body:
+
+```powershell
+curl.exe -X POST http://localhost:8000/api/v1/exports `
+  -H "Content-Type: application/json" `
+  -d '{"logical_asset_ids":["LOGICAL_ASSET_UUID"],"export_format":"zip"}'
+```
+
+The response includes an `export_id`, a terminal `completed`, `blocked` or
+`failed` status, validation results, and archive size when complete. Generation
+revalidates source file sizes, SHA-256 values, Unity metadata/GUIDs, path
+collisions, dependency gaps, project declarations and compatibility evidence.
+Shared dependency files are included once by source key and destination path;
+equal content hashes never merge distinct Unity identities. Source streams are
+hashed again while each archive is written, and archives are staged before
+exclusive publication.
+
+```powershell
+curl.exe http://localhost:8000/api/v1/exports/EXPORT_UUID
+curl.exe http://localhost:8000/api/v1/exports/EXPORT_UUID/manifest
+curl.exe -o arca-export.zip http://localhost:8000/api/v1/exports/EXPORT_UUID/download
+```
+
+ZIP files preserve Unity-relative assets and `.meta` files and include
+`ARCA-EXPORT-MANIFEST.json`. Native `.unitypackage` files use Unity's gzip/tar
+GUID-directory records; the manifest is available from the companion API route
+because extra top-level records are not assumed safe for Unity's native parser.
+Direct project writing and destination conflict resolution are not implemented.
+The backend round-trip tests validate the native archive structure with ARCA's
+bounded Unity package importer. Import in Unity Editor is a separate compatibility
+check; an export remains explicitly unverified until imported and checked in a
+disposable project with the intended Unity version and render pipeline.

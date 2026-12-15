@@ -122,7 +122,7 @@ function open(fromCollection = false, initialError = false) {
     if (url.pathname.endsWith('/assets/' + target.id))
       return jsonResponse({ ...root, ...target, package_id: itemPackage.id });
     if (url.pathname.endsWith('/dependencies')) {
-      if (fail) return jsonResponse({ detail: 'Dependency lookup unavailable.' }, 403);
+      if (fail) return jsonResponse({ detail: 'Dependency lookup unavailable.' }, 503);
       const offset = Number(url.searchParams.get('offset') ?? 0);
       return jsonResponse({
         ...page(offset ? directRows.slice(0, 1) : directRows, 13, offset, 12),
@@ -314,7 +314,11 @@ describe('Inspection Room', () => {
     const { fetch, restoreDependencies } = open(false, true);
     fireEvent.click(await screen.findByRole('button', { name: 'Advanced Details' }));
     const direct = await screen.findByRole('region', { name: 'Direct dependencies' });
-    expect(await within(direct).findByText('Dependency lookup unavailable.')).toBeVisible();
+    expect(
+      await within(direct).findByText(
+        'The library service is unavailable. Please try again shortly.',
+      ),
+    ).toBeVisible();
     expect(screen.getByRole('heading', { name: root.name })).toBeVisible();
     restoreDependencies();
     fireEvent.click(within(direct).getByRole('button', { name: 'Try again' }));

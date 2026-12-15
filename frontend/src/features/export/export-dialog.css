@@ -1,0 +1,100 @@
+.export-dialog {
+  display: grid;
+  gap: 1rem;
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.export-dialog h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+.export-dialog__assets,
+.export-dialog__issues ul,
+.export-dialog__warnings ul,
+.export-dialog__dependency-list ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.export-dialog__assets {
+  max-height: 7rem;
+  overflow: auto;
+}
+
+.export-dialog__field {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.export-dialog__field select {
+  min-height: 2.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.export-dialog__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.export-dialog__consent input {
+  margin-top: 0.25rem;
+  accent-color: var(--turquoise);
+}
+
+.export-dialog__estimate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.55rem;
+  padding: 0.75rem;
+  background: color-mix(in srgb, var(--sunshine) 36%, var(--surface));
+}
+
+.export-dialog__issues,
+.export-dialog__warnings,
+.export-dialog__success,
+.export-dialog__error {
+  border-left: 4px solid var(--tangerine);
+  padding: 0.55rem 0.75rem;
+  background: color-mix(in srgb, var(--tangerine) 10%, var(--surface));
+}
+
+.export-dialog__warnings {
+  border-color: var(--arcade-blue);
+  background: color-mix(in srgb, var(--turquoise) 12%, var(--surface));
+}
+
+.export-dialog__success {
+  border-color: var(--comic-green);
+  background: color-mix(in srgb, var(--comic-green) 14%, var(--surface));
+}
+
+.export-dialog__coverage,
+.export-dialog__dependency-list {
+  font-size: 0.875rem;
+}
+
+.export-dialog__dependency-list code,
+.export-dialog__issues code {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+}
+
+.export-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}

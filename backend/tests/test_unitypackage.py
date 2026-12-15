@@ -114,6 +114,17 @@ class UnityPackageTests(ImportFixture):
             self.assertEqual(reader.read(), metadata(folder=True))
         self.assertEqual(list((self.storage.root / "packages").rglob("*.meta")), [self.storage.root / prefix / "Assets/Empty Folder.meta"])
 
+    def test_legacy_folder_metadata_without_folder_asset_flag_is_inferred_from_children(self):
+        folder = record(GUID_A, "Assets/LegacyFolder", payload=None, folder=False)
+        child = record(GUID_B, "Assets/LegacyFolder/Child.png")
+        package = self.native(unitypackage(folder + child))
+        prefix = f"packages/{package.id}/Assets/LegacyFolder"
+        self.assertFalse(self.storage.exists(prefix))
+        with self.storage.open(prefix + ".meta") as reader:
+            self.assertEqual(reader.read(), metadata(GUID_A, folder=False))
+        with self.storage.open(prefix + "/Child.png") as reader:
+            self.assertEqual(reader.read(), b"binary\x00\xff")
+
     def test_folder_asset_placeholders_accept_empty_file_or_tar_directory(self):
         for index, kind in enumerate((tarfile.REGTYPE, tarfile.DIRTYPE)):
             entries = record(folder=True, payload=None, path=f"Assets/Folder{index}")

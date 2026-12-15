@@ -11,6 +11,9 @@ class ExportPlanRequest(BaseModel):
     asset_ids: list[UUID] = Field(default_factory=list, max_length=100)
     export_format: Literal["zip", "unitypackage", "unity_project"] = "zip"
     target_project_id: UUID | None = None
+    target_unity_version: str | None = Field(default=None, max_length=50)
+    target_render_pipeline: str | None = Field(default=None, max_length=50)
+    allow_new_unity_guid: bool = False
 
     @model_validator(mode="after")
     def validate_selection(self):
@@ -26,6 +29,8 @@ class ExportPlanRequest(BaseModel):
             raise ValueError("A connected target project is required for Unity project preparation.")
         if self.export_format != "unity_project" and self.target_project_id is not None:
             raise ValueError("A target project is only valid for Unity project preparation.")
+        if self.export_format == "unitypackage" and self.allow_new_unity_guid:
+            raise ValueError("Native Unity packages require original metadata; new GUIDs cannot be generated.")
         return self
 
 

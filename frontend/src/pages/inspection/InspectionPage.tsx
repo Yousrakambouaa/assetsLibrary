@@ -1,4 +1,5 @@
-﻿import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, PackageOpen } from 'lucide-react';
+import { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { Button, ErrorState } from '@/components/ui';
 import { ButtonLink } from '@/components/navigation/ButtonLink';
@@ -13,6 +14,7 @@ import { scanStatus, technicalLabel } from '@/features/asset-inspection/inspecti
 import type { Asset } from '@/types/api';
 import '@/features/asset-preview/preview.css';
 import { ApiError } from '@/services/api/client';
+import { ExportDialog } from '@/features/export/ExportDialog';
 import './inspection.css';
 
 function DependencyAtAGlance({ asset }: { asset: Asset }) {
@@ -45,6 +47,7 @@ function DependencyAtAGlance({ asset }: { asset: Asset }) {
 }
 
 export default function InspectionPage() {
+  const [exporting, setExporting] = useState(false);
   const { assetId } = useParams();
   const asset = useAsset(assetId);
   const selection = useCollectionSelection();
@@ -88,6 +91,17 @@ export default function InspectionPage() {
                 asset={data}
                 selected={selection.selected.has(data.id)}
                 onSelect={() => selection.change([data])}
+              />
+              <div className="inspection-panel__body">
+                <Button onClick={() => setExporting(true)}>
+                  <PackageOpen size={17} aria-hidden="true" /> Export this asset
+                </Button>
+              </div>
+              <ExportDialog
+                open={exporting}
+                onClose={() => setExporting(false)}
+                selected={[[data.id, data.name]]}
+                selectionType="physical"
               />
               <DependencyAtAGlance asset={data} />
               <InspectionDisclosure title="Advanced Details">

@@ -2,7 +2,7 @@
 
 13 December 2026 · Task 12.3A
 
-**Follow-up.** The signed-in Windows retest resolved Unity Personal and produced a verified cube PNG in graphics-enabled batch mode. [Retest report and artifacts](artifacts/unity-preview-probe/REPORT.md)
+**Follow-up.** The signed-in Windows retest resolved Unity Personal and produced a verified cube PNG in graphics-enabled batch mode.
 
 ## Decision
 
@@ -12,8 +12,8 @@ Start with a data-driven sprite preview for Apple and Adventurer Blue Walk, then
 
 | Check | Observation |
 | --- | --- |
-| Unity Hub | 3.21.3 at `C:\Program Files\Unity Hub\Unity Hub.exe` |
-| Unity Editor | `6000.3.24f1` at `C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Unity.exe`, a second install of the same version at `C:\Program Files\Unity\Hub\Editor\6000.3.24f1-x86_64\Editor\Unity.exe`, and `6000.7.0b1` at `C:\Program Files\Unity\Hub\Editor\6000.7.0b1\Editor\Unity.exe`. The `unity.exe` on PATH is the CLI shim. |
+| Unity Hub | Unity Hub 3.21.3 or later |
+| Unity Editor | Unity 6000.3.24f1, with an optional second machine install and Unity 6000.7.0b1 for compatibility probes. Register the Editor executable through `UNITY_PREVIEW_EXECUTABLE`; do not assume a machine-specific installation path. |
 | Licensing | An entitlement file is present for the Windows account. Both isolated `6000.3.24f1 -batchmode` create-project probes exited 198, with and without `-nographics`. The logs reported zero matching entitlements and a missing `com.unity.editor.headless` entitlement. Neither created a valid project. |
 | Existing projects | Local project settings confirm Unity 6000.3.24f1 and 6000.7.0b1 projects. Four sampled Desktop projects use URP 17.x and contain no TopDownEngine folder. No compatible existing TopDownEngine project was identified in the locations inspected. The worker should use its own pinned template. |
 | Package version | The imported README identifies **TopDown Engine 4.1**. The exact original Unity Editor version is unknown. The 3,691 indexed files and the original RAR listing of 8,595 entries contain no project version, graphics/quality settings, package manifest or package lock. |

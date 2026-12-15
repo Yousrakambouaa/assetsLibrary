@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-labelledby="title desc">
+  <title id="title">ARCA Library</title>
+  <desc id="desc">ARCA Library brand banner: Old assets. New stories.</desc>
+  <rect width="1600" height="500" fill="#202020"/>
+  <circle cx="1430" cy="85" r="210" fill="#13C4CF"/>
+  <circle cx="1360" cy="420" r="170" fill="#B69CFF"/>
+  <rect x="80" y="70" width="1440" height="360" rx="24" fill="#EAE6F2"/>
+  <rect x="80" y="70" width="34" height="360" rx="17" fill="#E52B91"/>
+  <text x="155" y="210" fill="#202020" font-family="Arial Black, Impact, sans-serif" font-size="132" letter-spacing="-5">ARCA!</text>
+  <text x="160" y="285" fill="#202020" font-family="Georgia, serif" font-size="48" font-style="italic">Old assets. New stories.</text>
+  <text x="160" y="350" fill="#202020" font-family="Arial, sans-serif" font-size="26">A searchable Unity asset library for creative game studios</text>
+  <circle cx="1425" cy="170" r="82" fill="#FFD23F"/>
+  <circle cx="1425" cy="170" r="44" fill="#202020"/>
+  <rect x="1378" y="122" width="94" height="96" rx="20" fill="none" stroke="#C4F04D" stroke-width="12"/>
+</svg>

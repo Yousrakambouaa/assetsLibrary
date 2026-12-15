@@ -189,6 +189,7 @@ def _field(text: str, name: str) -> str | None:
 
 def _validate_records(archive: tarfile.TarFile, records: list[UnityRecord], budget: ExtractionBudget) -> None:
     paths = PathRegistry()
+    legacy_folder_records: list[UnityRecord] = []
     for record in records:
         budget.check_time()
         if not {"pathname", "asset.meta"}.issubset(record.members):
@@ -210,10 +211,18 @@ def _validate_records(archive: tarfile.TarFile, records: list[UnityRecord], budg
             raise ArchiveImportError("Unity asset metadata contains an invalid folderAsset flag.")
         record.folder = folder is not None and folder.lower() in ("yes", "true", "1")
         asset = record.members.get("asset")
-        if record.folder:
+        explicit_folder = folder is not None and folder.lower() in ("yes", "true", "1")
+        if explicit_folder:
             if asset is not None and asset.size:
                 raise ArchiveImportError("Unity folder records cannot contain file asset data.")
-        elif asset is None or asset.isdir():
+        elif asset is None:
+            # Some older Unity folder sidecars omit folderAsset: yes. A
+            # directory-only record is accepted only when another included
+            # record is nested beneath its pathname; a leaf with no payload is
+            # still rejected as a missing file asset.
+            record.folder = True
+            legacy_folder_records.append(record)
+        elif asset.isdir():
             raise ArchiveImportError("Unity file records require an asset payload and matching metadata.")
         # Unity pathname records use the first line as the project-relative path;
         # any subsequent bounded export annotations are never interpreted as paths.
@@ -226,6 +235,12 @@ def _validate_records(archive: tarfile.TarFile, records: list[UnityRecord], budg
         budget.actual_bytes += len(pathname)
         if budget.actual_bytes > budget.max_bytes:
             raise ImportLimitError("Unity package exceeds the configured extracted size limit.")
+
+    all_paths = [record.path.casefold() for record in records]
+    for record in legacy_folder_records:
+        prefix = record.path.casefold().rstrip("/") + "/"
+        if not any(path.startswith(prefix) for path in all_paths):
+            raise ArchiveImportError("Unity package contains a directory-only record without a child asset.")
 
 
 def extract_unitypackage(

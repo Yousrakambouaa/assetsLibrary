@@ -27,3 +27,27 @@ coverage/
 
 # Logs
 *.log
+
+# Python and test caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+*.csproj
+*.sln
+*.unityproj
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb

@@ -108,6 +108,23 @@ def prepare_export_plan(session: Session, storage: StorageProvider, request) -> 
     if all_ids - set(asset_rows):
         raise ExportPlanError("A dependency record points to an asset that is no longer available.", 409)
 
+    # Legal documents are relevant package provenance, not ordinary dependencies.
+    discovery_rows = session.scalars(select(AssetDiscovery).where(AssetDiscovery.entry_id.in_(all_ids))).all()
+    license_docs: dict[UUID, set[UUID]] = {}
+    for row in discovery_rows:
+        for doc in row.evidence.get("documentation", []):
+            if isinstance(doc, dict) and doc.get("kind") == "license" and doc.get("id"):
+                try:
+                    license_docs.setdefault(UUID(doc["id"]), set()).add(row.entry_id)
+                except (ValueError, TypeError):
+                    continue
+    license_ids = set(license_docs) - all_ids
+    license_rows = _asset_rows(session, license_ids)
+    if license_ids - set(license_rows):
+        license_ids -= set(license_rows)
+    asset_rows.update(license_rows)
+    file_ids = all_ids | license_ids
+
     selected_entries = []
     for asset_id in sorted(root_ids, key=str):
         asset, package, project, category = asset_rows[asset_id]
@@ -138,7 +155,19 @@ def prepare_export_plan(session: Session, storage: StorageProvider, request) -> 
         })
     dependency_entries.sort(key=lambda row: (row["depth"], row["original_path"].casefold(), row["asset_id"]))
 
-    included_files: dict[str, dict] = {}
+    license_entries = []
+    for license_id in sorted(license_docs, key=str):
+        if license_id not in asset_rows:
+            continue
+        doc_asset, doc_package, _, _ = asset_rows[license_id]
+        license_entries.append({
+            "asset_id": str(license_id), "path": _safe_relative(doc_asset.original_path),
+            "package_id": str(doc_package.id),
+            "associated_asset_ids": sorted(str(asset_id) for asset_id in license_docs[license_id]),
+            "included": True,
+        })
+
+    included_files: dict[tuple[str, str], dict] = {}
     issues: list[dict] = []
     warnings: list[dict] = []
     path_owners: dict[str, tuple[str, str]] = {}
@@ -170,7 +199,8 @@ def prepare_export_plan(session: Session, storage: StorageProvider, request) -> 
             issues.append({"type": "destination_file_directory_conflict", "path": destination,
                            "asset_ids": sorted(descendants | {str(asset_id)}),
                            "message": "A destination file path is already required as a directory."})
-        if key in included_files:
+        file_identity = (key, destination)
+        if file_identity in included_files:
             return
         if len(included_files) >= MAX_PLAN_FILES:
             raise ExportPlanError(f"The selection exceeds the {MAX_PLAN_FILES}-file export plan limit.", 422)
@@ -183,14 +213,14 @@ def prepare_export_plan(session: Session, storage: StorageProvider, request) -> 
                            "path": destination, "message": "A required source file is missing from storage."})
             return
         _, package, project, _ = asset_rows[asset_id]
-        included_files[key] = {
+        included_files[file_identity] = {
             "asset_id": str(asset_id), "path": destination, "storage_key": key,
             "kind": file_kind, "size_bytes": size, "unity_guid": guid,
             "source_package": {"id": str(package.id), "name": package.name},
             "source_project": ({"id": str(project.id), "name": project.name} if project else None),
         }
 
-    for asset_id in sorted(all_ids, key=str):
+    for asset_id in sorted(file_ids, key=str):
         asset, package, _, _ = asset_rows[asset_id]
         path = _safe_relative(asset.original_path)
         expected_key = f"packages/{package.id}/{path}"
@@ -198,7 +228,8 @@ def prepare_export_plan(session: Session, storage: StorageProvider, request) -> 
             issues.append({"type": "unsafe_storage_mapping", "asset_id": str(asset_id),
                            "path": path, "message": "Stored source key does not match the asset's package-relative path."})
             continue
-        add_file(asset_id, path, asset.storage_key, "asset", asset.unity_guid)
+        file_kind = "license_asset" if asset_id in license_ids else "asset"
+        add_file(asset_id, path, asset.storage_key, file_kind, asset.unity_guid)
         expected_meta_key = expected_key + ".meta"
         if asset.meta_storage_key and asset.meta_storage_key != expected_meta_key:
             issues.append({"type": "unsafe_storage_mapping", "asset_id": str(asset_id),
@@ -272,12 +303,7 @@ def prepare_export_plan(session: Session, storage: StorageProvider, request) -> 
         if isinstance(license_type, str) and license_type.strip():
             license_info.append({"asset_id": str(asset_id), "path": _safe_relative(asset.original_path),
                                  "license_type": license_type, "source": "unity_meta"})
-    discovery_rows = session.scalars(select(AssetDiscovery).where(AssetDiscovery.entry_id.in_(all_ids))).all()
-    for row in discovery_rows:
-        for doc in row.evidence.get("documentation", []):
-            if isinstance(doc, dict) and doc.get("path") and doc.get("kind") == "license":
-                license_info.append({"source_asset_id": str(row.entry_id), "path": _safe_relative(doc["path"]),
-                                     "included": False})
+    license_info.extend(license_entries)
 
     files = sorted(included_files.values(), key=lambda file: (file["path"].casefold(), file["asset_id"], file["kind"]))
     total_size = sum(file["size_bytes"] for file in files)
@@ -328,7 +354,7 @@ def prepare_export_plan(session: Session, storage: StorageProvider, request) -> 
         session.add(job)
         session.flush()
         for file in files:
-            action = {"asset": "copy_asset", "asset_meta": "copy_meta",
+            action = {"asset": "copy_asset", "license_asset": "copy_license_document", "asset_meta": "copy_meta",
                       "folder_meta": "copy_folder_meta"}[file["kind"]]
             issue = next((issue for issue in issues if issue.get("path") == file["path"]), None)
             session.add(IntegrationItem(

@@ -143,7 +143,11 @@ export function CuratedCollection() {
             />
             Visual previews only
           </label>
-          <CollectionSelection items={studioQuery.data ?? []} selection={selection} />
+          <CollectionSelection
+            items={studioQuery.data ?? []}
+            selection={selection}
+            selectionType="logical"
+          />
         </div>
         <QueryView query={studioQuery} label="Loading studio assets?">
           {(items) =>
@@ -286,7 +290,11 @@ export function CuratedCollection() {
             </select>
           </label>
         </div>
-        <CollectionSelection items={query.data?.items ?? []} selection={selection} />
+        <CollectionSelection
+          items={query.data?.items ?? []}
+          selection={selection}
+          selectionType="logical"
+        />
         {pagination.error ? (
           <ErrorState
             title="Check the URL filters."

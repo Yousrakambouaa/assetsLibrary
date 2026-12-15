@@ -1,7 +1,7 @@
 ﻿import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, PackageOpen } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { ButtonLink } from '@/components/navigation/ButtonLink';
 import { QueryView } from '@/components/ui/QueryView';
@@ -20,6 +20,7 @@ import {
   type Physical,
 } from '@/features/logical-assets/logical-api';
 import { LogicalPreview } from '@/features/logical-assets/LogicalPreview';
+import { ExportDialog } from '@/features/export/ExportDialog';
 import '@/features/logical-assets/curated.css';
 import '@/features/asset-preview/preview.css';
 import '../inspection/inspection.css';
@@ -217,6 +218,7 @@ function EntryPreview({ id }: { id: string }) {
 
 function LogicalEntry({ item }: { item: Logical }) {
   const selection = useCollectionSelection();
+  const [exporting, setExporting] = useState(false);
   const isSelected = selection.selected.has(item.id);
   const physicalLink = '/assets/' + encodeURIComponent(item.entry.id);
   return (
@@ -237,7 +239,16 @@ function LogicalEntry({ item }: { item: Logical }) {
             <input type="checkbox" checked={isSelected} onChange={() => selection.change([item])} />
             Select for collection
           </label>
+          <Button onClick={() => setExporting(true)}>
+            <PackageOpen size={17} aria-hidden="true" /> Export this asset
+          </Button>
         </div>
+        <ExportDialog
+          open={exporting}
+          onClose={() => setExporting(false)}
+          selected={[[item.id, item.name]]}
+          selectionType="logical"
+        />
         {item.kind === 'model' && <LogicalPreview item={item} detail />}
         {item.id === '73a3a5e6-9350-5b11-861e-02a3657fd4fe' && (
           <p className="logical-preview-note">

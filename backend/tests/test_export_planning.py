@@ -1,6 +1,7 @@
 """Export preparation preserves provenance and never writes source resources."""
 
 import io
+import hashlib
 import tempfile
 import unittest
 from uuid import uuid4
@@ -54,7 +55,8 @@ class ExportPreparationTests(unittest.TestCase):
         row = Asset(package_id=package.id, category_id=self.category.id, name=path.rsplit("/", 1)[-1],
                     extension="." + path.rsplit(".", 1)[-1].lower(), original_path=path,
                     storage_key=key, meta_storage_key=meta_key, file_size=len(data), unity_guid=guid,
-                    sha256="f" * 64, asset_metadata={"dependency_scan": {"status": "scanned"}, **(metadata or {})})
+                    sha256=hashlib.sha256(data).hexdigest(),
+                    asset_metadata={"dependency_scan": {"status": "scanned"}, **(metadata or {})})
         self.session.add(row)
         self.session.flush()
         return row
@@ -79,7 +81,8 @@ class ExportPreparationTests(unittest.TestCase):
         root_a = self.asset(self.pack_a, "Assets/Effects/LoftDeathVFX.prefab", b"root a", "a" * 32)
         root_b = self.asset(self.pack_a, "Assets/Characters/Hero.prefab", b"root b", "b" * 32)
         material = self.asset(self.pack_a, "Assets/Materials/Shared.mat", b"shared", shared_guid)
-        self.storage.save(f"packages/{self.pack_a.id}/Assets/Effects.meta", io.BytesIO(b"folder guid"))
+        self.storage.save(f"packages/{self.pack_a.id}/Assets/Effects.meta",
+                          io.BytesIO(b"fileFormatVersion: 2\nguid: " + b"f" * 32 + b"\nfolderAsset: yes\n"))
         logical_a, logical_b = self.discover(root_a), self.discover(root_b)
         self.edge(root_a, material, shared_guid)
         self.edge(root_b, material, shared_guid)
