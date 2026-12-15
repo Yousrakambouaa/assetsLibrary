@@ -70,7 +70,7 @@ Dependency coverage varies with asset type, Unity serialization format and avail
 - **Export:** dependency-aware planning, validation and downloadable ZIP or Unity package output.
 
 <div align="center">
-  <img src="docs/media/full-collection.png" alt="ARCA Full Collection interface" width="100%">
+  <img src="docs/media/full-collection2.png" alt="ARCA Full Collection interface" width="100%">
 </div>
 
 ## Workflow
